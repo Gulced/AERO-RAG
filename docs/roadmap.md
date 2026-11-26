@@ -6,3 +6,9 @@
 - **V2.5:** API erişimi sağlanabilirse Muse Spark ile cevap doğrulama ve multimodal PDF analizi.
 
 Gelecekteki bu bileşenler henüz kurulmamış veya entegre edilmemiştir. İsimler plan niteliğindedir; sonraki aşamada erişilebilirlik ve uygunluk ayrıca doğrulanmalıdır.
+
+## 11. aşama durumu ve sonraki adımlar
+
+Beş bölümlü yerel Streamlit arayüzü ve mevcut backend bağlantısı eklendi. Gerçek arayüzden standart RAG denemesi retrieval sonrası swap-out korumasında durdu; uygun bellek koşullarında uçtan uca 3B yanıtının yeniden sınanması açık iştir. Eksik deneyler tamamlanmış sayılmaz.
+
+Prompt Guard 2, LlamaFirewall, Llama Guard 3 1B, Muse cevap doğrulama ve Muse multimodal PDF analizi gelecekte değerlendirilmek üzere listelenmiştir; mevcut uygulamada kurulu veya çalışır özellik olarak sunulmaz. İnsan tarafından doğrulanmış değerlendirme kümesi, kaynak-iddia desteği ve güvenli belge indeksleme ayrıca geliştirilmelidir.

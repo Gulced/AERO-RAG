@@ -24,3 +24,8 @@
 - [llama.cpp Q4_K_M tensör karışımı açıklaması](https://github.com/ggml-org/llama.cpp/blob/master/docs/backend/OPENVINO.md)
 - [Meta Llama 3.1 8B Instruct model kartı](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
 - [Meta Llama 3.2 3B Instruct model kartı](https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct)
+
+## Streamlit ve uygulama mimarisi
+
+- Streamlit, [temel mimari](https://docs.streamlit.io/develop/concepts/architecture/architecture) ve [Session State](https://docs.streamlit.io/develop/api-reference/caching-and-state/st.session_state): betiğin yeniden çalışması ve oturum durumu.
+- [FastAPI resmî dokümantasyonu](https://fastapi.tiangolo.com/): alternatif Python API mimarisi.

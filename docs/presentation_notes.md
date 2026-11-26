@@ -30,3 +30,11 @@ Oracle, retrieval yerine önceden seçilmiş (insan kontrolü bekleyen) ilgili p
 ## 8B denemesi: performans ve bellek sınırı
 
 3.1 8B Q4_K_M 8.030.261.312 parametre, 4.920.738.944 bayt ağırlık dosyası (paket toplamı 4.920.753.328 bayt); kısa selamda yükleme 3,377 sn, altı token için yaklaşık 26,54 token/sn ve Ollama raporunda 5.280.104.447 bayt GPU ağırlıklı çalışma boyutu görüldü. Kısa örnekten genel model hızı veya kalite üstünlüğü çıkarılmaz. Aynı aşamada sistem genelinde 2.342,81 MiB swap-out farkı vardı; model boşaltıldı ve kıyas durdu. 8B havacılık cevapları, Oracle ve structured karşılaştırmaları ölçülmedi. 3B'nin iki soruluk altı RAG/Oracle yanıtında geçerli atıf yoktu. Türkçe her iki modelin resmî destekli dilleri arasında değildir.
+
+## Streamlit sunum notları
+
+Streamlit'te arayüz Python betiğiyle kurulur; kullanıcı etkileşimleri betiğin tekrar yürütülmesini tetikler. Bu yüzden tamamlanan gösterim sonuçları oturum durumunda tutulur ve sayfa yenilendiğinde ağır bir sorgu otomatik tekrarlanmaz. Hızlı geliştirme, mevcut Python koduyla bütünleşme ve yerel prototip için seçildi. FastAPI ve ayrı bir web istemcisi, arayüz/backend ayrımını güçlendirebilen fakat ek geliştirme gerektiren alternatiflerdir.
+
+Sorgu akışı: soru → sıralı retrieval → isteğe bağlı reranker → Ollama üretimi → kimlik kontrolü → cevap ve ayrı kaynak panelleri. Sistem genelinde aktif swap-out yüksekse süreç durur. MPS Apple GPU hızlandırma yoludur; batch size tek seferde işlenen örnek sayısıdır, küçük batch bellek talebini azaltabilir ancak hız garantisi vermez. Swap geçmişte kullanılmış olabilir; hareket ve güncel baskı birlikte yorumlanmalıdır. Son gerçek 3B denemesi retrieval sonrasında koruma tarafından durdurulmuştur.
+
+Aviation Safety emniyet yönetimi ve kazaların önlenmesiyle ilgilidir; Aviation Security kasıtlı tehditlere karşı korumayla ilgilidir. Akademik prototip gerçek uçuş veya emniyet kararı için kullanılmaz.

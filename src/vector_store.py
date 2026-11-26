@@ -4,9 +4,10 @@ import chromadb
 from .config import DB_DIR, COLLECTION
 
 class VectorStore:
-    def __init__(self, path=DB_DIR, name=COLLECTION):
+    def __init__(self, path=DB_DIR, name=COLLECTION, create=True):
         self.client=chromadb.PersistentClient(path=str(Path(path)))
-        self.collection=self.client.get_or_create_collection(name=name, metadata={'hnsw:space':'cosine'}, embedding_function=None)
+        self.collection=(self.client.get_or_create_collection(name=name, metadata={'hnsw:space':'cosine'}, embedding_function=None)
+                         if create else self.client.get_collection(name=name,embedding_function=None))
         if self.collection.metadata.get('hnsw:space') != 'cosine':
             raise ValueError('Koleksiyon cosine mesafesi kullanmıyor')
     def upsert(self, chunks, vectors):

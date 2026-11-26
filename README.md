@@ -2,7 +2,11 @@
 
 AERO-RAG, FAA'nın havacılık emniyeti (Aviation Safety) belgelerinde Türkçe sorguyla kaynaklı metin aramayı amaçlayan akademik bir prototiptir. Aviation Security ayrı bir kavramdır. Gerçek uçuş kararları için kullanılmamalıdır.
 
-Mevcut aşamada PDF işleme, yerel E5 embedding, kalıcı ChromaDB, retrieval ve Ollama ile baseline/RAG cevap üretimi vardır; Streamlit arayüzü henüz geliştirilmemiştir.
+PDF işleme, yerel E5 embedding, kalıcı ChromaDB ve Ollama tabanlı sıralı retrieval/üretim akışı, beş bölümlü Streamlit arayüzüyle sunulur. Bellek koruması uygunsuz koşullarda sorguyu durdurabilir.
+
+## Yerel arayüz
+
+Ollama servisi açıkken proje klasöründe `.venv/bin/streamlit run app.py --server.address 127.0.0.1` komutunu çalıştırın ve http://127.0.0.1:8501 adresini açın. Varsayılan model Llama 3.2 3B, varsayılan çalışma yöntemi sıralı yürütmedir. Son gerçek arayüz denemesi sistem swap-out korumasında üretimden önce durdu; tamamlanmış cevap olarak değerlendirilmez.
 
 ## Çalıştırma
 

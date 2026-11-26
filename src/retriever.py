@@ -6,9 +6,9 @@ from .embeddings import Embedder
 
 class Retriever:
     def __init__(self, store=None, embedder=None, reranker=None):
-        self.store=store or VectorStore()
+        if store is None and not MANIFEST.exists(): raise RuntimeError('İndeks manifesti bulunamadı')
+        self.store=store or VectorStore(create=False)
         if store is None:
-            if not MANIFEST.exists(): raise RuntimeError('İndeks manifesti bulunamadı')
             manifest=json.loads(MANIFEST.read_text())
             if manifest.get('status') != 'complete' or self.store.collection.count()!=manifest.get('chunk_count'):
                 raise RuntimeError('İndeks tamamlanmamış veya kayıt sayısı uyuşmuyor')

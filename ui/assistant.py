@@ -1,0 +1,115 @@
+"""Sorgu arayüzü: modeller yalnız sıralı backend worker'larında yüklenir."""
+import contextlib,fcntl,hashlib,tempfile
+from pathlib import Path
+import streamlit as st
+from src.config import ROOT,LLM_MODEL
+from src.sequential import SequentialEngine
+from .components import section_label,safety,human_time
+
+MODES={'Baseline · doküman desteği yok':'baseline','Standart RAG':'rag','Reranked RAG':'reranked_rag','Karşılaştırma':'compare'}
+EXAMPLES=['Örnek soru seçin','Tehlike ve risk arasındaki fark nedir?',"SMS'in dört temel bileşeni nelerdir?",'Havacılıkta Emniyet Yönetim Sistemi (SMS) nedir?','İnsan faktörlerinin havacılık emniyetine etkisi nedir?']
+EVENTS={'retrieval_started':"Sorgu embedding’i hazırlanıyor ve kaynaklar aranıyor.",'retrieval_completed':'Kaynak araması tamamlandı.','reranking_started':'Kaynaklar yeniden sıralanıyor.','reranking_completed':'Yeniden sıralama tamamlandı.','generation_started':'LLM cevabı üretiliyor.','generation_completed':'Cevap üretimi tamamlandı.','citation_validation_started':'Kaynak kimlikleri kontrol ediliyor.'}
+
+@contextlib.contextmanager
+def query_lock():
+    name='aero-rag-'+hashlib.sha256(str(ROOT).encode()).hexdigest()[:16]+'.lock'
+    path=Path(tempfile.gettempdir())/name
+    with path.open('a+') as file:
+        try: fcntl.flock(file.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError as exc: raise RuntimeError('Başka bir ağır sorgu çalışıyor; tamamlanmasını bekleyin.') from exc
+        try: yield
+        finally: fcntl.flock(file.fileno(),fcntl.LOCK_UN)
+
+def error_message(exc):
+    message=str(exc); lower=message.lower()
+    if any(x in lower for x in ('bellek','swap','memory','basınç','baskı')): return 'Bellek koruması işlemi durdurdu: '+message
+    if any(x in lower for x in ('ollama','connect','bağlan')): return 'Ollama bağlantısı kurulamadı veya model kullanılamıyor: '+message
+    return 'İşlem tamamlanamadı: '+message
+
+def render_result(item):
+    mode=item.get('mode','');labels={'baseline':'Baseline','rag':'Standart RAG','reranked_rag':'Reranked RAG'}
+    st.markdown('### '+labels.get(mode,mode))
+    if mode=='baseline': st.caption('Doküman destekli olmayan model yanıtı')
+    validation=item.get('validation') or {}
+    if item.get('structured'):
+        parsed=validation.get('data')
+        if not validation.get('schema_valid'):
+            st.warning('Yapılandırılmış yanıt doğrulanamadı; ham çıktı aşağıdadır.')
+            st.code(item.get('answer',''),language='json')
+        elif isinstance(parsed,dict):
+            if parsed.get('answer_status')=='insufficient_evidence': st.info('Model yeterli kaynak bulunamadığını bildirdi.')
+            for claim in parsed.get('claims',[]):
+                st.write(claim.get('text',''))
+                if claim.get('source_ids'): st.caption('Modelin belirttiği kimlikler: '+', '.join(claim['source_ids']))
+            for note in parsed.get('limitations',[]): st.caption('Sınırlılık: '+str(note))
+        else: st.info(item.get('answer','Yanıt yok.'))
+    else: st.write(item.get('answer','Yanıt yok.'))
+    if item.get('memory_alert'): st.warning('Bellek koruması yüksek swap hareketi bildirdi; sonraki işlem durduruldu.')
+    cols=st.columns(2);cols[0].metric('Üretim süresi',human_time(item.get('generation_latency_ms')));cols[1].metric('Toplam süre',human_time(item.get('total_latency_ms')))
+    if mode=='baseline': return
+    st.markdown('#### Modelin doğrulanabilir atıfları')
+    cites=item.get('citations',[])
+    if item.get('structured') and not validation.get('schema_valid'): cites=[]
+    if cites:
+        for c in cites:
+            printed=c.get('printed_page') or 'belirlenmedi'
+            st.write(f"[{c['source_id']}] {c['document_title']} · Fiziksel PDF: {c['pdf_page']} · Basılı: {printed}")
+        st.caption('Kimlik eşleşmesi, iddianın kaynak tarafından anlamsal olarak desteklendiğini garanti etmez.')
+    else: st.warning('Model doğrulanabilir bir kaynak kimliği üretmedi.')
+    invalid=item.get('invalid_citations',[])
+    if invalid: st.error('Geçersiz kaynak kimlikleri: '+', '.join(map(str,invalid)))
+    st.markdown('#### Cevap üretiminde kullanılan bağlam parçaları')
+    selected=item.get('selected_chunks',[])
+    if not selected: st.info('Cevap üretimi için kaynak parçası bulunmadı.')
+    for c in selected:
+        with st.expander(f"{c.get('source_id','Kaynak')} · {c.get('document_title','Belge')} · PDF {c.get('pdf_page','—')}"):
+            st.caption(f"Fiziksel PDF sayfası: {c.get('pdf_page','—')} | Basılı sayfa: {c.get('printed_page') or 'belirlenmedi'}")
+            st.write(c.get('text',''))
+            score=c.get('cosine_similarity',c.get('similarity'))
+            if isinstance(score,(float,int)): st.caption(f'Kosinüs benzerliği: {score:.4f} · doğruluk yüzdesi değildir')
+            if isinstance(c.get('reranker_score'),(float,int)): st.caption(f"Reranker skoru: {c['reranker_score']:.4f} · olasılık değildir")
+            if c.get('original_rank') is not None and c.get('reranked_rank') is not None:
+                st.caption(f"İlk sıralama: {c['original_rank']} → Yeniden sıralama: {c['reranked_rank']}")
+            if c.get('source_url'): st.link_button('Belgenin resmî kaynağı',c['source_url'])
+
+def render():
+    section_label('YEREL MODEL / KAYNAKLI ARAŞTIRMA');st.title('Yapay Zekâ Asistanı');st.caption('Sorunuzu yazın; yanıt ve kaynak parçalarını birlikte inceleyin.')
+    st.info('Yanıtlar yerelde üretilir. Kaynak kimliği doğrulaması, cevap doğruluğunu veya kaynak uyumunu garanti etmez.')
+    with st.form('question_form'):
+        mode_label=st.selectbox('Çalışma modu',list(MODES),index=1)
+        example=st.selectbox('Örnek sorular (metin alanı boşsa kullanılır)',EXAMPLES)
+        question=st.text_area('Sorunuz',value='',placeholder='Örn. Havacılıkta tehlike ve risk arasındaki fark nedir?',height=110)
+        a,b=st.columns(2)
+        with a: st.selectbox('Dil modeli',[LLM_MODEL],help='Varsayılan yerel model.')
+        with b: structured=st.checkbox('Deneysel Structured Output',help='JSON şemasını kullanır; kaliteyi garanti etmez.')
+        st.checkbox('Llama 3.1 8B · bellek riski nedeniyle devre dışı',disabled=True,help='Önceki kısa denemede yüksek swap-out görüldü.')
+        submitted=st.form_submit_button('Soruyu çalıştır',type='primary',width='stretch')
+    if submitted:
+        question=question.strip() or (example if example != EXAMPLES[0] else '')
+        if not question: st.error('Lütfen bir soru girin.')
+        else:
+            modes=['baseline','rag','reranked_rag'] if MODES[mode_label]=='compare' else [MODES[mode_label]]
+            completed_this_run=0
+            try:
+                with query_lock():
+                    engine=SequentialEngine(model=LLM_MODEL)
+                    for mode in modes:
+                        with st.status(f'{mode}: işlem hazırlanıyor',expanded=True) as status:
+                            def progress(event):
+                                label=EVENTS.get(event,event);status.update(label=label,state='running');st.write(label)
+                            result=engine.answer(question,mode,structured=structured,progress=progress)
+                            if completed_this_run==0:
+                                st.session_state['last_question']=question;st.session_state['last_results']=[]
+                            # Keep display data only; do not retain models, all candidates or telemetry samples.
+                            display_result={k:v for k,v in result.items() if k not in ('retrieved_chunks','ollama_loaded_samples','metrics')}
+                            st.session_state['last_results'].append(display_result)
+                            completed_this_run+=1
+                            status.update(label=f'{mode}: tamamlandı',state='complete',expanded=False)
+                        if result.get('memory_alert'):
+                            st.warning('Bellek koruması nedeniyle kalan karşılaştırma adımları durduruldu.');break
+            except Exception as exc: st.error(error_message(exc))
+    if st.session_state.get('last_results'):
+        st.divider();st.caption('SON SORU');st.subheader(st.session_state.get('last_question',''))
+        for result in st.session_state['last_results']:
+            with st.container(border=True): render_result(result)
+    safety()

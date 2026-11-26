@@ -61,3 +61,12 @@ Bir sorgu için `rel` insan/uzman tarafından doğrulanmış ilgili parçalar k�
 - **FP16:** 16 bit kayan nokta gösterimi; **INT8** sekiz bit tamsayı temsil; **4-bit** daha az bit kullanan aileyi anlatır. Ölçekler ve diğer metadata nedeniyle gerçek dosya boyutu yalnızca parametre × nominal bit değildir.
 - **Q4_K_M:** GGUF/llama.cpp ailesinde ağırlıklı olarak 4-bit K-quant ve bazı daha yüksek bitli tensörleri karıştıran bir düzendir; her değerin birebir dört bit tutulduğu anlamına gelmez. Çalışma belleği model dosyası dışında bağlam önbelleği ve çalışma alanlarını da içerir.
 - **Model kapasitesi ve halüsinasyon:** Daha yüksek kapasite talimat izleme ve bilgi kullanımı için faydalı olabilir ancak doğru kaynak kullanımı, Türkçe anlatım veya doğruluk garantilemez. Bunlar kontrollü görev değerlendirmesiyle ölçülmelidir.
+
+## Streamlit ve arayüz terimleri
+
+- **Streamlit:** Python betiğinden etkileşimli web arayüzü oluşturan çerçeve; kullanıcı etkileşimi betiği yeniden çalıştırabilir.
+- **Session state:** Kullanıcı oturumunun yeniden çalıştırmalar arasında koruduğu durum. Bu projede model yerine görüntülenecek cevap verileri tutulur; kalıcı sohbet arşivi değildir.
+- **Sequential Model Execution:** Retrieval, gerekirse reranking ve üretimin sırayla yürütülmesi; amaç modellerin gereksiz eşzamanlı bellek kullanımını azaltmaktır.
+- **Swap ve swap-out:** Bellek sayfalarının disk alanına taşınması ve bu taşıma hareketi. Geçmiş hacim tek başına anlık baskıyı göstermez; aktif hareket ve sistem koşulları birlikte değerlendirilir.
+- **MPS:** Apple Metal üzerinden PyTorch işlemleri için kullanılan hızlandırma arayüzü; her işlem ve model için destek veya performans garantisi değildir.
+- **Bağlam kaynağı / model atfı:** Modele gönderilen parça ile modelin cevabında gerçekten belirttiği kaynak kimliği ayrı kavramlardır. Kimlik eşleşmesi anlamsal doğruluğu kanıtlamaz.

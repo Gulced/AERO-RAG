@@ -1,0 +1,9 @@
+{
+  "summary": "49/49 pytest testi geçti; E5 entegrasyonları dahil",
+  "passed": 49,
+  "command": "python -m pytest -q",
+  "measured_at": "2026-11-26T16:39:41.243089+03:00",
+  "scope": "Tam pytest takımı; model kurulumu veya yeni model indirme yok.",
+  "warnings": 6,
+  "elapsed_seconds": 7.02
+}

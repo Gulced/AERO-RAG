@@ -22,3 +22,11 @@
 - Llama 3.1 8B yalnız kısa selam ile test edildi. Büyük sistem swap-out farkı nedeniyle iki model arasında havacılık kalitesi, Oracle veya structured karşılaştırması yapılmadı; 8B'nin sistematik olarak daha iyi veya kötü olduğu söylenemez. Sıralı Structured Output yalnız mock testlerle sınandı.
 - Bellek izleyicisi kısa 8B isteği sırasında görülen yüksek swap-out'u istek bitmeden durduramadı. Sonradan aşama sonu 1 GiB sistem swap-out farkı uyarısı eklendi; sayaçlar sistem genelidir ve bir sürecin tek başına neden olduğunu ispatlamaz. Her spike'ı önleyeceği garanti değildir.
 - Model seçimi ve sıralı Structured Output için 36 hafif otomatik test geçti; 8B testindeki yüksek swap sonrası E5 modelini yükleyen üç entegrasyon testi bu turda tekrar çalıştırılmadı. Bu üç test önceki aşamada 27/27 tam test kapsamında geçmişti.
+
+## Streamlit ve çalıştırma sınırları
+
+- Son gerçek 3B arayüz denemesi aktif sistem swap-out korumasında üretimden önce durdu; güncel uçtan uca cevap testi tamamlanmış değildir.
+- Atıf kimliği kontrolü, cümlenin kaynakla gerçekten desteklendiğini veya doğru olduğunu doğrulamaz. Atıfsız cevap doğrulanmış gösterilmez; bağlam ayrı listelenir.
+- Geçmiş deneyler sınırlı sayıdadır, insan tarafından doğrulanmış kapsamlı bir altın standart ve doğruluk yüzdesi yoktur. Başarısız ve yarıda kalan ölçümler sonuç sayılmaz.
+- Oturum sonuçları kalıcı sohbet arşivi değildir. Yükleme bileşeni belgeleri indekse eklemez. Kimlik doğrulama veya çok kullanıcılı dağıtım tasarlanmamıştır; sunucu localhost içindir.
+- Görsel PDF içerikleri OCR veya multimodal analizden geçmez. Prompt Guard 2, LlamaFirewall, Llama Guard 3 1B ve Muse bileşenleri planlıdır; kurulu veya aktif kabul edilmez.

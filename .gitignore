@@ -59,3 +59,4 @@ id_ed25519*
 !results/llama_model_comparison.json
 !results/llama_model_performance.json
 !results/llama_structured_comparison.json
+!results/ui_test_status.json

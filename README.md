@@ -61,3 +61,9 @@ Bellek verimli deneysel seçenek: `.venv/bin/python -m src.cli --sequential --mo
 Model seçimi: `python -m src.cli --sequential --model llama3.2:3b --mode rag --question "SMS nedir?"`. Sıralı `--structured` da kod olarak desteklenir fakat 8B karşılaştırması bellek durdurması nedeniyle gerçek modelle sınanmadı. 8B kısa testi ve bellek olayı için [deney günlüğüne](docs/experiment_log.md) bakın.
 
 Düşük Bellek Modu arayüz seçeneği ve CPU worker yapılandırması hazırlanmıştır. Kesin bağlam ve kaynak bütünlüğü denetimi doğrulanana kadar bu mod model yüklemeden durur; henüz gerçek modelle test edilmemiştir.
+
+### Yerel çalışma profilleri
+
+Asistandaki varsayılan Ekonomik Mod, yerel LlamaFirewall kural taramasını, E5/Chroma erişimini ve MiniLM yeniden sıralamasını sıralı süreçlerle kullanır. Prompt Guard ve Llama Guard bu modda çalışmaz; tam AI güvenlik koruması sağlamaz. Tam Korumalı Mod bu modelleri de zorunlu kullanır ve hata halinde sessizce geri dönmez. Baseline, standart RAG ve karşılaştırma Deneysel Moddadır. Structured Output tüm profillerde seçilebilir; JSON, şema ve kaynak kimliği ayrı değerlendirilir. JSON geçerliliği olgusal doğruluk değildir. Düşük Bellek Modu kesin bağlam doğrulaması tamamlanana kadar engellidir.
+
+26 Kasım 2026 tarihinde aynı soru için gerçek tarayıcı Baseline, standart RAG, Ekonomik ve Tam Korumalı sorguları tamamlandı; bu gözlem bütün koşullarda başarı garantisi değildir. Ekonomik structured denemesinde şema geçerli olsa da model yetersiz kanıt yanıtı verdi ve atıf üretmedi. Ayrıntı `results/economy_ui_probe_9a23604.json` dosyasındadır.

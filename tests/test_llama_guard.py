@@ -71,7 +71,7 @@ def test_ui_guard_option_and_status(monkeypatch):
     monkeypatch.setattr(assistant,'SequentialEngine',Fake)
     app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/'app.py'),default_timeout=15).run()
     app.radio[0].set_value('Yapay Zekâ Asistanı').run()
-    next(c for c in app.checkbox if c.label.startswith('Llama Guard ile')).check()
+    app.selectbox[0].set_value('Tam Korumalı Mod')
     app.text_area[0].set_value('Soru');app.button[0].click().run()
     assert not app.exception and seen[0]['content_guard_enabled'] is True
     assert any('Llama Guard 3 1B girdi ve çıktı: Etkin' in x.value for x in app.caption)

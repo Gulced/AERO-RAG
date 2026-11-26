@@ -40,7 +40,8 @@ def execute(request):
             from .embeddings import Embedder
             result=Retriever(embedder=Embedder(device='cpu',batch_size=1)).search(request['question'],top_k=10)
         else:
-            result=Retriever().search(request['question'],top_k=10)
+            from .embeddings import Embedder
+            result=Retriever(embedder=Embedder(batch_size=1)).search(request['question'],top_k=10)
     elif kind=='reranking':
         from .reranker import BGEReranker
         # The parent continuously watches memory and terminates this worker on sustained pressure.

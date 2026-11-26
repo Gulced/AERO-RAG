@@ -61,7 +61,7 @@ def test_ui_low_mode_passed_to_engine(monkeypatch):
     app.radio[0].set_value('Yapay Zekâ Asistanı').run()
     checkbox=next(x for x in app.checkbox if x.label=='Düşük Bellek Modu')
     checkbox.check();app.text_area[0].set_value('Test');app.button[0].click().run()
-    assert not app.exception and calls==[{'model':'llama3.2:3b','low_memory':True}]
+    assert not app.exception and calls==[{'model':'llama3.2:3b','local_security':True,'low_memory':True}]
 
 
 def test_reranking_worker_cpu_batch_one(monkeypatch):

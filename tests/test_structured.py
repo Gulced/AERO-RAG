@@ -34,7 +34,7 @@ def test_no_retrieval_and_common_instructions():
         model='dummy'; parameters={}
         def generate(self,*a,**kw): raise AssertionError('Kaynak yokken model çağrılmamalı')
     r=generate_structured(Dummy(),'soru','rag',[])
-    assert r['validation']['data']['answer_status']=='insufficient_evidence'
+    assert r['validation']['data'] is None and r['validation']['json_valid'] is None and r['raw_output'] is None
     baseline=messages_for('soru','baseline',[],'improved')[0]['content']
     rag=messages_for('soru','rag',[SOURCE],'improved')[0]['content']
     from src.structured import COMMON

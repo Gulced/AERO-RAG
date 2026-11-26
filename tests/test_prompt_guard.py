@@ -55,8 +55,9 @@ def test_incomplete_security_results_fail_closed(monkeypatch):
 def test_guard_ui_is_disabled_and_clear():
     app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/'app.py'),default_timeout=15).run()
     app.radio[0].set_value('Yapay Zekâ Asistanı').run()
-    assert any('DISABLED' in x.value for x in app.info)
-    assert not next(c for c in app.checkbox if 'Prompt Guard 2' in c.label).value
+    assert any('tam AI güvenlik koruması sağlamaz' in x.value for x in app.caption)
+    assert app.selectbox[0].value=='Ekonomik Mod'
+    assert any('Prompt Guard 2: DISABLED' in x.value for x in app.caption)
 
 def test_allowed_scans_preserve_metadata_and_are_sequential(monkeypatch):
     stages=[]

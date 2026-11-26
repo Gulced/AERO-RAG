@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-26",
+  "question": "SMS'in dört temel bileşeni nelerdir?",
+  "method": "Gerçek yerel Streamlit tarayıcı gözlemi; süreler arayüzde gösterilen değerlerdir.",
+  "tests": [
+    {"test":"B", "mode":"baseline", "status":"completed", "total_seconds":12.39, "generation_seconds":9.00, "quality":"Bileşenler yanlış adlandırıldı; doküman desteği yok."},
+    {"test":"C", "mode":"standard_rag", "status":"completed", "total_seconds":14.59, "generation_seconds":2.65, "context_pdf_pages":[7,76,22], "citations":"none", "quality":"Bileşen listesi güvenilir değil."},
+    {"test":"D", "mode":"economy_reranked_rag", "status":"completed", "total_seconds":21.30, "generation_seconds":2.82, "context_pdf_pages":[7,1,22], "citations":"none", "quality":"Dört temel bileşen doğru adlandırıldı."},
+    {"test":"E", "mode":"protected_reranked_rag", "status":"completed", "total_seconds":45.57, "generation_seconds":3.11, "context_pdf_pages":[7,1,22], "citations":"none", "security":"LlamaFirewall, Prompt Guard ve Llama Guard girdi/çıktı ALLOW; güvenlik kararı doğruluk garantisi değildir."},
+    {"test":"structured", "mode":"economy_reranked_rag", "status":"completed", "total_seconds":22.13, "generation_seconds":3.49, "json_valid":true, "schema_valid":true, "citation_validation_status":"insufficient_evidence", "citations":"none", "model_outcome":"insufficient_evidence", "context_pdf_pages":[7,1,22]}
+  ],
+  "limitations":"Bu tarayıcı gözlemleri için aşama bazlı tepe RSS, başlangıç belleği ve swap ölçümü kaydedilmedi; değer uydurulmamıştır. Structured sonuç yalnız biçim ve şema bakımından geçerlidir."
+}

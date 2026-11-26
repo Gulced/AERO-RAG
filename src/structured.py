@@ -84,7 +84,7 @@ def generate_structured(llm,question,mode,selected,prompt_variant='improved'):
     if mode not in ('baseline','rag'): raise ValueError('Geçersiz mod')
     if prompt_variant not in ('old','improved'): raise ValueError('Geçersiz prompt')
     if mode=='rag' and not selected:
-        return {'raw_output':None,'validation':{'json_valid':True,'schema_valid':True,'data':{'answer_status':'insufficient_evidence','claims':[],'limitations':['Kaynak bulunamadı.']},'errors':[],'missing_source_claims':[],'invalid_source_ids':[],'citations':[],'citation_validation_status':'no_retrieval_results'},'generation_latency_ms':0,'eval_count':0,'prompt_eval_count':0,'done_reason':'no_sources'}
+        return {'raw_output':None,'validation':{'json_valid':None,'schema_valid':None,'data':None,'errors':['Kaynak bulunmadı; model çağrılmadı, JSON üretilmedi.'],'missing_source_claims':[],'invalid_source_ids':[],'citations':[],'citation_validation_status':'no_retrieval_results'},'generation_latency_ms':0,'eval_count':0,'prompt_eval_count':0,'done_reason':'no_sources'}
     model=StructuredRAG if mode=='rag' else StructuredBaseline
     response=llm.generate(messages_for(question,mode,selected,prompt_variant),output_schema=model.model_json_schema())
     return {'raw_output':response['answer'],'validation':validate_output(response['answer'],mode,selected),'generation_latency_ms':response['latency_ms'],

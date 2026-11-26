@@ -69,9 +69,9 @@ def run_worker(request,timeout=300):
     return data['result'],metrics
 
 class SequentialEngine:
-    def __init__(self,model=LLM_MODEL,parameters=None,low_memory=False,security_enabled=False,content_guard_enabled=False):
+    def __init__(self,model=LLM_MODEL,parameters=None,low_memory=False,security_enabled=False,content_guard_enabled=False,local_security=False):
         if low_memory and (model != LLM_MODEL or parameters is not None): raise ValueError('Düşük bellek modu sabit 3B model ve parametreleri kullanır.')
-        self.model=model; self.low_memory=low_memory; self.security_enabled=security_enabled; self.content_guard_enabled=content_guard_enabled
+        self.model=model; self.low_memory=low_memory; self.security_enabled=security_enabled; self.content_guard_enabled=content_guard_enabled; self.local_security=local_security or security_enabled
         self.parameters=dict(LOW_MEMORY_PARAMETERS if low_memory else GENERATION_PARAMETERS if parameters is None else parameters)
     def answer(self,question,mode,oracle_sources=None,fixed_chunks=None,structured=False,progress=None):
         def emit(stage):
@@ -91,6 +91,7 @@ class SequentialEngine:
                 checked['phase']=kind; checked['source_id']=value.get('source_id')
                 security.append(checked)
                 if checked.get('decision')!='ALLOW': raise SecurityStop(checked)
+            if not self.security_enabled: return
             try:
                 result,measure=run_worker({'stage':'security','items':items})
                 if measure.get('memory_alert'): raise RuntimeError('Güvenlik taramasında yüksek swap-out')
@@ -107,7 +108,7 @@ class SequentialEngine:
                     item['decision']=checked.get('decision','ERROR')
                     raise SecurityStop(item)
             if len(result.get('items',[]))!=len(items): raise SecurityStop({'decision':'ERROR','reason':'Eksik tarama','phase':kind})
-        if self.security_enabled: security_scan([{'text':question}],'question')
+        if self.local_security: security_scan([{'text':question}],'question')
         def content_check(answer=None):
             from .security.schemas import SecurityStop
             from .security.content_safety import enforce
@@ -141,9 +142,9 @@ class SequentialEngine:
         if mode!='baseline' and not selected:
             result={'question':question,'mode':mode,'answer':INSUFFICIENT,'model':self.model,'selected_chunks':[],'retrieved_chunks':retrieved,'citations':[],'invalid_citations':[],'citation_validation_status':'no_retrieval_results','generation_parameters':dict(self.parameters),'metrics':metrics,'total_latency_ms':(time.perf_counter()-start)*1000,'structured':structured}
             if structured:
-                result['validation']={'json_valid':True,'schema_valid':True,'data':{'answer_status':'insufficient_evidence','claims':[],'limitations':['Kaynak bulunamadı.']},'errors':[],'missing_source_claims':[],'invalid_source_ids':[],'citations':[],'citation_validation_status':'no_retrieval_results'}
+                result['validation']={'json_valid':None,'schema_valid':None,'data':None,'errors':['Kaynak bulunmadı; model çağrılmadı, JSON üretilmedi.'],'missing_source_claims':[],'invalid_source_ids':[],'citations':[],'citation_validation_status':'no_retrieval_results'}
             return result
-        if self.security_enabled and selected:
+        if self.local_security and selected:
             security_scan([{'text':c['text'],'source_id':c['source_id']} for c in selected],'sources')
         if structured:
             from .structured import messages_for,StructuredBaseline,StructuredRAG

@@ -1,0 +1,39 @@
+{
+  "identity": {
+    "pipeline_version": "1.0.2",
+    "model": "intfloat/multilingual-e5-small",
+    "collection": "aero_rag_v1",
+    "chunk_size": 350,
+    "chunk_overlap": 50,
+    "batch_size": 16,
+    "distance": "cosine",
+    "sources": {
+      "faa_sms_ac_120_92d": "83d0134fadfb925cb3573139ba8d74668fd9f0adeb69efc63e03020f7ee73935",
+      "faa_risk_management_faa_h_8083_2a": "519443a598eedd34c1824ad2ea482f393af0b80e52649e33c0e24a351e4c78bf"
+    }
+  },
+  "status": "complete",
+  "chunk_count": 470,
+  "completed_at": "2026-11-26T11:18:43.736937+00:00",
+  "statistics": {
+    "total_pages": 228,
+    "indexable_pages": 225,
+    "skipped_pages": {
+      "faa_sms_ac_120_92d": [],
+      "faa_risk_management_faa_h_8083_2a": [
+        1,
+        49,
+        80
+      ]
+    },
+    "chunks_by_document": {
+      "faa_sms_ac_120_92d": 289,
+      "faa_risk_management_faa_h_8083_2a": 181
+    },
+    "total_chunks": 470,
+    "average_tokens_including_prefix_and_special": 277.9574468085106,
+    "embedding_seconds": 4.040091750095598,
+    "total_seconds": 9.481572249991586,
+    "device": "mps"
+  }
+}

@@ -1,0 +1,18 @@
+# Teknik sözlük
+
+- **Normal LLM (baseline):** Soru doğrudan modele gönderilir; PDF getirimi kullanılmaz. Modelin bilgisi eski veya hatalı olabilir.
+- **RAG:** Soru ile ilgili kaynak parçaları getirilir ve modelin yanıt bağlamına eklenir. Getirim veya model hatasını tek başına ortadan kaldırmaz.
+- **Embedding:** Metni anlamsal arama için sayısal vektöre dönüştüren gösterimdir. E5 bu projede 384 boyut üretir.
+- **Kosinüs benzerliği:** İki vektörün açı benzerliği, normalize vektörler için noktasal çarpımdır. Chroma cosine uzaklığında benzerlik `1 - distance` olarak hesaplanır; olasılık veya doğruluk yüzdesi değildir.
+- **Chunk / overlap:** Bir sayfadan alınan metin parçası / ardışık parçaların paylaştığı orijinal tokenlar.
+- **Temperature / top-p:** Üretimde token seçim dağılımını etkileyen parametrelerdir. Sıfır sıcaklık ve seed tekrar edilebilirliği destekler; farklı sürüm ve donanımda birebir sonuç garantilemez.
+- **Seed:** Rastgele sayı üretimi için başlangıç değeri.
+- **Context window / token limit:** Modelin giriş ve çıktı için kullanabildiği bağlam ile üretilecek en çok token sayısı. Projede `num_ctx=4096`, `num_predict=512`; giriş tahmini Llama tokenizer'ı kullanılmadığından kesin değildir.
+- **Atıf doğrulaması:** Kod, `[S1]` kimliğinin gönderilen parçalardan biri olup olmadığını ve kimliğin metadata eşleşmesini kontrol eder. Bu kontrol, cümlenin kaynak tarafından desteklendiğini değerlendirmez.
+- **Reranker:** Getirilen adayları ikinci aşamada yeniden sıralayan model veya bileşen; bu projede henüz yok.
+
+- **Structured Output / JSON Schema:** Model çıktısını belirlenmiş alan ve türlere göre sınırlama / bu sözleşmenin makinece okunur tanımıdır. JSON'un sözdizimi, şema kuralları ve gerçek anlam ayrı ayrı denetlenir; geçerli JSON bile yanlış bilgi içerebilir.
+- **Prompt Engineering:** Modele verilen talimatları ve bağlamın sunuluşunu hedef davranışı sınamak üzere tasarlama sürecidir; talimatlara kesin uyum sağlamaz.
+- **repeat_penalty:** Daha önce üretilmiş tokenları yeniden seçmeyi cezalandıran üretim ayarıdır. Tekrarı azaltabilir ama cevabın doğruluğunu garanti etmez.
+- **Yazılım testi / LLM doğruluk testi:** Yazılım testi beklenen biçim, hataların ele alınması ve veri akışını denetler; LLM doğruluk testi ise cevap iddialarını kaynaklara karşı bağımsız ve alan uzmanlığıyla değerlendirir. Biri diğerinin yerine geçmez.
+- **Kaynak kimliği / anlamsal kaynak doğrulama:** İlki verilen S kodunun gönderilen parça listesine ve metadata'ya bağlanıp bağlanmadığını; ikincisi kaynak metninin ilgili iddiayı gerçekten destekleyip desteklemediğini inceler. Bu projede ikincisi otomatik uygulanmıyor.

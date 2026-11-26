@@ -1,0 +1,47 @@
+# AERO-RAG
+
+AERO-RAG, FAA'nın havacılık emniyeti (Aviation Safety) belgelerinde Türkçe sorguyla kaynaklı metin aramayı amaçlayan akademik bir prototiptir. Aviation Security ayrı bir kavramdır. Gerçek uçuş kararları için kullanılmamalıdır.
+
+Mevcut aşamada PDF işleme, yerel E5 embedding, kalıcı ChromaDB, retrieval ve Ollama ile baseline/RAG cevap üretimi vardır; Streamlit arayüzü henüz geliştirilmemiştir.
+
+## Çalıştırma
+
+Python 3.13 sanal ortamı için `source .venv/bin/activate`; bağımlılıklar `requirements.txt` ve `requirements-lock.txt` içindedir. FAA belgelerinin ve kaynak kayıtlarının konumları `data/sources.json` dosyasındadır. Önceden indirilmiş `intfloat/multilingual-e5-small` modeli yerel Hugging Face önbelleğinde bulunmalıdır; çalışma kodu yeni model indirmez.
+
+```bash
+python -m src.ingest
+python -m pytest -q
+```
+
+İndeksleme `data/chroma_db/` içinde `aero_rag_v1` koleksiyonunu ve manifesti oluşturur. Kaynakların SHA-256 değerleri doğrulanır. Aynı girdilerin yeniden çalıştırılması deterministik ID ile çoğaltma yapmaz. Kaynak, model veya ayarlar değişirse işlem verileri silmeden durur; yeni indeks için eski dizini koruyarak farklı konuma taşıyın ve yeniden oluşturun. İşlem yarım kalırsa aynı girdilerle tekrar çalıştırılabilir. Eş zamanlı indeksleme çalıştırmayın.
+
+Python üzerinden arama:
+
+```python
+from src.retriever import Retriever
+retriever = Retriever()  # model bir kez yüklenir
+for result in retriever.search('SMS nedir?', top_k=10):
+    print(result['document_title'], result['pdf_page'], result['similarity'])
+```
+
+Skorlar kosinüs benzerliğidir; güven veya doğruluk yüzdesi değildir. Fiziksel sayfa 1 tabanlıdır; basılı numara güvenilir biçimde bulunamadığında boştur. Görsel içeren sayfalarda OCR yapılmaz. Ayrıntılar: [mimari](docs/architecture.md), [veri seti](docs/dataset.md) ve [yol haritası](docs/roadmap.md).
+
+## Terminalde cevap üretimi
+
+Ollama servisi ve `llama3.2:3b` yerel olarak hazır olmalıdır:
+
+```bash
+python -m src.cli --mode baseline --question "SMS nedir?"
+python -m src.cli --mode rag --question "SMS nedir?"
+python -m src.cli --mode compare --question "SMS nedir?"
+```
+
+Baseline doküman destekli değildir. RAG ilk 10 parçanın ilk 3'ünü bağlama koyar; kaynak kimliği kontrolü iddia-kaynak uyumunu doğrulamaz ve model atıf üretmeyebilir. Gerçek denemede yedi RAG yanıtının hiçbirinde doğrulanabilir kaynak kimliği oluşmadı. Bağlam sınırı Llama tokenizer'ı olmadan yaklaşık denetlenir; kesin kesilmeme garantisi vermez. Ham yanıtlar `results/generation_smoke_test.json`, ayrıntılı deney kaydı [experiment_log.md](docs/experiment_log.md) içindedir.
+
+Deneysel JSON Schema modu (eski serbest metin modu korunur):
+
+```bash
+python -m src.cli --mode rag --structured --question "SMS nedir?"
+```
+
+`validation` içinde JSON/şema ve kaynak kimliği kontrolü bulunur; ham çıktılar korunur. Şema veya kimlik geçerliliği cevap doğruluğu değildir. İlk karşılaştırmada yapılandırılmış modlar güvenilir yanıt üretmediğinden varsayılan yapılmamıştır. Sonuçlar `results/generation_improvement_test.json` içindedir.

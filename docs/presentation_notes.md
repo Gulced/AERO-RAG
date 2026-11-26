@@ -1,0 +1,10 @@
+# Sunum notları
+
+- Problem: Türkçe soruyla İngilizce FAA havacılık emniyeti belgelerinde ilgili kaynak bulmak ve kaynaklı yanıt üretmek.
+- Deney düzeneği: aynı yerel Llama modeli ve ayarlarıyla doküman bağlamı olmadan baseline ve ilk üç retrieval sonucuyla RAG; kapsamlı değerlendirme değildir.
+- Gerçek retrieval örneği: “Tehlike ve risk arasındaki fark nedir?” sorgusunda Risk Management Handbook dizini fiziksel 77. sayfa birinci, doğrudan tanımları içeren AC 120-92D fiziksel 17. sayfa ikinci sırada çıktı. Bu, reranker öncesi kaydedilen örnektir; ileride aynı veri ve sorguyla reranker sonrası karşılaştırılabilir. Henüz ölçülmüş bir iyileşme yoktur.
+- Atıf kimliğinin var olması, içerik desteğini kanıtlamaz; uçuş kararları için kullanılmaz.
+
+## Structured Output geliştirme deneyi
+
+İlk serbest metin RAG testinde 0/7 yanıt geçerli kaynak kimliği içeriyordu. Aynı yedi geliştirme sorusunda B (eski prompt + şema) 4/7, C (kısa prompt + şema) ve D (C + tekrar cezası) 2/7 şema geçerli, seçilen kimlikli yanıt üretti. Ancak bu yanıtların bazıları iddia yerine soruyu tekrar etti; sayılar **doğru kaynaklı cevap sayısı değildir**. Bunlar daha önce görülmüş geliştirme sorularıdır, bağımsız test değildir. Doğru cevabı ve iddia–kaynak uyumunu elle değerlendirmek gerekir. Sonraki aşamalarda yeni, bağımsız sorularla değerlendirme planlanabilir.

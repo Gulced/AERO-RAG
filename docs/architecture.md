@@ -1,0 +1,17 @@
+# Mimari
+
+`data/sources.json` → PyMuPDF sayfaları → E5 tokenizer ile sayfa içi parçalar → `passage: ` önekiyle normalize E5 embedding → cosine uzaklıklı `aero_rag_v1` ChromaDB koleksiyonu. Sorgu `query: ` önekiyle aynı modelden geçer; arama uzaklığı `1 - distance` olarak kosinüs benzerliğine dönüştürülür. Skorlar güven veya doğruluk ölçüsü değildir.
+
+- `config.py`: proje köküne göre yollar, model ve ayarlar.
+- `pdf_loader.py`: sayfa başına metin, muhafazakâr tekrarlı kenar temizliği, 1 tabanlı fiziksel sayfa, belirlenebilen basılı numara ve görsel işareti. Görsel işareti raster veya vektör çizimlerini kapsayabilir; OCR değildir.
+- `chunker.py`: 350 token hedefi, orijinal sayfa tokenlarında 50 token örtüşme; her parça için `passage:` ve özel tokenlar dahil model sınırı ayrıca doğrulanır. Uzun girdi tokenizer uyarısı tam sayfanın yalnızca token konumlarının çıkarılması sırasında oluşabilir; modele uzun sayfa verilmez.
+- `embeddings.py`: yerel önbellekten E5, `trust_remote_code=False`, 16'lı gruplar, normalize 384 boyut, sonlu değer ve norm kontrolü; MPS hatasında CPU'ya geçiş.
+- `vector_store.py`: explicit embedding, cosine mesafe, deterministik kimlikle upsert.
+- `ingest.py`: kaynak hash doğrulaması, kimlik/parametre manifesti, uyuşmazlık veya yabancı kayıt durumunda silmeden durma. Kesilen işlemler aynı kaynaklar ile tekrar çalıştırılabilir. Eş zamanlı yazma desteklenmez.
+- `retriever.py`: modelin tekrar kullanılabildiği Türkçe sorgu araması ve gelecekte takılabilecek sıralayıcı arayüzü.
+
+Basılı sayfa numaraları yalnızca sayfa kenarında açıkça ve tekil olarak tespit edildiğinde kaydedilir; bu yöntem tüm düzenlerde kesin sonuç vermez. Fiziksel sayfa her zaman ayrı saklanır. Tekrarlı kenar temizliği ve metin okuma sırası kusursuz değildir; tablolar, dizin sayfaları ve görseller erişimi etkileyebilir. Parça kimliği belge kimliği, fiziksel sayfa, sıra ve metin içeriğinden türetilir. Manifest model adı, işlem sürümü, ayarlar ve kaynak SHA-256 değerlerini kaydeder; modelin Hugging Face revizyon hash'ini sabitlemez.
+
+## Üretim katmanı
+
+`rag.py`, baseline için retrieval açmadan doğrudan `llm.py` adaptörünü çağırır; RAG için `retriever.py` üzerinden 10 aday getirir, ilk üçünü `prompts.py` ile güvenilmeyen JSON verisi olarak Ollama'ya gönderir. `citations.py` çıktıdaki `[S…]` kimliklerini seçilmiş parçaların metadata kayıtlarıyla eşleştirir; anlamsal doğrulama yapmaz. `schemas.py` ölçümleri ve kaynakları, `cli.py` terminal kullanımını sağlar. `AnswerEngine` adaptör ve retrieval bağımlılıklarını dışarıdan alabilir; gelecekteki yeniden sıralama veya doğrulama katmanları için modülerdir. Kesin Llama token sayımı bulunmadığından bağlam kontrolü yalnızca yaklaşık bir ön kontroldür; [sınırlılıklara](limitations.md) bakın.

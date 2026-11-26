@@ -1,0 +1,13 @@
+{
+  "identity": {
+    "model": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+    "revision": "4cde9d208e19519c36917aa170fffc7e381aa0ad",
+    "prompt": "Read the diagram title and visible text. Describe boxes, arrows, decisions and overall purpose. State uncertainty and do not invent details.",
+    "max_new_tokens": 256,
+    "device": "cpu",
+    "schema_version": 1
+  },
+  "results": {},
+  "status": "pending",
+  "reason": "Aktif swap-out nedeniyle gerçek model yüklemesi ertelendi."
+}

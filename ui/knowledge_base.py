@@ -15,6 +15,9 @@ def render():
             path=PDF_DIR/src.get('filename','')
             if path.is_file(): st.download_button('PDF dosyasını indir',path.read_bytes(),file_name=path.name,mime='application/pdf',key='pdf_'+src['document_id'])
             else: st.warning('Yerel PDF bulunamadı.')
+    st.divider()
+    from .multimodal import render as render_visuals
+    render_visuals()
     st.divider();st.subheader('Gelecekteki belge alanı')
     st.file_uploader('PDF seçimi · deneysel alan',type=['pdf'],help='Seçilen dosya indekse eklenmez ve kalıcı olarak kaydedilmez.')
     st.info('PDF seçimi yalnızca ön hazırlıktır. Yeni belgeler mevcut araştırma indeksine eklenmez; ayrı kullanıcı koleksiyonu gelecekte geliştirilebilir.')

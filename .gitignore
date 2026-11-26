@@ -101,3 +101,9 @@ id_ed25519*
 !results/nli_checkpoint_development_78ce5d9.json
 !results/nli_checkpoint_rag_78ce5d9.json
 !results/nli_checkpoint_system_78ce5d9.json
+
+!results/vlm_model_comparison.json
+!results/vlm_smoke_test.json
+!results/vlm_pdf_evaluation.json
+!results/vlm_performance.json
+!results/vlm_checkpoint_f2ee9ac.json

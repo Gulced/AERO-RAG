@@ -99,3 +99,7 @@ Model confidence sınıf skorudur; probability calibration bu skorların gerçek
 ## Checkpoint ve bellek
 
 Checkpoint her tamamlanan tahmini diskte güvenle saklar; resume daha önceki sonuçları atlar ve veri/ayar/revision uyumluluğu arar. Küçük grup başına bir model yükleme maliyeti vardır, ancak model gereksiz uzun süre bellekte tutulmaz. 12/24 sonrasında bellek koruması durdurdu; kısmi sonuçlardan bütün set doğruluğu hesaplanmaz. İlk yüksek skorlu yanlış neutral tahmini ve sonraki yanlışlar silinmez.
+
+## Yerel VLM hazırlığı
+
+SmolVLM2 500M, SigLIP vision encoder ve dil decoder kullanır. OCR yazıyı okuma, diagram understanding kutu ve ok ilişkilerini anlama, visual grounding açıklamayı görüntüye bağlamadır. Visual hallucination görünmeyen bilgi üretilmesidir. Bu aşamada aktif swap nedeniyle model çalışmadı; iki FAA diyagramına ait kayıtlı görsel inceleme insan onaylı gold standard değildir. Görsel açıklama çıkarımı tek başına multimodal RAG değildir. Checkpoint/resume ile tamamlanan sonuç model ve kaynak hash'iyle saklanır; atomic write yarım dosya riskini azaltır.

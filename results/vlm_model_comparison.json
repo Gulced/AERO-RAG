@@ -1,0 +1,76 @@
+{
+  "recorded_at": "2026-11-26T21:30:22.586180+03:00",
+  "model": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+  "revision": "4cde9d208e19519c36917aa170fffc7e381aa0ad",
+  "status": "completed_research",
+  "selected_model_weights_bytes": 2029990624,
+  "model_download": "completed",
+  "candidates": [
+    {
+      "model": "SmolVLM2 500M",
+      "developer": "Hugging Face",
+      "parameters": "~0.5B, kesin toplam ölçülmedi",
+      "vision_encoder": "SigLIP",
+      "license": "Apache-2.0",
+      "weight_bytes": 2029990624,
+      "device_compatibility": "CPU/MPS gerçek test yok",
+      "turkish": "doğrulanmadı",
+      "quantization": "F32 resmî ağırlık",
+      "ocr": "model kartında TextOCR eğitimi; bu görevde gerçek ölçüm yok"
+    },
+    {
+      "model": "SmolVLM2 2.2B",
+      "developer": "Hugging Face",
+      "parameters": "~2B (kart); kesin toplam ölçülmedi",
+      "vision_encoder": "SigLIP",
+      "license": "Apache-2.0",
+      "device_compatibility": "ölçülmedi",
+      "weight_files_estimated_bytes": "4.96 GB + 4.03 GB (resmî F32 dosyalar)",
+      "quantization": "alternatif sürümler var; doğrulanmadı"
+    },
+    {
+      "model": "Qwen2.5-VL 3B",
+      "developer": "Qwen",
+      "parameters": "kesin toplam doğrulanmadı",
+      "vision_encoder": "ViT",
+      "license": "depo lisansı ayrıca doğrulanmalı",
+      "device_compatibility": "ölçülmedi",
+      "quantization": "Ollama seçenekleri mevcut; varyant ve bellek ölçülmedi",
+      "turkish": "performans doğrulanmadı"
+    },
+    {
+      "model": "Gemma 3 4B",
+      "developer": "Google",
+      "parameters": "kesin toplam doğrulanmadı",
+      "vision_encoder": "SigLIP ailesi / kaynak eşlemesi ayrıca doğrulanmalı",
+      "license": "Gemma lisansı",
+      "device_compatibility": "ölçülmedi",
+      "quantization": "Ollama seçenekleri mevcut; varyant ve bellek ölçülmedi",
+      "turkish": "performans doğrulanmadı"
+    },
+    {
+      "model": "SmolVLM 256M",
+      "developer": "Hugging Face",
+      "parameters": "~0.3B (kart), kesin toplam ölçülmedi",
+      "vision_encoder": "SigLIP",
+      "license": "Apache-2.0",
+      "device_compatibility": "ölçülmedi",
+      "weight_bytes_approx": 513000000,
+      "quantization": "BF16",
+      "turkish": "doğrulanmadı"
+    }
+  ],
+  "decision": "SmolVLM2 500M; küçük yerel Apache 2.0 aday, diyagram başarısı ve Türkçe kullanımı doğrulanmadı.",
+  "memory_estimate": "F32 ağırlıklar 2,03 GB; gerçek RAM, resim işleme, KV cache ve runtime ek maliyeti ölçülmedi.",
+  "current_memory": {
+    "free_percent": 34,
+    "sample_interval_seconds": 2,
+    "page_size_bytes": 16384,
+    "swapout_pages": [
+      0,
+      2600,
+      5228
+    ],
+    "note": "Aktif sistem genelinde swap-out; modele atfedilemez."
+  }
+}

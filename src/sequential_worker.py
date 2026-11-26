@@ -12,7 +12,10 @@ def worker_memory():
 
 def execute(request):
     kind=request['stage']; start=time.perf_counter(); before=worker_memory() if kind not in ('generation','content_guard') else {'rss_peak_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'mps':'not loaded'}
-    if kind=='nli_checkpoint':
+    if kind=='vlm':
+        from .multimodal.worker import execute as vlm_execute
+        result=vlm_execute(request)
+    elif kind=='nli_checkpoint':
         from .verification.nli_verifier import scan
         from .verification.checkpoint import load_or_create,save
         from .reranker import memory_snapshot

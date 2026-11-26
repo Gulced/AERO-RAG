@@ -1,0 +1,8 @@
+{
+  "recorded_at": "2026-11-26T21:30:22.586180+03:00",
+  "model": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+  "revision": "4cde9d208e19519c36917aa170fffc7e381aa0ad",
+  "status": "not_run",
+  "reason": "Aktif swap-out bellek baskısı; gerçek model inference yapılmadı.",
+  "metrics": null
+}

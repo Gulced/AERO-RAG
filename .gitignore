@@ -56,3 +56,6 @@ id_ed25519*
 !results/sequential_memory_performance.json
 !results/oracle_context_test.json
 !results/sequential_cli_validation.json
+!results/llama_model_comparison.json
+!results/llama_model_performance.json
+!results/llama_structured_comparison.json

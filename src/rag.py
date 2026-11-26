@@ -1,14 +1,14 @@
 """Bağımsız baseline ve kaynak sınırlı RAG orkestrasyonu."""
 import time
-from .config import RETRIEVAL_TOP_K, CONTEXT_CHUNKS
+from .config import RETRIEVAL_TOP_K, CONTEXT_CHUNKS, LLM_MODEL
 from .llm import OllamaLLM
 from .prompts import baseline_messages, rag_messages, INSUFFICIENT
 from .citations import validate_citations
 from .schemas import GenerationResult
 
 class AnswerEngine:
-    def __init__(self, llm=None, retriever=None, retriever_factory=None):
-        self.llm=llm or OllamaLLM(); self._retriever=retriever; self._retriever_factory=retriever_factory; self._ranked_retriever=None
+    def __init__(self, llm=None, retriever=None, retriever_factory=None, model=LLM_MODEL):
+        self.llm=llm or OllamaLLM(model=model); self._retriever=retriever; self._retriever_factory=retriever_factory; self._ranked_retriever=None
     def _get_retriever(self):
         if self._retriever is None:
             if self._retriever_factory: self._retriever=self._retriever_factory()

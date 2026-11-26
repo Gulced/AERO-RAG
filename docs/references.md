@@ -19,3 +19,8 @@
 - [mMARCO veri kümesinin desteklenen dilleri](https://huggingface.co/datasets/unicamp-dl/mmarco)
 - [Ollama FAQ — keep_alive ve model belleği](https://docs.ollama.com/faq)
 - [PyTorch MPS arka ucu](https://pytorch.org/docs/stable/notes/mps.html)
+- [Ollama Llama 3.1 8B Q4_K_M model kaydı](https://ollama.com/library/llama3.1:8b-instruct-q4_K_M)
+- [llama.cpp quantization referansı](https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md)
+- [llama.cpp Q4_K_M tensör karışımı açıklaması](https://github.com/ggml-org/llama.cpp/blob/master/docs/backend/OPENVINO.md)
+- [Meta Llama 3.1 8B Instruct model kartı](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
+- [Meta Llama 3.2 3B Instruct model kartı](https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct)

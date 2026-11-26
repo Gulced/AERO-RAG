@@ -1,0 +1,6 @@
+{
+  "experiment_id": "llama-structured-v1-20261126",
+  "status": "not_run_memory_stop",
+  "reason": "8B kısa testinden sonra yüksek swap-out farkı nedeniyle tüm model deneyleri güvenle durduruldu; yalnız otomatik mock testler yapılabilir.",
+  "attempts": []
+}

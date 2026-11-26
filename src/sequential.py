@@ -17,11 +17,15 @@ def snapshot():
 
 def run_worker(request,timeout=300):
     ensure_memory_safe(); before=snapshot(); start=time.perf_counter()
+    if request['stage']=='generation':
+        if 'ollama_error' in before: raise WorkerError('Ollama model durumu kontrol edilemedi: '+before['ollama_error'])
+        others=[m for m in before['ollama_loaded_models'] if m!=request['model']]
+        if others: raise WorkerError('Başka Ollama modeli bellekte; eşzamanlı yükleme yapılmadı: '+', '.join(others))
     proc=subprocess.Popen([sys.executable,'-m','src.sequential_worker'],cwd=ROOT,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
     stopped=threading.Event(); reason=[]
     def monitor():
         previous=None; high=low=0
-        while not stopped.wait(2):
+        while not stopped.wait(1):
             try:
                 current=memory_snapshot()
                 if previous and current:
@@ -46,6 +50,11 @@ def run_worker(request,timeout=300):
         if proc.poll() is None: proc.terminate(); proc.wait(timeout=10)
     after=snapshot()
     metrics={'stage':request['stage'],'before':before,'after':after,'elapsed_seconds':time.perf_counter()-start,'worker_exit_code':proc.returncode}
+    if before.get('system') and after.get('system'):
+        old,new=before['system'],after['system']
+        swapout=max(0,new['swapouts']-old['swapouts'])*new['page_size']
+        metrics['system_swapout_delta_bytes']=swapout
+        metrics['memory_alert']=swapout>=1024**3
     if reason: raise WorkerError(reason[0])
     try: data=json.loads(out)
     except json.JSONDecodeError as exc: raise WorkerError(f"{request['stage']} geçersiz çıktı: {err[-500:]}") from exc
@@ -54,28 +63,49 @@ def run_worker(request,timeout=300):
     return data['result'],metrics
 
 class SequentialEngine:
-    def answer(self,question,mode,oracle_sources=None):
+    def __init__(self,model=LLM_MODEL,parameters=None): self.model=model; self.parameters=dict(GENERATION_PARAMETERS if parameters is None else parameters)
+    def answer(self,question,mode,oracle_sources=None,fixed_chunks=None,structured=False):
         if not question.strip(): raise ValueError('Soru boş olamaz')
         if mode not in ('baseline','rag','reranked_rag','oracle'): raise ValueError('Geçersiz mod')
         start=time.perf_counter(); metrics=[]; retrieved=[]; selected=[]
-        if mode in ('rag','reranked_rag'):
+        if mode in ('rag','reranked_rag') and fixed_chunks is not None:
+            selected=[dict(x,source_id=f'S{i+1}') for i,x in enumerate(fixed_chunks[:3])]
+        elif mode in ('rag','reranked_rag'):
             retrieved,m=run_worker({'stage':'retrieval','question':question}); metrics.append(m)
+            if m.get('memory_alert'): raise WorkerError('Retrieval aşamasında sistem genelinde yüksek swap-out; sonraki aşama durduruldu.')
             ordered=retrieved
             if mode=='reranked_rag':
                 ordered,m=run_worker({'stage':'reranking','question':question,'candidates':retrieved}); metrics.append(m)
+                if m.get('memory_alert'): raise WorkerError('Reranking aşamasında sistem genelinde yüksek swap-out; sonraki aşama durduruldu.')
             selected=[dict(x,source_id=f'S{i+1}') for i,x in enumerate(ordered[:3])]
         elif mode=='oracle':
             if not oracle_sources: raise ValueError('Oracle kaynakları yok')
             selected=[dict(x,source_id=f'S{i+1}') for i,x in enumerate(oracle_sources[:3])]
         if mode!='baseline' and not selected:
-            return {'question':question,'mode':mode,'answer':INSUFFICIENT,'model':LLM_MODEL,'selected_chunks':[],'retrieved_chunks':retrieved,'citations':[],'invalid_citations':[],'citation_validation_status':'no_retrieval_results','generation_parameters':dict(GENERATION_PARAMETERS),'metrics':metrics,'total_latency_ms':(time.perf_counter()-start)*1000}
-        messages=baseline_messages(question) if mode=='baseline' else rag_messages(question,selected)
-        try: response,m=run_worker({'stage':'generation','messages':messages}); metrics.append(m)
+            result={'question':question,'mode':mode,'answer':INSUFFICIENT,'model':self.model,'selected_chunks':[],'retrieved_chunks':retrieved,'citations':[],'invalid_citations':[],'citation_validation_status':'no_retrieval_results','generation_parameters':dict(self.parameters),'metrics':metrics,'total_latency_ms':(time.perf_counter()-start)*1000,'structured':structured}
+            if structured:
+                result['validation']={'json_valid':True,'schema_valid':True,'data':{'answer_status':'insufficient_evidence','claims':[],'limitations':['Kaynak bulunamadı.']},'errors':[],'missing_source_claims':[],'invalid_source_ids':[],'citations':[],'citation_validation_status':'no_retrieval_results'}
+            return result
+        if structured:
+            from .structured import messages_for,StructuredBaseline,StructuredRAG
+            structured_mode='baseline' if mode=='baseline' else 'rag'
+            messages=messages_for(question,structured_mode,selected,'improved')
+            schema=(StructuredBaseline if structured_mode=='baseline' else StructuredRAG).model_json_schema()
+        else:
+            messages=baseline_messages(question) if mode=='baseline' else rag_messages(question,selected)
+            schema=None
+        try: response,m=run_worker({'stage':'generation','messages':messages,'model':self.model,'parameters':self.parameters,'output_schema':schema}); metrics.append(m)
         except BaseException:
             try:
                 import ollama
-                ollama.Client().generate(model=LLM_MODEL,keep_alive=0)
+                ollama.Client(timeout=15).generate(model=self.model,keep_alive=0)
             except Exception: pass
             raise
-        cites,invalid,status=([],[],'not_applicable') if mode=='baseline' else validate_citations(response['answer'],selected)
-        return {'question':question,'mode':mode,'model':LLM_MODEL,'answer':response['answer'],'retrieved_chunks':retrieved,'selected_chunks':selected,'citations':cites,'invalid_citations':invalid,'citation_validation_status':status,'generation_parameters':dict(GENERATION_PARAMETERS),'generation_latency_ms':response['latency_ms'],'prompt_eval_count':response['prompt_eval_count'],'eval_count':response['eval_count'],'done_reason':response['done_reason'],'context_estimate':response['context_estimate'],'total_latency_ms':(time.perf_counter()-start)*1000,'metrics':metrics,'notice':'Bağlam kaynakları, model atıflarıyla aynı değildir; kimlik eşleşmesi anlamsal doğruluk garantisi değildir.' if mode!='baseline' else 'Doküman destekli değildir.'}
+        validation=None
+        if structured:
+            from .structured import validate_output
+            validation=validate_output(response['answer'],structured_mode,selected)
+            cites,invalid,status=validation['citations'],validation['invalid_source_ids'],validation['citation_validation_status']
+        else:
+            cites,invalid,status=([],[],'not_applicable') if mode=='baseline' else validate_citations(response['answer'],selected)
+        return {'question':question,'mode':mode,'model':self.model,'answer':response['answer'],'structured':structured,'validation':validation,'retrieved_chunks':retrieved,'selected_chunks':selected,'citations':cites,'invalid_citations':invalid,'citation_validation_status':status,'generation_parameters':dict(self.parameters),'generation_latency_ms':response['latency_ms'],'prompt_eval_count':response['prompt_eval_count'],'eval_count':response['eval_count'],'done_reason':response['done_reason'],'load_duration_ns':response.get('load_duration_ns'),'eval_duration_ns':response.get('eval_duration_ns'),'ollama_loaded_samples':response.get('ollama_loaded_samples',[]),'context_estimate':response['context_estimate'],'total_latency_ms':(time.perf_counter()-start)*1000,'metrics':metrics,'memory_alert':any(m.get('memory_alert',False) for m in metrics),'notice':'Bağlam kaynakları, model atıflarıyla aynı değildir; kimlik eşleşmesi anlamsal doğruluk garantisi değildir.' if mode!='baseline' else 'Doküman destekli değildir.'}

@@ -35,4 +35,6 @@ class OllamaLLM:
             raise OllamaConnectionError(f'Ollama isteği başarısız: {exc}') from exc
         latency=(time.perf_counter()-start)*1000
         return {'answer':response.message.content or '', 'latency_ms':latency,'prompt_eval_count':response.prompt_eval_count,
-                'eval_count':response.eval_count,'context_estimate':estimate,'done_reason':getattr(response,'done_reason',None)}
+                'eval_count':response.eval_count,'context_estimate':estimate,'done_reason':getattr(response,'done_reason',None),
+                'load_duration_ns':getattr(response,'load_duration',None),'eval_duration_ns':getattr(response,'eval_duration',None),
+                'total_duration_ns':getattr(response,'total_duration',None)}

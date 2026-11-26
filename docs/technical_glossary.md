@@ -53,3 +53,11 @@ Bir sorgu için `rel` insan/uzman tarafından doğrulanmış ilgili parçalar k�
 - **Retrieval/generation ayrımı:** İlgili bağlam retrieval'da yok ama Oracle'da yanıt iyiyse retrieval olası dar boğazdır. Doğru bağlamla bile cevap hatalıysa generation sorunu olabilir. Tek örnek nedensel kesinlik veya kapsamlı doğruluk ölçüsü sağlamaz.
 - **Checkpoint/resume:** Her tamamlanan sonucu atomik kaydetme ve yeniden çalıştırmada deney kimliği, soru, model, mod, ayarlar ile biten işleri atlama. Kesintide tamamlanan cevaplar korunur; devam etme otomatik doğruluk kontrolü değildir.
 - **Bellek–süre dengesi:** Model worker'larının ayrı süreçlerde sırayla yüklenmesi eşzamanlı yerleşik model miktarını azaltabilir, fakat her sorguda başlatma ve ağırlık yükleme maliyeti ekler. Toplam sistem kullanımında net azalma ancak karşılaştırılabilir uçtan uca ölçümlerle gösterilebilir.
+
+## Model kapasitesi ve quantization
+
+- **Parametre:** Modelin eğitimde öğrendiği sayısal ağırlık veya sapma değeridir. Parametre sayısı tek başına kalite veya gerçek bellek tüketimi ölçüsü değildir.
+- **Quantization:** Ağırlıkların daha düşük duyarlıklı biçimde temsil edilmesiyle disk/bellek ve hesaplama maliyetini azaltma yaklaşımıdır; bilgi kaybı kaliteyi etkileyebilir.
+- **FP16:** 16 bit kayan nokta gösterimi; **INT8** sekiz bit tamsayı temsil; **4-bit** daha az bit kullanan aileyi anlatır. Ölçekler ve diğer metadata nedeniyle gerçek dosya boyutu yalnızca parametre × nominal bit değildir.
+- **Q4_K_M:** GGUF/llama.cpp ailesinde ağırlıklı olarak 4-bit K-quant ve bazı daha yüksek bitli tensörleri karıştıran bir düzendir; her değerin birebir dört bit tutulduğu anlamına gelmez. Çalışma belleği model dosyası dışında bağlam önbelleği ve çalışma alanlarını da içerir.
+- **Model kapasitesi ve halüsinasyon:** Daha yüksek kapasite talimat izleme ve bilgi kullanımı için faydalı olabilir ancak doğru kaynak kullanımı, Türkçe anlatım veya doğruluk garantilemez. Bunlar kontrollü görev değerlendirmesiyle ölçülmelidir.

@@ -31,6 +31,22 @@ def test_baseline_and_oracle_skip_retrieval(monkeypatch):
     r=seq.SequentialEngine().answer('soru','oracle',[hit(1)])
     assert events==['generation','generation'] and r['selected_chunks'][0]['pdf_page']==1
 
+def test_model_selection_and_fixed_context(monkeypatch):
+    seen=[]
+    def run(req):
+        seen.append(req)
+        return {'answer':'yanıt [S1]','latency_ms':0,'prompt_eval_count':1,'eval_count':1,'done_reason':'stop','context_estimate':{}},{'stage':'generation'}
+    monkeypatch.setattr(seq,'run_worker',run)
+    result=seq.SequentialEngine(model='custom:8b').answer('soru','reranked_rag',fixed_chunks=[hit(3)])
+    assert result['model']=='custom:8b' and seen[0]['model']=='custom:8b'
+    assert [x['stage'] for x in seen]==['generation'] and result['selected_chunks'][0]['pdf_page']==3
+
+def test_other_model_is_not_unloaded_or_loaded_simultaneously(monkeypatch):
+    monkeypatch.setattr(seq,'ensure_memory_safe',lambda:None)
+    monkeypatch.setattr(seq,'snapshot',lambda:{'ollama_loaded_models':['other:model']})
+    with pytest.raises(seq.WorkerError,match='Başka Ollama modeli'):
+        seq.run_worker({'stage':'generation','model':'new:model'})
+
 def test_worker_failure(monkeypatch):
     monkeypatch.setattr(seq,'ensure_memory_safe',lambda:None); monkeypatch.setattr(seq,'snapshot',lambda:{})
     class Process:

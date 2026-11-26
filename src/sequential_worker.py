@@ -20,8 +20,22 @@ def execute(request):
         # The parent continuously watches memory and terminates this worker on sustained pressure.
         result=BGEReranker(batch_size=1,device='cpu',local_files_only=True,memory_check=lambda:None).rerank(request['question'],request['candidates'])
     elif kind=='generation':
+        import threading
+        import ollama
         from .llm import OllamaLLM
-        result=OllamaLLM(keep_alive=0).generate(request['messages'])
+        samples=[]; stop=threading.Event()
+        def monitor_model():
+            client=ollama.Client()
+            while not stop.wait(.15):
+                try:
+                    for m in client.ps().models:
+                        if m.model==request['model']:
+                            samples.append(m.model_dump(mode='json'))
+                except Exception: pass
+        thread=threading.Thread(target=monitor_model,daemon=True);thread.start()
+        try: result=OllamaLLM(model=request['model'],parameters=request.get('parameters'),keep_alive=0).generate(request['messages'],output_schema=request.get('output_schema'))
+        finally: stop.set();thread.join(timeout=3)
+        result['ollama_loaded_samples']=samples
     else: raise ValueError('Bilinmeyen worker aşaması')
     after=worker_memory() if kind!='generation' else {'rss_peak_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'mps':'Ollama ayrı süreçte'}
     return {'result':result,'worker_seconds':time.perf_counter()-start,'worker_memory_before':before,'worker_memory_after':after}

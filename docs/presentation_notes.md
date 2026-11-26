@@ -26,3 +26,7 @@ MiniLM 117.641.089 parametre; batch 1, CPU/MPS ayrı süreçler. Yedi önceden k
 Embedding → süreçten çıkış → MiniLM → süreçten çıkış → Ollama (`keep_alive=0`) sıralaması, aynı anda yerleşik modelleri azaltmak için tasarlandı. Önceki MiniLM örneğinde tehlike/risk için AC 17 tanımları 2→1 ve RMH 77 dizini 1→10 yükseldi. Türkçe mMARCO'nun yayımlanan eğitim dili listesinde yoktur; gözlem kapsamlı kalite ölçüsü değildir.
 
 Oracle, retrieval yerine önceden seçilmiş (insan kontrolü bekleyen) ilgili parçayı Llama'ya verir; son kullanıcı modu değildir. SMS dört bileşen sorusunda standart RAG yanlış liste, reranked ve Oracle aynı dört İngilizce bileşeni verdi. Tehlike/risk sorusunda Oracle'da doğru kaynak verilmesine karşın Türkçe ve anlatım sorunları sürdü. Bunlar küçük gözlemler; atıflar da doğrulanmadı. Checkpoint sayesinde biten sorular tekrar yük/üretim yapmadan atlanabilir.
+
+## 8B denemesi: performans ve bellek sınırı
+
+3.1 8B Q4_K_M 8.030.261.312 parametre, 4.920.738.944 bayt ağırlık dosyası (paket toplamı 4.920.753.328 bayt); kısa selamda yükleme 3,377 sn, altı token için yaklaşık 26,54 token/sn ve Ollama raporunda 5.280.104.447 bayt GPU ağırlıklı çalışma boyutu görüldü. Kısa örnekten genel model hızı veya kalite üstünlüğü çıkarılmaz. Aynı aşamada sistem genelinde 2.342,81 MiB swap-out farkı vardı; model boşaltıldı ve kıyas durdu. 8B havacılık cevapları, Oracle ve structured karşılaştırmaları ölçülmedi. 3B'nin iki soruluk altı RAG/Oracle yanıtında geçerli atıf yoktu. Türkçe her iki modelin resmî destekli dilleri arasında değildir.

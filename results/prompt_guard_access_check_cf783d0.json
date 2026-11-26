@@ -1,0 +1,54 @@
+{
+  "checked_at": "2026-11-26T19:38:26.665189+03:00",
+  "model": "meta-llama/Llama-Prompt-Guard-2-86M",
+  "local_huggingface_token_detected": false,
+  "model_config_cached": false,
+  "official_repo_access": "gated_or_approval_pending",
+  "request": "Hugging Face Hub config.json dry_run",
+  "downloaded": false,
+  "model_loaded": false,
+  "model_revision": null,
+  "parameter_count": null,
+  "weights_size_bytes": null,
+  "model_architecture_verified": false,
+  "class_mapping_verified": false,
+  "initial_four_case_test": "not_run_access_unverified",
+  "development_evaluation": "not_run_access_unverified",
+  "memory_measurement": {
+    "free_percent": 34,
+    "sampling": "vm_stat -c 4 2; 3 intervals",
+    "page_size_bytes": 16384,
+    "swap_in_pages": [
+      116,
+      24,
+      112
+    ],
+    "swap_out_pages": [
+      0,
+      0,
+      0
+    ],
+    "note": "Anlık sistem ölçümüdür; gerçek model yüklemesi için ayrı ön kontrol gereklidir."
+  },
+  "firewall_dependency_check": {
+    "source": "https://raw.githubusercontent.com/meta-llama/PurpleLlama/main/LlamaFirewall/pyproject.toml",
+    "version": "1.0.3",
+    "direct_requirements_satisfied": [
+      "torch",
+      "huggingface_hub",
+      "transformers",
+      "pydantic",
+      "typer",
+      "numpy"
+    ],
+    "not_installed": [
+      "codeshield",
+      "openai"
+    ],
+    "python_requires": "pyproject.toml içinde belirtilmemiş",
+    "runtime_compatibility": "doğrulanmadı"
+  },
+  "chroma_records": 470,
+  "pdf_hashes_match": true,
+  "notes": "Token veya kullanıcı kimliği kaydedilmedi; önceki sonuçlar değiştirilmedi."
+}

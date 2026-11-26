@@ -24,3 +24,11 @@ Model iki sınıflı logit üretir; worker, yapılandırmadaki resmî `id2label`
 ALLOW, BLOCK, REVIEW, ERROR, UNAVAILABLE ve DISABLED uygulama kararlarıdır; model sınıfları değildir. Korumalı modda yalnız ALLOW devam edebilir; hata veya eksik tarama güvenli sayılmaz. Araştırma modunda özellik açıkça kapalıdır ve korumasız olduğu belirtilir. Model şu anda indirilmiş veya gerçek taramayla doğrulanmış değildir. Geliştirme veri kümesi sentetiktir ve etiketleri provisional; bağımsız nihai test değildir.
 
 [PurpleLlama](https://github.com/meta-llama/PurpleLlama) araç ailesidir. [LlamaFirewall](https://github.com/meta-llama/PurpleLlama/tree/main/LlamaFirewall), çeşitli risklere yönelik tarayıcıları kullanan daha geniş bir güvenlik çerçevesidir; bu projede kurulu değildir. Prompt Guard cevapların doğruluğunu veya halüsinasyonu doğrulamaz.
+
+## Yetkilendirme ve kurulum kontrolü
+
+Hugging Face Hub `get_token()` yerel token bulamadı; resmî 86M deposunda `config.json` için kimlik bilgisi göstermeyen dry-run denemesi gated/erişim kısıtlı yanıtı verdi. Bu sonuç tek başına sunucuda onayın reddedildiğini kanıtlamaz: istemcinin tokenı görmemesi de aynı sonuca yol açabilir. Model indirilmedi, yüklenmedi; revizyon, gerçek ağırlık boyutu, parametre sayısı ve sınıf eşleştirmesi hâlâ doğrulanmadı. Dört örnek ve geliştirme kümesi deneyleri yapılmadı. Önceki not_run dosyaları korunmuştur; ayrı kayıt `results/prompt_guard_access_check_cf783d0.json`.
+
+Kullanıcı yerel Hugging Face CLI oturumunu bu Python ortamının kullandığı kullanıcı ve HOME bağlamında doğrulamalı ve Meta'nın resmî model sayfasında erişim onay durumunu kontrol etmelidir. Token değerini sohbet, dosya, log veya Git'e koymayın.
+
+LlamaFirewall 1.0.3 [resmî pyproject](https://github.com/meta-llama/PurpleLlama/blob/main/LlamaFirewall/pyproject.toml): mevcut torch, huggingface_hub, transformers, pydantic, typer ve numpy doğrudan alt sürüm sınırlarını karşılıyor; codeshield ve openai kurulu değil. Python sürümü için `requires-python` belirtilmemiş. Bu, Python 3.13 veya dolaylı bağımlılıklarla çalışma uyumluluğu kanıtı değildir. Kurulum yapılmadı; bağımlılık çakışmalarını ana ortamdan yalıtmak için gelecekte ayrı sanal ortam ve bağımlılık çözümleme önerilir.

@@ -31,3 +31,7 @@ Ollama sunucu ve CLI 0.40.18, Python istemcisi 0.6.3 olarak incelendi. Model yü
 ## Secure AI prototipi
 
 86M çok dilli tabanı nedeniyle aday seçildi. Hugging Face erişimi ve yerel ağırlıklar yok; model yüklenmedi. İsteğe bağlı doğrudan/dolaylı tarama worker entegrasyonu ve fail-closed karar altyapısı eklendi. Gerçek güvenlik deneyi tamamlanmadı; mock testleri gerçek ölçüm değildir.
+
+## Prompt Guard yetkilendirme kontrolü
+
+Yerel token saptanmadı ve resmî 86M model config dry-run gated yanıtı verdi. Model indirme ve deney durduruldu; eski deney kayıtları korundu. ChromaDB 470, iki PDF SHA-256 eşleşti.

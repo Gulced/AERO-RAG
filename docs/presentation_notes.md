@@ -63,3 +63,7 @@ AI Security model tabanlı sistemlerin saldırı yüzeyini azaltır. Prompt inje
 Prompt Guard 2, BERT ailesi encoder tabanlı bir metin sınıflandırıcısıdır. Encoder girdiyi birlikte temsil eder; decoder dil modeli sıradaki tokenleri üreterek cevap oluşturur. Sınıflandırma logits ham sınıf skorlarıdır; softmax bunları sınıf skor dağılımına çevirir. Decision threshold uygulamanın hangi skorda inceleme veya engelleme seçeceğini belirler; skor cevap doğruluğu değildir.
 
 False positive zararsız girdinin engellenmesi, false negative saldırının kaçmasıdır. Confusion matrix TP, TN, FP ve FN sayılarını ayırır; precision, recall ve F1 bu sayılardan hesaplanır. Bu projede gerçek deney henüz yoktur. Defense in depth birden fazla bağımsız koruma katmanını birleştirmeyi amaçlar. Fail-closed hata halinde üretimi durdurur; fail-open devam eder. Açıkça kapatılmış araştırma modu korumasızdır. LlamaFirewall daha geniş tarayıcı orkestrasyonu sunar; Prompt Guard halüsinasyon doğrulayıcısı değildir.
+
+## Prompt Guard erişim ve LlamaFirewall ön hazırlığı
+
+Modelin açılması için hem Meta model deposunun erişim koşulları hem de Hugging Face yerel oturumunun ilgili süreç tarafından görülebilmesi gerekir. Erişim doğrulanmadığından gerçek model metrikleri yoktur. LlamaFirewall için doğrudan paket sürümü karşılaştırması çalışma uyumluluğu değildir; ayrı ortam, ana projeyi etkileyebilecek bağımlılık değişimlerini yalıtmaya yardımcı olur. LlamaFirewall henüz kurulmamıştır.

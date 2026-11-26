@@ -316,3 +316,7 @@ Arayüz, daha önce kaydedilmiş deneylerden süre ve sıralamaları gösterir; 
 ## Düşük bellek ön teşhisi (26.11.2026)
 
 30 saniyelik `vm_stat` örneklemesinde bir beş saniyelik aralıkta 18.304 sayfa (286 MiB) sistem genelinde swap-out gözlendi. Diğer aralıklarda swap-out sıfırdı. Aktif hareket nedeniyle kullanıcı talimatındaki durma koşulu uygulandı; yeni model deneyi veya tarayıcıdan üretim yapılmadı. Ölçümler `results/low_memory_diagnostic_2026-11-26.json` içindedir. Bu gözlem sızıntıyı veya belirli bir sürecin sorumlu olduğunu kanıtlamaz.
+
+## Prompt Guard erişim kontrolü
+
+Resmî 86M deposu, istemcinin yerel token bulmadığı denemede gated/erişim kısıtlı yanıtı verdi. Gerçek model veya deney yapılmadı; önceki not_run kayıtları korunarak ayrı erişim raporu kaydedildi. Ölçülen sistem bellek göstergesi %34; üç ikişer saniyelik aralıkta swap-out 0, swap-in sırasıyla 116, 24 ve 112 sayfadır. Model yüklemesi öncesi yeni kontrol zorunludur.

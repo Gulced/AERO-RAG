@@ -28,3 +28,7 @@ Meta erişim/lisans koşullarının kullanıcı tarafından değerlendirilmesi, 
 ## Prompt Guard doğrulaması
 
 Kullanıcı resmî 86M sayfasında erişim ve lisans koşullarını değerlendirip hesabına erişim alırsa, uygun bellek koşullarında yalnız bu model indirilebilir. Model eşleştirmesi, uzun metin kapsamı ve Türkçe/İngilizce provisional gelişim kümesi üzerinde gerçek değerlendirme ayrı yapılmalıdır. Bağımsız insan etiketli test ve eşik kalibrasyonu gereklidir.
+
+## Prompt Guard erişimden sonra
+
+Yerel Hugging Face oturumu ile Meta erişimi doğrulandıktan sonra bellek ön kontrolü, yalnız 86M indirme, ayrı CPU worker ile dört örnek ve başarılıysa provisional geliştirme kümesi değerlendirmesi yapılmalıdır. Geçerli sonuçlar eski not_run kayıtları üzerine yazılmadan ayrı dosyalara yazılmalıdır.

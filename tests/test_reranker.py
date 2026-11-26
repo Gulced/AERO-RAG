@@ -11,8 +11,10 @@ def hit(i):
     return {'text':f'text {i}','chunk_id':f'id{i}','document_title':f'Doc {i}','pdf_page':i,'printed_page':f'2-{i}',
             'similarity':0.9-i*0.1,'distance':0.1*i,'metadata':{'custom':i},'source_url':'https://example.org'}
 class Model:
-    def __init__(self,scores): self.scores=scores; self.to_calls=[]
-    def predict(self,pairs,**kwargs): return np.array(self.scores[:len(pairs)])
+    def __init__(self,scores): self.scores=scores; self.to_calls=[]; self.offset=0
+    def predict(self,pairs,**kwargs):
+        result=self.scores[self.offset:self.offset+len(pairs)]; self.offset+=len(pairs)
+        return np.array(result)
     def to(self,device): self.to_calls.append(device)
 
 def create(model):
@@ -45,6 +47,16 @@ def test_real_swap_guard_decision(monkeypatch):
     with pytest.raises(MemorySafetyError): module.ensure_memory_safe()
     monkeypatch.setattr(module,'macos_swap_used',lambda:1024**3)
     module.ensure_memory_safe()
+
+def test_swap_rises_during_rerank_stops_without_cpu_fallback():
+    calls=[]
+    def check():
+        calls.append(1)
+        if len(calls)>=5: raise MemorySafetyError('swap')
+    model=Model([1,2,3])
+    reranker=BGEReranker(loader=lambda *a,**kw:model,device='mps',memory_check=check)
+    with pytest.raises(MemorySafetyError): reranker.rerank('soru',[hit(1),hit(2),hit(3)])
+    assert reranker.device=='mps' and not model.to_calls
 
 def test_mps_fallback_on_loading_and_prediction():
     model=Model([0.1]); calls=[]

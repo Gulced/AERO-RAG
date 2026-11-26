@@ -49,19 +49,29 @@ class BGEReranker:
             self.memory_check(); self.device='cpu'
             try: self.model=loader(MODEL_NAME,device='cpu',trust_remote_code=False,local_files_only=local_files_only)
             except Exception as fallback: raise RerankerLoadError(f'Reranker CPU üzerinde yüklenemedi: {fallback}') from fallback
+        self.memory_check()
         self.load_seconds=time.perf_counter()-start
     def rerank(self,question,candidates):
         if not candidates: return []
         self.memory_check()
         pairs=[(question,c['text']) for c in candidates]
+        def predict_batches():
+            scores=[]
+            for i in range(0,len(pairs),self.batch_size):
+                self.memory_check()
+                part=self.model.predict(pairs[i:i+self.batch_size],batch_size=self.batch_size,show_progress_bar=False,convert_to_numpy=True,activation_fn=self.torch.nn.Identity())
+                self.memory_check()
+                scores.extend(list(part))
+            return scores
         try:
-            scores=self.model.predict(pairs,batch_size=self.batch_size,show_progress_bar=False,convert_to_numpy=True,activation_fn=self.torch.nn.Identity())
+            scores=predict_batches()
         except Exception as exc:
+            if isinstance(exc,MemorySafetyError): raise
             if isinstance(exc,self.torch.OutOfMemoryError) or 'out of memory' in str(exc).lower():
                 raise MemorySafetyError('Reranking sırasında bellek yetersizliği; işlem durduruldu.') from exc
             if self.device!='mps' or not isinstance(exc,(RuntimeError,NotImplementedError)): raise
             self.memory_check(); self.device='cpu'; self.model.to('cpu')
-            scores=self.model.predict(pairs,batch_size=self.batch_size,show_progress_bar=False,convert_to_numpy=True,activation_fn=self.torch.nn.Identity())
+            scores=predict_batches()
         scores=list(scores)
         if len(scores)!=len(candidates) or not all(math.isfinite(float(s)) for s in scores): raise ValueError('Geçersiz reranker skorları')
         ranked=[dict(c,original_rank=i+1,cosine_similarity=c['similarity'],reranker_score=float(score)) for i,(c,score) in enumerate(zip(candidates,scores))]

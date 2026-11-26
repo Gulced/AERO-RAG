@@ -54,3 +54,7 @@ Türkçe desteklenmiş dil olarak listelenmez ve küçük provisional kümede za
 ## Anlamsal ve görsel doğrulama
 
 Kaynak kimliği doğrulaması anlamsal destek doğrulaması değildir. Dış modelin manuel girilen kararı bağımsız insan değerlendirmesi veya doğruluk garantisi değildir. FAA görselleri yerel çıkarıldı; OCR veya görsel model analizi yoktur.
+
+## NLI sınırlamaları
+
+Neutral örnekte yüksek güvenli yanlış contradiction gözlendi. Geçici skor eşiği kalibre edilmedi, sonucu bilimsel doğruluk olarak sunmaz. Türkçe/İngilizce dengeli gelişim kümesi ve eski RAG cevapları modelle değerlendirilmedi. Kaynaklar arasında zıt sınıflandırmalar insan incelemesine yönlendirilir.

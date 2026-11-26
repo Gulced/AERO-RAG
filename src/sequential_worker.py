@@ -12,7 +12,10 @@ def worker_memory():
 
 def execute(request):
     kind=request['stage']; start=time.perf_counter(); before=worker_memory() if kind not in ('generation','content_guard') else {'rss_peak_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'mps':'not loaded'}
-    if kind=='content_guard':
+    if kind=='nli':
+        from .verification.nli_verifier import scan
+        result=scan(request['items'])
+    elif kind=='content_guard':
         from .security.llama_guard import classify
         result=classify(request['question'],request.get('answer'))
     elif kind=='security':

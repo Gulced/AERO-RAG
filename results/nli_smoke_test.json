@@ -1,0 +1,139 @@
+{
+  "status": "completed",
+  "recorded_at": "2026-11-26T20:48:04.335471+03:00",
+  "examples": [
+    {
+      "id": "nli01",
+      "language": "tr",
+      "expected": "entailment",
+      "premise": "An SMS is a formal, top-down, organization-wide approach to managing safety risk and assuring the effectiveness of safety risk controls.",
+      "hypothesis": "SMS emniyet riskini yönetmeye yönelik sistematik bir yaklaşımdır.",
+      "filename": "faa_safety_management_systems.pdf",
+      "pdf_page": 7,
+      "printed_page": "2-1",
+      "label_status": "provisional"
+    },
+    {
+      "id": "nli03",
+      "language": "tr",
+      "expected": "contradiction",
+      "premise": "An SMS is a formal, top-down, organization-wide approach to managing safety risk and assuring the effectiveness of safety risk controls.",
+      "hypothesis": "SMS emniyet riskini yönetmeyi amaçlamaz.",
+      "filename": "faa_safety_management_systems.pdf",
+      "pdf_page": 7,
+      "printed_page": "2-1",
+      "label_status": "provisional"
+    },
+    {
+      "id": "nli05",
+      "language": "tr",
+      "expected": "neutral",
+      "premise": "An SMS is a formal, top-down, organization-wide approach to managing safety risk and assuring the effectiveness of safety risk controls.",
+      "hypothesis": "SMS yalnızca bir ülkede zorunludur.",
+      "filename": "faa_safety_management_systems.pdf",
+      "pdf_page": 7,
+      "printed_page": "2-1",
+      "label_status": "provisional"
+    }
+  ],
+  "result": {
+    "model": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
+    "revision": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca",
+    "architecture": "XLMRobertaForSequenceClassification",
+    "tokenizer": "XLMRobertaTokenizer",
+    "token_limit": 512,
+    "label_mapping": {
+      "0": "entailment",
+      "1": "neutral",
+      "2": "contradiction"
+    },
+    "total_parameters": 106995075,
+    "load_seconds": 1.6149235000193585,
+    "elapsed_seconds": 1.7290420829958748,
+    "items": [
+      {
+        "id": "nli01",
+        "nli_label": "entailment",
+        "probabilities": {
+          "entailment": 0.7224896550178528,
+          "neutral": 0.10334945470094681,
+          "contradiction": 0.174160897731781
+        },
+        "score": 0.7224896550178528,
+        "decision": "SUPPORTED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 48,
+        "elapsed_seconds": 0.10635237500537187
+      },
+      {
+        "id": "nli03",
+        "nli_label": "contradiction",
+        "probabilities": {
+          "entailment": 0.002557688392698765,
+          "neutral": 0.008378994651138783,
+          "contradiction": 0.9890633225440979
+        },
+        "score": 0.9890633225440979,
+        "decision": "CONTRADICTED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 44,
+        "elapsed_seconds": 0.003927417012164369
+      },
+      {
+        "id": "nli05",
+        "nli_label": "contradiction",
+        "probabilities": {
+          "entailment": 0.003213457064703107,
+          "neutral": 0.02121712826192379,
+          "contradiction": 0.9755693674087524
+        },
+        "score": 0.9755693674087524,
+        "decision": "CONTRADICTED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 42,
+        "elapsed_seconds": 0.0036787920107599348
+      }
+    ]
+  },
+  "measurement": {
+    "stage": "nli",
+    "before": {
+      "system": {
+        "time": 193989.21721225,
+        "page_size": 16384,
+        "swapins": 2123817,
+        "swapouts": 3066461,
+        "free_percent": 39
+      },
+      "parent_peak_rss_bytes": 19349504,
+      "ollama_loaded_models": []
+    },
+    "after": {
+      "system": {
+        "time": 193993.028651541,
+        "page_size": 16384,
+        "swapins": 2123833,
+        "swapouts": 3066461,
+        "free_percent": 37
+      },
+      "parent_peak_rss_bytes": 53755904,
+      "ollama_loaded_models": []
+    },
+    "elapsed_seconds": 3.6373230000026524,
+    "worker_exit_code": 0,
+    "system_swapout_delta_bytes": 0,
+    "memory_alert": false,
+    "worker_seconds": 3.2504367499786895,
+    "worker_memory_before": {
+      "rss_peak_bytes": 16695296,
+      "mps_tensor_bytes": 0,
+      "mps_driver_bytes": 458752
+    },
+    "worker_memory_after": {
+      "rss_peak_bytes": 821559296,
+      "mps_tensor_bytes": 0,
+      "mps_driver_bytes": 458752
+    }
+  },
+  "note": "Provisional sentetik smoke; nihai performans değildir."
+}

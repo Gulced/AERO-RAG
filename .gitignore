@@ -89,3 +89,8 @@ id_ed25519*
 !results/llama_guard_smoke_test.json
 !results/llama_guard_evaluation.json
 !results/llama_guard_performance.json
+
+!results/nli_smoke_test.json
+!results/nli_development_evaluation.json
+!results/nli_rag_verification.json
+!results/nli_performance.json

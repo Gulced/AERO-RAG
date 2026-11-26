@@ -87,3 +87,7 @@ Content moderation kullanıcı veya asistan içeriğinin politika kategorilerini
 ## Anlamsal ve çok modlu doğrulama
 
 Kaynak kimliğinin geçerli olması iddianın desteklendiği anlamına gelmez. NLI öncül ile hipotezi entailment, contradiction ve neutral sınıflarıyla değerlendirir; reranking ilgililik sıralaması yapar. Manuel LLM-as-a-Judge çıktısı insanın bağımsız doğrulaması değildir. Muse API kullanım başına ücretli ve harcama bildirimi katı limit olmadığından otomatik çağrı yapılmaz; Glimmer 30B açık ağırlıkların resmî multimodal gereksinimi bu 16 GB sisteme uygunluğu doğrulanmamış düzeydedir. MoE aktif uzmanları seçer ancak tüm ağırlıkların saklanma maliyeti devam eder. Distillation öğretmenden öğrenciye davranış aktarımıdır. İki FAA akış diyagramı yerel PNG hazırlandı; görsel model çalıştırılmadı.
+
+## NLI gerçek ilk deneme
+
+Natural Language Inference, premise (kaynak öncül) ve hypothesis (atomik iddia) arasındaki entailment, contradiction veya neutral ilişkisini sınıflandırır; semantic grounding iddiayı kanıta bağlama işlemidir. MNLI İngilizce, XNLI çok dilli NLI değerlendirmeleridir; cross-lingual inference kaynak ile iddianın farklı dillerde olmasıdır. Reranker ilgililik sıralar, NLI anlam ilişkisini tahmin eder; ikisi de halüsinasyonu kesin saptamaz. Yerel daha küçük NLI, Muse API maliyetini ve büyük yerel model ihtiyacını azaltma amacıyla seçildi. Üç örnekli testte neutral yüksek skorla yanlış contradiction çıktı; Türkçe güvenilirlik henüz ölçülmedi.

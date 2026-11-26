@@ -328,3 +328,7 @@ Model tek başına, CPU batch 1 ve mevcut bellek korumasıyla denendi. Dört ör
 ## Llama Guard 3 1B deneyi
 
 5 smoke ve 10 provisional sentetik örnek sonuçları ayrı `results/llama_guard_*.json` dosyalarındadır. Türkçe çıktı 1/2: zararlı örnek safe yanlış negatif; İngilizce çıktı 2/2; dil başına girdi 3/3. Örnek sayısı çok küçüktür. İlk çağrıda sistem genelinde ~674 MiB swap-out ölçüldü, tek bir modele atfedilemez. Uzun bağlam ve canlı tam RAG deneyi yapılmadı.
+
+## NLI smoke
+
+Üç Türkçe iddia–İngilizce FAA kaynağından entailment ve contradiction beklendiği gibi, neutral ise 0,976 skorla yanlış contradiction çıktı. 24 örnekli provisional gelişim ve geçmiş RAG/Oracle değerlendirmeleri koşullu başarı sağlanmadığından not_run. Yerel model ve performans kayıtları `results/nli_*.json` içindedir.

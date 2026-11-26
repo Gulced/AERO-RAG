@@ -1,0 +1,6 @@
+{
+  "status": "not_run",
+  "reason": "Üç sınıflı ilk denemede neutral örneği contradiction olarak sınıflandırıldı; başarı koşulu sağlanmadığından 24 örnekli koşullu değerlendirme çalıştırılmadı.",
+  "metrics": null,
+  "recorded_at": "2026-11-26T20:49:17.727320+03:00"
+}

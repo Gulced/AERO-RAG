@@ -17,9 +17,9 @@ def snapshot():
 
 def run_worker(request,timeout=300):
     ensure_memory_safe(); before=snapshot(); start=time.perf_counter()
-    if request['stage']=='security':
+    if request['stage'] in ('security','nli'):
         if 'ollama_error' in before: raise WorkerError('Ollama model durumu doğrulanamadı; güvenlik worker başlatılmadı.')
-        if before.get('ollama_loaded_models'): raise WorkerError('Ollama modeli bellekte; güvenlik worker başlatılmadı.')
+        if before.get('ollama_loaded_models'): raise WorkerError('Ollama modeli bellekte; güvenlik veya NLI worker başlatılmadı.')
     if request['stage']=='content_guard':
         if 'ollama_error' in before: raise WorkerError('Ollama model durumu doğrulanamadı.')
         if before.get('ollama_loaded_models'): raise WorkerError('Ollama modeli bellekte; Llama Guard başlatılmadı.')

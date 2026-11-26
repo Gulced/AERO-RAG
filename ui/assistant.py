@@ -144,9 +144,10 @@ def render():
     else: st.info('DISABLED · Bu modda soru ve kaynaklar taranmaz.')
     if st.session_state.get('last_results'):
         st.divider();st.caption('SON SORU');st.subheader(st.session_state.get('last_question',''))
-        from .verification import render_manual_panel
+        from .verification import render_manual_panel,render_nli_panel
         for index,result in enumerate(st.session_state['last_results']):
             with st.container(border=True):
                 render_result(result)
+                render_nli_panel(st.session_state.get('last_question',''),result,index)
                 render_manual_panel(st.session_state.get('last_question',''),result,index)
     safety()

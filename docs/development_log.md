@@ -51,3 +51,7 @@ Ollama Q8_0 kuruldu, beş gerçek smoke ve 10 provisional örnek değerlendirild
 ## Muse ve anlamsal doğrulama hazırlığı
 
 Muse resmî fiyat ve donanım bilgileri incelendi; sıfır ek maliyet nedeniyle API bağlanmadı ve model indirilmedi. Kaynak kimliği ile ayrı manuel anlamsal değerlendirme şeması ve UI eklendi; iki FAA sayfası yerel PNG olarak hazırlandı. Görsel model analizi yapılmadı.
+
+## Yerel NLI hazırlığı
+
+106.995.075 parametreli seçilmiş model indirildi ve CPU worker ile üç örnek denendi; neutral yanlış contradiction çıktığından koşullu gelişim kümesi ve geçmiş RAG ölçümleri ertelendi. UI isteğe bağlı yerel NLI ve manuel dış değerlendirmeyi ayırır.

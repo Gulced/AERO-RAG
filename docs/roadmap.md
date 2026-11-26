@@ -48,3 +48,7 @@ Model gerektirmeyen gerçek tarama ve ayrı ortam kurulumu tamamlandı. Prompt G
 ## Anlamsal doğrulama ve multimodal hazırlık
 
 Manuel dış değerlendirme altyapısı vardır; otomatik doğrulayıcı yoktur. Ücretsiz multilingual NLI adayı insan etiketli Türkçe-İngilizce kanıt kümeleriyle ve bellek koşullarıyla ileride değerlendirilebilir. Muse otomatik API maliyet kısıtı nedeniyle kapalıdır; multimodal model kullanılmadı.
+
+## Yerel NLI doğrulaması
+
+Neutral yanlış sınıflandırmasının nedenleri ve atomik iddia–kaynak yönü insan tarafından incelenmeli; ardından onaylı, bağımsız etiketli çapraz dil kümesiyle değerlendirilmelidir. Önceki RAG/Oracle iddialarının güvenilir karşılaştırması ve eşik kalibrasyonu bekliyor.

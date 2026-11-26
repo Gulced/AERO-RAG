@@ -1,0 +1,6 @@
+{
+  "status": "not_run",
+  "reason": "İlk smoke testinde neutral yanlış sınıflandırıldı; kayıtlı gerçek RAG cevaplarının modelle değerlendirmesi ertelendi.",
+  "metrics": null,
+  "recorded_at": "2026-11-26T20:49:17.727320+03:00"
+}

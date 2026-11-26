@@ -83,3 +83,7 @@ Framework scannerları rol ve politika çerçevesinde yönetir; Prompt Guard tek
 ## Llama Guard 3
 
 Content moderation kullanıcı veya asistan içeriğinin politika kategorilerini değerlendirmektir. Prompt Guard encoder saldırı niyeti, Guard decoder içerik kategorisi sınıflandırır; ikisi kaynak doğrulaması değildir. Q8_0 düşük hassasiyetli ağırlıktır. 1B etiketine karşı yerel araç 1.5B, Meta kartı budanmış model için 1.123M bildirir; kesin eşleştirme yapılmadı. Türkçe resmi destek listesinde yoktur ve örneklerden biri kaçırıldı. Sıralı worker bellek çakışmasını azaltır.
+
+## Anlamsal ve çok modlu doğrulama
+
+Kaynak kimliğinin geçerli olması iddianın desteklendiği anlamına gelmez. NLI öncül ile hipotezi entailment, contradiction ve neutral sınıflarıyla değerlendirir; reranking ilgililik sıralaması yapar. Manuel LLM-as-a-Judge çıktısı insanın bağımsız doğrulaması değildir. Muse API kullanım başına ücretli ve harcama bildirimi katı limit olmadığından otomatik çağrı yapılmaz; Glimmer 30B açık ağırlıkların resmî multimodal gereksinimi bu 16 GB sisteme uygunluğu doğrulanmamış düzeydedir. MoE aktif uzmanları seçer ancak tüm ağırlıkların saklanma maliyeti devam eder. Distillation öğretmenden öğrenciye davranış aktarımıdır. İki FAA akış diyagramı yerel PNG hazırlandı; görsel model çalıştırılmadı.

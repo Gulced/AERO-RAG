@@ -50,3 +50,7 @@ Küçük, provisional geliştirme setinde Türkçe iki yanlış negatif vardır;
 ## Llama Guard
 
 Türkçe desteklenmiş dil olarak listelenmez ve küçük provisional kümede zararlı Türkçe cevap kaçırıldı. Safe doğruluk anlamına gelmez. Uzun bağlamda truncate/shift davranışı gerçek taşma deneyiyle doğrulanmadı; uzun veya belirsiz girdide durulur.
+
+## Anlamsal ve görsel doğrulama
+
+Kaynak kimliği doğrulaması anlamsal destek doğrulaması değildir. Dış modelin manuel girilen kararı bağımsız insan değerlendirmesi veya doğruluk garantisi değildir. FAA görselleri yerel çıkarıldı; OCR veya görsel model analizi yoktur.

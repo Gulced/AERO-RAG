@@ -1,0 +1,32 @@
+[
+  {
+    "document_id": "faa_sms_ac_120_92d",
+    "source_filename": "faa_safety_management_systems.pdf",
+    "source_sha256": "83d0134fadfb925cb3573139ba8d74668fd9f0adeb69efc63e03020f7ee73935",
+    "pdf_page": 116,
+    "printed_page": "E-2",
+    "image_filename": "faa_sms_pdf_116.png",
+    "image_sha256": "7bba5ccc9fa30118221e92a7ddceeaef7967a43a399237d2bbf44e84d61274b1",
+    "text_characters": 96,
+    "embedded_images": 1,
+    "drawing_count": 0,
+    "visual_kind": "akis_diyagrami",
+    "visual_analysis": "not_performed",
+    "selection_basis": "manuel görsel inceleme"
+  },
+  {
+    "document_id": "faa_sms_ac_120_92d",
+    "source_filename": "faa_safety_management_systems.pdf",
+    "source_sha256": "83d0134fadfb925cb3573139ba8d74668fd9f0adeb69efc63e03020f7ee73935",
+    "pdf_page": 117,
+    "printed_page": "E-3",
+    "image_filename": "faa_sms_pdf_117.png",
+    "image_sha256": "0d5f8d9cb8a8a8d5c9ed0ed32b3ed9df6e9f7c6eecfa76e7e0f38fb140c9333d",
+    "text_characters": 93,
+    "embedded_images": 1,
+    "drawing_count": 0,
+    "visual_kind": "akis_diyagrami",
+    "visual_analysis": "not_performed",
+    "selection_basis": "manuel görsel inceleme"
+  }
+]

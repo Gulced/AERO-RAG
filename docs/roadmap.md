@@ -44,3 +44,7 @@ Model gerektirmeyen gerçek tarama ve ayrı ortam kurulumu tamamlandı. Prompt G
 ## Meta model erişimi ve sonraki adımlar
 
 Üç depo config erişimi doğrulandı. Guard 3 1B ağırlığı indirilmedi; gelecekte lisans ve CPU/MPS, bellek, model boyutu ve tek model politikası ayrı kontrol edilerek küçük smoke planlanmalı. Llama 3.2 tokenizer dosyaları revision sabit indirilmiştir, Ollama chat template/token sayımı eşdeğerliği henüz doğrulanmadı; düşük bellek modu kapalıdır. Prompt Guard Türkçe yanlış negatifler için bağımsız insan etiketli test ve eşik kalibrasyonu gereklidir.
+
+## Anlamsal doğrulama ve multimodal hazırlık
+
+Manuel dış değerlendirme altyapısı vardır; otomatik doğrulayıcı yoktur. Ücretsiz multilingual NLI adayı insan etiketli Türkçe-İngilizce kanıt kümeleriyle ve bellek koşullarıyla ileride değerlendirilebilir. Muse otomatik API maliyet kısıtı nedeniyle kapalıdır; multimodal model kullanılmadı.

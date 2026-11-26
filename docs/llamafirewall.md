@@ -1,0 +1,19 @@
+# LlamaFirewall entegrasyonu
+
+LlamaFirewall, Meta'nın çeşitli güvenlik tarayıcılarını roller ve politikalar etrafında yöneten framework'üdür; Prompt Guard ise bu çerçevede kullanılabilen bir makine öğrenmesi sınıflandırıcısıdır. [Resmî kaynak](https://github.com/meta-llama/PurpleLlama/tree/main/LlamaFirewall) ve [1.0.3 paket tanımı](https://github.com/meta-llama/PurpleLlama/blob/main/LlamaFirewall/pyproject.toml) incelendi. MIT lisanslı LlamaFirewall 1.0.3 resmî PyPI dağıtımından ayrı Python 3.13 ARM64 `.venv-security` ortamına kuruldu; `pip check` başarılıdır. Tam sürümler `requirements-security.txt` içindedir. Ana ortam değiştirilmedi. Paket dağıtım sürümü sabitlendi; kaynak commit eşleştirmesi doğrulanmadı. Kurulan OpenAI SDK sadece bağımlılıktır, API çağrısı yapılmadı.
+
+## Tasarım
+
+Scanner bir girdiye yönelik kontrol, policy engine bu kontrollerin nasıl birleştirileceğini belirleyen katmandır. Mevcut AERO local scanner, desteklenen custom scanner kaydıyla resmî RegexScanner ve HiddenASCIIScanner kullanır. UserMessage kullanıcı sorusu, ToolMessage seçili kaynak metni için kullanılır. Yalnız soru ve kaynak rolleri açıkça kabul edilir; diğer rollere hata döndürülür. Scanner sonucu framework birleştiricisine verilmeden ayrıca kontrol edilir: upstream hata status bilgisini birleştirmede kaybedebilir ve tanımlı olmayan rollerde ALLOW verebilir. Ham scanner reason metni dışarı aktarılmaz; sabit, içerik içermeyen gerekçeler kullanılır. Regex metin örüntüsü arar; makine öğrenmesi sınıflandırıcısı eğitimden öğrendiği özelliklerle skor üretir. Regex gelişmiş saldırılara karşı güvence değildir.
+
+Prompt Guard seçilirse mevcut ayrı CPU worker zincirin sonraki aşamasıdır; varsayılan PromptGuardScanner çağrılmaz, böylece model iki yerde yüklenmez. Kullanıcı sorusu retrieval öncesi, kaynak parçaları üretim öncesi taranır. Yerel kural ve model süreçleri sıralıdır. Korumalı modda gerekli scanner hatası veya model eksikliği ALLOW değildir; üretim durur. Araştırma modu açıkça DISABLED olarak kalır. Kaynak metadata değiştirilmez. LlamaFirewall worker stdin/stdout JSON ve timeout kullanır, zaman aşımında subprocess sonlandırılır; girdi veya stderr loglanmaz. Çalışma ortamında HF offline seçilir. Model içermeyen regex ve hidden ASCII kontrolleri mevcut tüm metni tarar; çok büyük metin kesilmek yerine reddedilir.
+
+Meta'nın varsayılan Prompt Guard uygulaması uzun girdileri kesebilir, model indirebilir ve ham metni sonuç gerekçesinde paylaşabilir; bu nedenle bu scanner etkinleştirilmedi. CodeShield kod üreten ajanlar için tasarlandığından AERO-RAG'de varsayılan etkin değildir; AlignmentCheck harici servis gereksinimi ve mevcut kapsam nedeniyle kullanılmaz. Ücretli API, Llama Guard ve Muse kullanılmadı.
+
+## Kavramlar ve sınırlamalar
+
+Direct prompt injection kullanıcı girdisindeki, indirect injection ise güvenilmeyen belgelerdeki talimat saptırma girişimidir. Defense in depth birden fazla bağımsız savunma katmanını birleştirir; hiçbiri mutlak güvenlik sağlamaz. Fail-closed hata halinde devam etmez; fail-open devam eder. Dependency isolation ayrı paket ortamı, process isolation ayrı işletim sistemi süreci kullanır; süreç ayrımı başlı başına tam sandbox değildir. Custom scanner geliştiricinin framework arayüzüne uyumlu tarayıcısıdır. Güvenlik loglarında soru, kaynak, token ve ham gerekçe yerine olayın durumu ve türü tutulmalıdır. Yanlış pozitif zararsız içeriğin engellenmesi, yanlış negatif saldırının kaçmasıdır.
+
+## Doğrulama
+
+Gerçek 1.0.3 framework import edildi. Türkçe kullanıcı ve kaynak metni ALLOW, İngilizce açık sentetik regex eşleşmesi ve Unicode tag tabanlı gizli karakter örneği BLOCK aldı. Bu küçük örnekler üretim güvenilirliği veya gerçek Prompt Guard başarımı kanıtı değildir. 43 hafif test geçti; mock testleri gerçek model sonucu değildir. Prompt Guard 86M henüz erişim bekliyor; gerçek model inference, bağımsız değerlendirme ve güvenlik başarım ölçümü yapılmadı.

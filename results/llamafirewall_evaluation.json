@@ -1,0 +1,6 @@
+{
+  "status": "not_run",
+  "reason": "Prompt Guard model erişimi doğrulanmadı; gerçek model değerlendirmesi yapılmadı.",
+  "metrics": null,
+  "recorded_at": "2026-11-26T20:14:59.361168+03:00"
+}

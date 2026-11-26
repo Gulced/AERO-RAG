@@ -71,3 +71,7 @@ Modelin açılması için hem Meta model deposunun erişim koşulları hem de Hu
 ## LlamaFirewall incelemesi
 
 LlamaFirewall çeşitli scannerları yöneten bir çerçevedir. Resmî PromptGuard scanner kaynak kodunun model indirme, 512 token üzerinde kesme ve BLOCK gerekçesine girdi ekleme davranışları bu prototipin yerel çalışma ve veri bütünlüğü beklentileriyle ayrıca uyumlaştırılmalıdır. Ayrı Python ortamı bağımlılıkları yalıtır; Python 3.13 uyumluluğunu kendiliğinden garantilemez.
+
+## LlamaFirewall sunumu
+
+Framework scannerları rol ve politika çerçevesinde yönetir; Prompt Guard tek bir ML scannerdır. Regex örüntü tespit eder, yüksek kapsamlı saldırı garantisi sunmaz. Direct saldırı kullanıcı girdisinden, indirect saldırı güvenilmeyen kaynaktan gelir. Fail-closed hata halinde üretimi durdurur. Ortam ve süreç yalıtımı sırasıyla bağımlılıkları ve çalışma yaşam döngüsünü ayırır; tam güvenlik sınırı değildir. Ham kullanıcı metni güvenlik loguna yazılmamalıdır. Gerçek model testi henüz yoktur.

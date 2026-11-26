@@ -36,3 +36,7 @@ Yerel Hugging Face oturumu ile Meta erişimi doğrulandıktan sonra bellek ön k
 ## LlamaFirewall ön hazırlığı
 
 Resmî paket ve scanner kodu incelendi; otomatik indirme, uzun girdi kesmesi ve sonuçta ham metin bulunması entegrasyon öncesi çözülmelidir. Ayrı `.venv-security` önerildi fakat ortam ve paket kurulmadı. Erişim sonrası Prompt Guard 86M deneyleri yeniden planlanacak.
+
+## LlamaFirewall doğrulama
+
+Model gerektirmeyen gerçek tarama ve ayrı ortam kurulumu tamamlandı. Prompt Guard erişimi ve gerçek CPU inference, Türkçe değerlendirme ve eşik kalibrasyonu bekliyor.

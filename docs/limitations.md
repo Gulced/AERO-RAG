@@ -38,3 +38,7 @@ Düşük bellek seçeneği henüz inference yapmaz. Kesin Llama token sayımı v
 ## Prompt Guard sınırlamaları
 
 Model erişimi ve gerçek inference doğrulanmadı; Türkçe resmî değerlendirme dilleri arasında değil. Eşikler kalibre edilmemiştir. Parça sınırları ve uyarlanabilir saldırılar tespit kaybına neden olabilir. Sınıflandırma skoru güvenlik garantisi, kaynak doğrulaması veya cevap doğruluğu değildir. Geliştirme kümesi sentetik ve provisional etiketlidir.
+
+## LlamaFirewall
+
+Regex ve gizli ASCII taraması sınırlı örüntüleri kapsar; Türkçe ve İngilizce prompt injection tespiti garanti edilmez. Model erişimi ve gerçek Prompt Guard testi yapılmadı. Süreç izolasyonu tam güvenlik sandboxı değildir.

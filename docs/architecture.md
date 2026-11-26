@@ -61,3 +61,7 @@ Yerel `ollama show llama3.2:3b --modelfile` ile Go chat şablonu görüldü. Met
 ## Prompt Guard prototipi
 
 `SequentialEngine(security_enabled=True)`, retrieval öncesinde soruyu ve üretim öncesinde seçili kaynakları ayrı `security` worker aracılığıyla kontrol eder. Yalnız ALLOW devam edebilir. Bellek koruması ve yerel model kontrolü vardır; mevcut model ağırlıkları yoksa UNAVAILABLE döner. Varsayılan araştırma modu DISABLED'dır. Gerçek model sınaması henüz yapılmamıştır; ayrıntılar [prompt_guard.md](prompt_guard.md) içindedir.
+
+## LlamaFirewall yerel katmanı
+
+Korumalı modda soru ve seçilmiş kaynaklar ayrı .venv-security sürecinde JSON üzerinden resmî Regex ve HiddenASCII scannerlarına gider; ardından mevcut Prompt Guard worker çalışır. Rol ve scanner sonucu fail-closed denetlenir. Detaylar [llamafirewall.md](llamafirewall.md) içindedir.

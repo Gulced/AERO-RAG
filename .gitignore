@@ -70,3 +70,9 @@ id_ed25519*
 !results/prompt_guard_access_check_cf783d0.json
 
 !results/hf_access_check_eb2d71d.json
+
+.venv-security/
+
+!results/llamafirewall_installation.json
+!results/llamafirewall_smoke_test.json
+!results/llamafirewall_evaluation.json

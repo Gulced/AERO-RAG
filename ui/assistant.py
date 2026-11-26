@@ -123,6 +123,9 @@ def render():
                     st.error('Güvenlik kontrolü üretimi durdurdu: '+str(exc))
                 else: st.error(error_message(exc))
     st.markdown('#### Yapay zekâ güvenliği')
+    from src.security.firewall_adapter import PYTHON as FIREWALL_PYTHON
+    st.caption('LlamaFirewall: '+('ayrı ortam mevcut · kurulum ve gerçek yerel test kaydı: 1.0.3' if FIREWALL_PYTHON.exists() else 'güvenlik ortamı bulunamadı')+' · korumalı modda soru ve kaynak taraması')
+    st.caption('Prompt Guard 2: isteğe bağlı · model erişimi bekliyor · gerçek model testi yapılmadı')
     st.caption('Prompt Guard etkin: '+('Evet' if security_enabled else 'Hayır · korumasız araştırma modu'))
     from huggingface_hub import try_to_load_from_cache
     from src.security.prompt_guard import MODEL as GUARD_MODEL

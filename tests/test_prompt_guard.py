@@ -6,6 +6,11 @@ from streamlit.testing.v1 import AppTest
 from pathlib import Path
 
 
+@pytest.fixture(autouse=True)
+def mock_firewall(monkeypatch):
+    import src.security.firewall_adapter as adapter
+    monkeypatch.setattr(adapter,'scan_local',lambda text,role:{'decision':'ALLOW','role':role})
+
 def item(decision='ALLOW',source_id=None):
     return {'decision':decision,'source_id':source_id,'malicious_score':0.1,'model_label':'BENIGN'}
 
@@ -64,7 +69,7 @@ def test_allowed_scans_preserve_metadata_and_are_sequential(monkeypatch):
     monkeypatch.setattr(seq,'run_worker',worker)
     r=seq.SequentialEngine(security_enabled=True).answer('soru','rag')
     assert stages==['security','retrieval','security','generation']
-    assert r['selected_chunks'][0]['metadata']=={'key':'value'} and len(r['security_results'])==2
+    assert r['selected_chunks'][0]['metadata']=={'key':'value'} and len(r['security_results'])==4
 
 def test_security_worker_uses_existing_memory_guard(monkeypatch):
     called=[]

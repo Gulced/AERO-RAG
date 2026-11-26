@@ -82,6 +82,12 @@ class SequentialEngine:
         start=time.perf_counter(); metrics=[]; retrieved=[]; selected=[]; security=[]
         def security_scan(items, kind):
             from .security.schemas import SecurityStop
+            from .security.firewall_adapter import scan_local
+            for value in items:
+                checked=scan_local(value['text'],kind if kind=='question' else 'source')
+                checked['phase']=kind; checked['source_id']=value.get('source_id')
+                security.append(checked)
+                if checked.get('decision')!='ALLOW': raise SecurityStop(checked)
             try:
                 result,measure=run_worker({'stage':'security','items':items})
                 if measure.get('memory_alert'): raise RuntimeError('Güvenlik taramasında yüksek swap-out')

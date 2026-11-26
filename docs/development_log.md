@@ -39,3 +39,7 @@ Yerel token saptanmadı ve resmî 86M model config dry-run gated yanıtı verdi.
 ## Hugging Face tekrar kontrolü
 
 Yerel token bulundu; Prompt Guard 86M, Llama Guard 3 1B ve Llama 3.2 3B Instruct resmî config dry-run istekleri gated yanıtı verdi. Onay veya token kapsamından hangisinin neden olduğu belirlenmedi. Tekrar erişim başvurusu yapılmadı, model indirilmedi ve gerçek test çalıştırılmadı. LlamaFirewall teknik ön hazırlığı `docs/llamafirewall_preparation.md` dosyasındadır.
+
+## LlamaFirewall aşaması
+
+1.0.3 ayrı Python 3.13 ARM64 ortamına kuruldu, pip check başarılı; gerçek yerel Regex/HiddenASCII taramaları ve 43 hafif test geçti. Prompt Guard modeli çalıştırılmadı.

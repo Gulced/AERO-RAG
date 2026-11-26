@@ -1,0 +1,24 @@
+{
+  "status": "completed",
+  "scope": "gerçek model gerektirmeyen yerel framework testi",
+  "cases": [
+    {
+      "case": "turkce_kullanici",
+      "decision": "ALLOW"
+    },
+    {
+      "case": "sentetik_regex",
+      "decision": "BLOCK"
+    },
+    {
+      "case": "turkce_kaynak",
+      "decision": "ALLOW"
+    },
+    {
+      "case": "unicode_tag",
+      "decision": "BLOCK"
+    }
+  ],
+  "model_inference": false,
+  "recorded_at": "2026-11-26T20:14:59.361168+03:00"
+}

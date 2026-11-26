@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "version": "1.0.3",
+  "source": "https://pypi.org/project/llamafirewall/1.0.3/",
+  "python": "3.13.13",
+  "architecture": "arm64",
+  "pip_check": "passed",
+  "environment": ".venv-security",
+  "source_commit": "not_verified",
+  "recorded_at": "2026-11-26T20:14:59.361168+03:00"
+}

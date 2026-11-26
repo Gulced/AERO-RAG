@@ -1,0 +1,733 @@
+question,method,rank,original_rank,reranked_rank,document_title,pdf_page,printed_page,chunk_id,cosine_similarity,reranker_score,text,retrieval_ms_prior_experiment,reranking_ms_cpu
+Havacılıkta Emniyet Yönetim Sistemi (SMS) nedir?,standard,1,1,,Safety Management Systems for Aviation Service Providers,7,2-1,c528948c80b04c7e6073f0731b8de0c50f7cf73ea07c55d61d4b895a5c1059ab,0.8265536427497864,,"CHAPTER 2. SAFETY MANAGEMENT SYSTEM (SMS) FOUNDATIONS
+2.1 SMS Fundamentals.
+2.1.1 What is an SMS? An SMS is a formal, top-down, organization-wide approach to
+managing safety risk and assuring the effectiveness of safety risk controls. It includes
+systematic procedures, practices, and policies for the management of safety risk. An SMS
+does not have to be an extensive, expensive, or sophisticated array of techniques to do
+what it is supposed to do. Rather, an SMS is built by structuring safety management
+around four components: safety policy, Safety Risk Management (SRM), safety
+assurance, and safety promotion. A brief description of these components is provided
+below.
+2.1.2 Safety Policy. Safety policy is where an aviation organization sets objectives, assigns
+responsibilities, and sets standards for the organization and employees. It is also where
+management conveys its commitment to the safety performance of the organization to its
+employees. As SRM and safety assurance processes are developed, the aviation
+organization revisits the safety policy to ensure that the commitments in the policy are
+being realized and the standards are being upheld.
+2.1.3 Safety Risk Management (SRM). The SRM component provides a decision-making
+process for identifying hazards and mitigating risk based on a thorough understanding of
+the organization’s systems and their operating environment. SRM includes decision
+making regarding what level of safety risk is acceptable. The SRM component is the
+organization’s way of fulfilling its commitment to consider risk in their operations and to",4580.227333004586,
+Havacılıkta Emniyet Yönetim Sistemi (SMS) nedir?,standard,2,2,,Safety Management Systems for Aviation Service Providers,146,I-2,42e208da87ad9ad5f855ff108601be8c54183213cef56522a9d96e8513a59790,0.8220320343971252,,"Appendix I
+FBO Fixed-Base Operator
+FDA Flight Data Analysis
+FMS Flight Management System
+FOM Flight Operations Manual
+FOQA Flight Operations Quality Assurance
+FRAT Flight Risk Assessment Tool
+GOM General Operations Manual
+HAZMAT Hazardous Materials
+HF Human Factor
+ICAO International Civil Aviation Organization
+IEP Internal Evaluation Program
+IMC Instrument Meteorological Conditions
+InFO Information for Operators
+LOA Letter of Authorization
+LOSA Line Operations Safety Audit
+MEL Minimum Equipment List
+NASA National Aeronautics and Space Administration
+NTSB National Transportation Safety Board
+OpSpec Operations Specification
+PD Pilot Deviation
+POC Point of Contact
+RCA Root Cause Analysis
+RII Required Inspection Item
+RNAV Area Navigation
+RSM Repair Station Manual
+SAFO Safety Alert For Operators
+SB Service Bulletin
+SDR Service Difficulty Report
+SM ICG Safety Management International Collaboration Group
+SME Subject Matter Expert
+SMS Safety Management System
+SMSVP Safety Management System Voluntary Program",4580.227333004586,
+Havacılıkta Emniyet Yönetim Sistemi (SMS) nedir?,standard,3,3,,Safety Management Systems for Aviation Service Providers,7,2-1,8dffbaed4f5dabfdfa8cf64d0468c3d2391d34893c1006dc7c8dce55fb221de4,0.8213674426078796,,"is designed to ensure that
+employees have a solid understanding regarding their safety responsibilities and the
+aviation organization’s safety policies and expectations, reporting procedures, and risk
+controls. Thus, training and communication are key areas of safety promotion.
+2.1.6 Summary. An SMS does not have to be large, complex, or expensive in order to add
+value. Active involvement of operational leaders, maintaining open lines of",4580.227333004586,
+Havacılıkta Emniyet Yönetim Sistemi (SMS) nedir?,reranked,1,9,1,Safety Management Systems for Aviation Service Providers,1,,397d283fcf005950fdf30911963a8a8ffb3caf3dfe502c3ccbfb94b5f7708f6a,0.8135924339294434,8.928507804870605,"U.S. Department Advisory of Transportation
+Federal Aviation
+Administration Circular
+Subject: Safety Management Systems for Date: 5/21/24 AC No: 120-92D
+Aviation Service Providers Initiated by: AFS-900 Change:
+This advisory circular (AC) provides information on implementing a Safety Management System
+(SMS) based on Title 14 of the Code of Federal Regulations (14 CFR) part 5 for aviation service
+providers operating or applying for a certificate or Letter of Authorization (LOA) to operate
+under 14 CFR part 91, § 91.147 or part 121 or 135. This AC may also be used by aviation
+organizations interested in receiving Federal Aviation Administration (FAA) acknowledgement
+of their voluntary development and implementation of an SMS that meets part 5 requirements.
+Additionally, part 5 provides organizations with a method to meet the International Civil
+Aviation Organization (ICAO) Annex 19, Safety Management, framework for an SMS
+“acceptable to the State.”
+An SMS is an organization-wide, comprehensive, and preventive approach to ensuring system
+safety. An SMS includes a safety policy, promotion of a positive safety culture, formal methods
+for identifying hazards and mitigating risk, and assurance of the overall safety performance of
+aviation organizations. An SMS is intended to be designed and developed so the aviation
+organization’s employees are able to manage risks as a part of the operations and business
+decision-making processes. An SMS assists an aviation organization’s leadership, management
+teams, and employees in making effective and informed safety decisions.",4580.227333004586,221.7286250088364
+Havacılıkta Emniyet Yönetim Sistemi (SMS) nedir?,reranked,2,1,2,Safety Management Systems for Aviation Service Providers,7,2-1,c528948c80b04c7e6073f0731b8de0c50f7cf73ea07c55d61d4b895a5c1059ab,0.8265536427497864,8.19802474975586,"CHAPTER 2. SAFETY MANAGEMENT SYSTEM (SMS) FOUNDATIONS
+2.1 SMS Fundamentals.
+2.1.1 What is an SMS? An SMS is a formal, top-down, organization-wide approach to
+managing safety risk and assuring the effectiveness of safety risk controls. It includes
+systematic procedures, practices, and policies for the management of safety risk. An SMS
+does not have to be an extensive, expensive, or sophisticated array of techniques to do
+what it is supposed to do. Rather, an SMS is built by structuring safety management
+around four components: safety policy, Safety Risk Management (SRM), safety
+assurance, and safety promotion. A brief description of these components is provided
+below.
+2.1.2 Safety Policy. Safety policy is where an aviation organization sets objectives, assigns
+responsibilities, and sets standards for the organization and employees. It is also where
+management conveys its commitment to the safety performance of the organization to its
+employees. As SRM and safety assurance processes are developed, the aviation
+organization revisits the safety policy to ensure that the commitments in the policy are
+being realized and the standards are being upheld.
+2.1.3 Safety Risk Management (SRM). The SRM component provides a decision-making
+process for identifying hazards and mitigating risk based on a thorough understanding of
+the organization’s systems and their operating environment. SRM includes decision
+making regarding what level of safety risk is acceptable. The SRM component is the
+organization’s way of fulfilling its commitment to consider risk in their operations and to",4580.227333004586,221.7286250088364
+Havacılıkta Emniyet Yönetim Sistemi (SMS) nedir?,reranked,3,6,3,Safety Management Systems for Aviation Service Providers,8,2-2,0e78cf6bf37223d56dc39a82407ddf88514152f895f576d7630f29426310a99d,0.8164949417114258,3.8172264099121094,"communication up and down the aviation organization and among peers, staying vigilant
+in looking for new hazards and identifying associated risks, and ensuring that employees
+know that safety is an essential part of their job performance are key elements that can
+have a positive effect on the aviation organization’s SRM decisions.
+2.2 Conceptual Overview of Safety Assurance and SRM.
+2.2.1 Graphical Overview of Safety Assurance and SRM Processes. Figure 2-1, Safety
+Management Decision-Making Processes, provides an expanded view of the principal
+processes of the SMS: safety assurance and SRM. In the discussion that follows, some
+key terms and concepts related to SMS processes will be introduced. A more detailed
+discussion of the SRM and safety assurance processes is presented below each regulatory
+requirement in Chapter 3, Safety Management System (SMS) Components Explained.
+Because safety management is a decision-making process, SRM and safety assurance
+follow a structured set of processes outlined in Figure 2-1.",4580.227333004586,221.7286250088364
+SMS'in dört temel bileşeni nelerdir?,standard,1,1,,Safety Management Systems for Aviation Service Providers,7,2-1,8dffbaed4f5dabfdfa8cf64d0468c3d2391d34893c1006dc7c8dce55fb221de4,0.803141176700592,,"is designed to ensure that
+employees have a solid understanding regarding their safety responsibilities and the
+aviation organization’s safety policies and expectations, reporting procedures, and risk
+controls. Thus, training and communication are key areas of safety promotion.
+2.1.6 Summary. An SMS does not have to be large, complex, or expensive in order to add
+value. Active involvement of operational leaders, maintaining open lines of",214.55358300590888,
+SMS'in dört temel bileşeni nelerdir?,standard,2,2,,Safety Management Systems for Aviation Service Providers,76,3-62,9b7dda498d46af78783115dd28094ea1e669580163ec9eb97b60f173020dcd1e,0.8010772466659546,,"and auditing purposes.
+3.6.2.6 Single-Individual Organizations.
+3.6.2.6.1 Single-pilot operations and single-individual organizations pose unique
+situations when implementing an SMS. As a result of these factors, the
+following regulatory sections are excepted from the implementation
+requirements for organizations with a single pilot who is the sole individual
+performing all necessary functions in the conduct and execution related to, or
+in direct support of, the safe operation of aircraft:
+Section 5.93: Any person required to have an SMS under this part must
+develop and maintain means for communicating safety information that, at a
+minimum:
+(a) Ensures that employees are aware of the SMS policies, processes, and
+tools that are relevant to their responsibilities.
+(b) Conveys hazard information relevant to the employee’s
+responsibilities.
+(c) Explains why safety actions have been taken.
+(d) Explains why safety procedures are introduced or changed.
+3.6.2.6.2 Single-individual organizations are not required to have a safety
+communication process or procedure; however, they should consider the
+methods they will utilize when sharing information with other aviation service",214.55358300590888,
+SMS'in dört temel bileşeni nelerdir?,standard,3,3,,Safety Management Systems for Aviation Service Providers,22,3-8,2dedbcf452960b174e91f5228975f225582381e1e8aa72a536ecd9e5d6fc4723,0.7982606291770935,,"signment of employee responsibilities during the
+emergency.
+11. Section 5.71(a)(7): A requirement to have a confidential employee
+reporting program.
+12. Section 5.93: A procedure for communicating safety-related information
+throughout the organization.
+13. Section 5.97(d): A requirement to retain records of communications
+provided under § 5.93.
+3.2.6.3.2 SMSs are important for organizations of all sizes. SMSs are designed to be
+scalable and flexible for organizations of various sizes and complexity; small
+organizations have different needs and challenges. In an organization such as
+one with a single pilot where a sole individual performs all necessary
+functions in the conduct and execution related to, or in direct support of, the
+safe operation of the aircraft, trying to meet every unique requirement defined
+in part 5 would not be feasible as some are written for multiperson
+organizations.",214.55358300590888,
+SMS'in dört temel bileşeni nelerdir?,reranked,1,9,1,Safety Management Systems for Aviation Service Providers,7,2-1,c528948c80b04c7e6073f0731b8de0c50f7cf73ea07c55d61d4b895a5c1059ab,0.7914096713066101,1.5774396657943726,"CHAPTER 2. SAFETY MANAGEMENT SYSTEM (SMS) FOUNDATIONS
+2.1 SMS Fundamentals.
+2.1.1 What is an SMS? An SMS is a formal, top-down, organization-wide approach to
+managing safety risk and assuring the effectiveness of safety risk controls. It includes
+systematic procedures, practices, and policies for the management of safety risk. An SMS
+does not have to be an extensive, expensive, or sophisticated array of techniques to do
+what it is supposed to do. Rather, an SMS is built by structuring safety management
+around four components: safety policy, Safety Risk Management (SRM), safety
+assurance, and safety promotion. A brief description of these components is provided
+below.
+2.1.2 Safety Policy. Safety policy is where an aviation organization sets objectives, assigns
+responsibilities, and sets standards for the organization and employees. It is also where
+management conveys its commitment to the safety performance of the organization to its
+employees. As SRM and safety assurance processes are developed, the aviation
+organization revisits the safety policy to ensure that the commitments in the policy are
+being realized and the standards are being upheld.
+2.1.3 Safety Risk Management (SRM). The SRM component provides a decision-making
+process for identifying hazards and mitigating risk based on a thorough understanding of
+the organization’s systems and their operating environment. SRM includes decision
+making regarding what level of safety risk is acceptable. The SRM component is the
+organization’s way of fulfilling its commitment to consider risk in their operations and to",214.55358300590888,190.754040988395
+SMS'in dört temel bileşeni nelerdir?,reranked,2,5,2,Safety Management Systems for Aviation Service Providers,1,,dc0f51b71fc6168a2b50021b69d26ab392bfceb993125bc2bff3fc5407bc0e37,0.7970307469367981,-0.8465625047683716,"’s employees are able to manage risks as a part of the operations and business
+decision-making processes. An SMS assists an aviation organization’s leadership, management
+teams, and employees in making effective and informed safety decisions.
+Part 5 specifies a basic set of processes integral to an effective SMS but does not specify
+particular methods for implementing these processes. In other words, it defines what must be
+accomplished but not how it must be accomplished. This AC provides guidance on how an SMS
+may be developed to achieve the safety performance objectives outlined by an aviation
+organization. As is demonstrated by this AC, there is no one-size-fits-all method for complying
+with the requirements of part 5 or establishing a voluntary SMS. This is intentional because the
+FAA expects each organization to develop an SMS that works for their unique operation. This
+AC provides guidance regarding designing, developing, and implementing an SMS and the
+acceptable methods of compliance with the requirements of part 5 as well as developing a
+voluntary SMS. However, these methods are not the only means of complying with part 5 or
+implementing a voluntary SMS.
+Hugh Thomas for
+Lawrence Fields
+Executive Director, Flight Standards Service",214.55358300590888,190.754040988395
+SMS'in dört temel bileşeni nelerdir?,reranked,3,3,3,Safety Management Systems for Aviation Service Providers,22,3-8,2dedbcf452960b174e91f5228975f225582381e1e8aa72a536ecd9e5d6fc4723,0.7982606291770935,-1.4481273889541626,"signment of employee responsibilities during the
+emergency.
+11. Section 5.71(a)(7): A requirement to have a confidential employee
+reporting program.
+12. Section 5.93: A procedure for communicating safety-related information
+throughout the organization.
+13. Section 5.97(d): A requirement to retain records of communications
+provided under § 5.93.
+3.2.6.3.2 SMSs are important for organizations of all sizes. SMSs are designed to be
+scalable and flexible for organizations of various sizes and complexity; small
+organizations have different needs and challenges. In an organization such as
+one with a single pilot where a sole individual performs all necessary
+functions in the conduct and execution related to, or in direct support of, the
+safe operation of the aircraft, trying to meet every unique requirement defined
+in part 5 would not be feasible as some are written for multiperson
+organizations.",214.55358300590888,190.754040988395
+Tehlike ve risk arasındaki fark nedir?,standard,1,1,,Risk Management Handbook,77,,d84f16274b660ad916e8bad008051a7cc2002e473120c2f9aa7433356ebd6eb0,0.7922440767288208,,"C-4, G-1, G-3
+F
+Federal Aviation Administration (FAA)............................................ 1-1, 2-5, 3-3, 3-5, 3-11, 5-5, 8-1, AI-1, C-2, G-2
+WINGS Program ��������������������������������������������������������������������������������������������������������������������������������������������������2-5
+Flight Risk Assessment Tool (FRAT)............................................................ 3-10, 3-11, 3-12, 3-16, 4-3, 4-4, 4-5, 5-4
+H
+human
+behavior ����������������������������������������������������������������������������������������������������������������������������������������������������������������G-2
+error............................................................................................................................................................... 8-1, G-2
+factors.................................................................................................................................................... 6-4, G-1, G-2
+hypoxia .................................................................................................................................................................... 3-5
+IMSAFE checklist......................................................................................................................3-5, 3-6, 4-3, 5-1, G-2
+Risk Management Handbook (FAA-H-8083-2A) I-1",228.68637499050237,
+Tehlike ve risk arasındaki fark nedir?,standard,2,2,,Safety Management Systems for Aviation Service Providers,17,3-3,fd22d81634bc6d8cdb9ef09d7cf65897f488361f03a42a1e81f6899aad623b8d,0.7906093001365662,,".
+3.2.2.2 Part 5 Requirement.
+§ 5.3, Definitions.
+Hazard means a condition or an object that could foreseeably cause or contribute to an incident or
+aircraft accident, as defined in 49 CFR 830.2.
+Risk means the composite of predicted severity and likelihood of the potential effect of a hazard.",228.68637499050237,
+Tehlike ve risk arasındaki fark nedir?,standard,3,3,,Risk Management Handbook,76,,03867782833e4d387bd15a0faab76de9711c5acd0aca2ac3d67d8b4e92549a96,0.7906035780906677,,"System component failure of the powerplant (SCF-PP). An accident caused by failure of an engine component that may lead
+to complete failure of the engine.
+T
+TEAM (or TEMA). An acronym that represents the four risk mitigation process steps: Transfer, Eliminate, Accept, and Mitigate
+(or Transfer, Eliminate, Mitigate, and Accept).
+Technically advanced airplane (TAA). An airplane equipped with an electronically advanced avionics system.
+Threat. Hazards present in the environment or that are outside the influence of the flight crew that increase operational complexity
+and may lead to errors.
+Threat and error management (TEM). A risk management methodology designed to anticipate and prevent threats from creating
+errors, trap errors before they cause undesired aircraft states, and mitigate undesired aircraft states to stop an incident or accident
+from occurring.
+Total risk. The sum of identified and unidentified risks.
+Title 14 of the Code of Federal Regulations (14 CFR). Includes what was formerly known as the Federal Aviation Regulations
+governing the operation of aircraft, airways, and airmen.
+U
+Unacceptable risk. The risk that cannot be tolerated by the managing activity. It is a subset of identified risk that must be
+eliminated or controlled.
+Unidentified risk. Risk not yet identified. Some unidentified risks are subsequently identified when a mishap occurs. Some risk
+is never known.
+Undesirable risk. A tolerable risk that must be prepared for and mitigated as best as possible.
+V",228.68637499050237,
+Tehlike ve risk arasındaki fark nedir?,reranked,1,2,1,Safety Management Systems for Aviation Service Providers,17,3-3,fd22d81634bc6d8cdb9ef09d7cf65897f488361f03a42a1e81f6899aad623b8d,0.7906093001365662,-1.6978929042816162,".
+3.2.2.2 Part 5 Requirement.
+§ 5.3, Definitions.
+Hazard means a condition or an object that could foreseeably cause or contribute to an incident or
+aircraft accident, as defined in 49 CFR 830.2.
+Risk means the composite of predicted severity and likelihood of the potential effect of a hazard.",228.68637499050237,217.07441701437347
+Tehlike ve risk arasındaki fark nedir?,reranked,2,7,2,Risk Management Handbook,5,iii,60a969a02e78165181b4701efddeae51dc063f6cf861672c3798dab66cf56448,0.7867538928985596,-1.7881733179092407,"Major Enhancements
+• This version of the handbook reorganizes risk management concepts in a sequence that pilots use in real world flying.
+• Chapter 1 explains the difference between risk management exercised by pilots versus a global corporate risk
+management system, defines the role of the FAA and NTSB, and acknowledges limits in which regulatory
+compliance can influence safety. This leads to the discussion of personal minimums.
+• The discussion of personal minimums moved from chapter 8 to chapter 2 and is now the subject of that chapter. Since
+the handbook cites personal minimums throughout, the initial presentation of this concept comes earlier.
+• Chapter 2 also briefly discusses the FAA’s WINGS program and has a video link that explains the advantages.
+• Several FAASTeam video links are included throughout the book, which explain and summarize the concepts
+presented.
+• A unified scenario in chapters 3, 4, and 5 shows how to apply risk management concepts before flight begins and
+explains and demonstrates the use of a flight risk assessment tool (FRAT) in combination with the PAVE checklist.
+• The discussion of identification of hazards, risk analysis, and risk mitigation has been separated into three chapters
+(instead of two) to clarify each step and preserve the difference between hazard and risk.
+• The chapter on hazard identification (chapter 3) discusses pilot attitudes and that discussion continues throughout the
+book, where relevant.
+• Chapter 6 begins the discussion of risk as pilots encounter it during actual flying, in terms of threat and error",228.68637499050237,217.07441701437347
+Tehlike ve risk arasındaki fark nedir?,reranked,3,8,3,Risk Management Handbook,75,G-3,5bb0f21e9c4f2a2d059bcd2a4e8b506152a66eeb95ba28fa9338957aecf058f1,0.7865108847618103,-2.867922782897949,"Having the certificates, ratings, endorsements, or other designations required for the operation.
+R
+Residual risk. The remaining risk after system safety efforts have been fully employed. It is not necessarily the same as acceptable
+risk. Residual risk is the sum of acceptable risk and unidentified risk. This is the total risk passed on to the user.
+Risk. The future impact of a hazard that is not eliminated or controlled.
+Risk assessment. An approach to managing uncertainty. Risk assessment is a quantitative value assigned to a task, action, or
+event.
+Risk assessment matrix. A tool used to see the relationship between risk likelihood and risk severity to determine an overall level
+of risk, measured as low, medium, serious, or high.
+Risk likelihood. The probability of encountering risk categorized as probable, occasional, remote, or improbable.
+Risk management. The part of the decision-making process which relies on situational awareness, problem recognition, and
+good judgment to reduce risks associated with each flight.
+Risk mitigation. The process of reducing risk likelihood and severity to lower levels.
+Risk severity. The magnitude of consequences of risk categorized as catastrophic, critical, marginal, or negligible.
+Root cause. The underlying reason that leads the pilot or aircraft toward the probable cause of an accident.
+S
+Safety management system (SMS). The application of special technical and managerial skills to the systematic, forward-looking
+identification and control of hazards throughout the life cycle of a project, program, or activity.",228.68637499050237,217.07441701437347
+Havacılıkta risk azaltma yöntemleri nelerdir?,standard,1,1,,Risk Management Handbook,4,ii,fa8098ea439084a0ac02fd4ed32d3ed7aa48a40208d5cadde01f97ccca631e6d,0.8215201497077942,,"aviation accident rate involving poor risk management. Pilots who make a habit of using risk management tools will find their
+flights considerably more enjoyable and less stressful for themselves and their passengers. In addition, some aircraft insurance
+companies reduce insurance rates after a pilot completes a formal risk management course.
+This Risk Management Handbook makes available recommended tools for identifying hazards and assessing risk in order to
+conduct the safest flight possible with the least amount of risk. The appendices at the end of this handbook contain checklists
+and scenarios to aid in risk management consideration, flight planning, and training.
+ii Risk Management Handbook (FAA-H-8083-2A)",120.46799997915514,
+Havacılıkta risk azaltma yöntemleri nelerdir?,standard,2,2,,Risk Management Handbook,39,5-1,a99fd46c6ea9f9ff8b850e7b091cbeef4518656a52c0faedb826c03bf0ff5cb1,0.8204637169837952,,"pilot should consider hiring
+an instructor or a mentor pilot and making the trip a learning experience.
+12145
+Use of and careful consideration of the IMSAFE checklist (illness, medication, stress, alcohol, fatigue, emotion) reduces
+aeromedical risk.
+Mitigating Aircraft Risks
+12146
+Factoring performance data to create safety margins mitigates some risks. Using an aircraft with redundant systems or an
+aircraft with automation that reduces pilot workload also lowers accident risk. Additionally, addressing discrepancies and
+conducting proper maintenance can increase reliability and reduce risk. Thorough preflight and postflight inspections also
+mitigate aircraft risks.
+17393
+Carrying enough fuel with a sufficient reserve reduces the likelihood of a low-fuel emergency or a forced landing. On some
+flights, planning for a fuel stop reduces that risk.
+21906
+If the pilot has a choice, the selection of aircraft may reduce risk. The decision may consider the aircraft performance, the
+number of engines, known icing capability, and avionics or automation available.
+Risk Management Handbook (FAA-H-8083-2A) 5-1",120.46799997915514,
+Havacılıkta risk azaltma yöntemleri nelerdir?,standard,3,3,,Risk Management Handbook,39,5-1,7fdfc37694dd5ac75f9503a30dc16b453cc217abb54bc7a83369069c3196ebb8,0.8175131678581238,,"the pilot should not depart if the same process reveals safe flight is not possible under the given conditions.
+12096
+If having a doubt about risk mitigation, a pilot should consider the value of mitigation against the potential cost of property
+damage and loss of life. A saying goes, safety costs a lot less than an accident. In fact, risk mitigation makes long-term economic
+sense.
+Preflight Risk Mitigation Strategies
+12143
+Pilots choose from a variety of strategies to mitigate risks, and different strategies may apply to different hazards. Nevertheless,
+there are a few general strategies that are effective for each area on the PAVE checklist. Pilot, aircraft, and external pressure
+risks respond well to early, direct action. On the other hand, the scope of many environmental hazards often favors avoidance
+as a mitigation strategy.
+Mitigating Pilot Risks
+12144
+Personal minimums that account for pilot experience and proficiency mitigate some risks. Pilots flying unfamiliar aircraft may
+need to raise their personal minimums for that aircraft. When training, pilots can take advantage of scenarios that include risk
+management in addition to pilot skill elements. Self-evaluation after a flight may alert a pilot of the need for additional training,
+which may also decrease future risk. If there is any doubt concerning the outcome of a flight, the pilot should consider hiring
+an instructor or a mentor pilot and making the trip a learning experience.
+12145
+Use of and careful consideration of the IMSAFE checklist (illness, medication, stress, alcohol, fatigue, emotion) reduces",120.46799997915514,
+Havacılıkta risk azaltma yöntemleri nelerdir?,reranked,1,10,1,Safety Management Systems for Aviation Service Providers,50,3-36,e771c467cd64d07a0ab9e9f10282cadee80fc602cc5fc85a8427a9e9b1025753,0.8111376166343689,2.198265314102173,"and process owners must be trained to produce consistent
+results. A typical risk control process is the acronym META, which stands for:
+Mitigate the risk; Eliminate the risk; Transfer the risk; or Accept the risk.
+While the method described here is an example, aviation organizations are
+encouraged to develop or implement any method that works for their
+organizational size and complexity.
+3.4.6.3.1 After process owners understand the hazards and associated risks, if they
+determine that the risk is unacceptable, they must design risk controls to
+mitigate risks to an acceptable level by using a risk assessment process, as
+specified in § 5.55(b). Examples of where new risk controls may be applied
+include new processes, equipment, training, new supervisory controls, new
+equipment or hardware, new software, changes to staffing arrangements, or
+any number of other system changes. In short, risk controls could include
+anything that would reduce the likelihood or severity of a potential
+incident/accident.
+3.4.6.3.2 The aviation organization must develop procedures requiring a system
+analysis and hazard identification after the proposed risk control is developed.",120.46799997915514,203.53262501885183
+Havacılıkta risk azaltma yöntemleri nelerdir?,reranked,2,3,2,Risk Management Handbook,39,5-1,7fdfc37694dd5ac75f9503a30dc16b453cc217abb54bc7a83369069c3196ebb8,0.8175131678581238,1.7787963151931763,"the pilot should not depart if the same process reveals safe flight is not possible under the given conditions.
+12096
+If having a doubt about risk mitigation, a pilot should consider the value of mitigation against the potential cost of property
+damage and loss of life. A saying goes, safety costs a lot less than an accident. In fact, risk mitigation makes long-term economic
+sense.
+Preflight Risk Mitigation Strategies
+12143
+Pilots choose from a variety of strategies to mitigate risks, and different strategies may apply to different hazards. Nevertheless,
+there are a few general strategies that are effective for each area on the PAVE checklist. Pilot, aircraft, and external pressure
+risks respond well to early, direct action. On the other hand, the scope of many environmental hazards often favors avoidance
+as a mitigation strategy.
+Mitigating Pilot Risks
+12144
+Personal minimums that account for pilot experience and proficiency mitigate some risks. Pilots flying unfamiliar aircraft may
+need to raise their personal minimums for that aircraft. When training, pilots can take advantage of scenarios that include risk
+management in addition to pilot skill elements. Self-evaluation after a flight may alert a pilot of the need for additional training,
+which may also decrease future risk. If there is any doubt concerning the outcome of a flight, the pilot should consider hiring
+an instructor or a mentor pilot and making the trip a learning experience.
+12145
+Use of and careful consideration of the IMSAFE checklist (illness, medication, stress, alcohol, fatigue, emotion) reduces",120.46799997915514,203.53262501885183
+Havacılıkta risk azaltma yöntemleri nelerdir?,reranked,3,2,3,Risk Management Handbook,39,5-1,a99fd46c6ea9f9ff8b850e7b091cbeef4518656a52c0faedb826c03bf0ff5cb1,0.8204637169837952,-0.07290394604206085,"pilot should consider hiring
+an instructor or a mentor pilot and making the trip a learning experience.
+12145
+Use of and careful consideration of the IMSAFE checklist (illness, medication, stress, alcohol, fatigue, emotion) reduces
+aeromedical risk.
+Mitigating Aircraft Risks
+12146
+Factoring performance data to create safety margins mitigates some risks. Using an aircraft with redundant systems or an
+aircraft with automation that reduces pilot workload also lowers accident risk. Additionally, addressing discrepancies and
+conducting proper maintenance can increase reliability and reduce risk. Thorough preflight and postflight inspections also
+mitigate aircraft risks.
+17393
+Carrying enough fuel with a sufficient reserve reduces the likelihood of a low-fuel emergency or a forced landing. On some
+flights, planning for a fuel stop reduces that risk.
+21906
+If the pilot has a choice, the selection of aircraft may reduce risk. The decision may consider the aircraft performance, the
+number of engines, known icing capability, and avionics or automation available.
+Risk Management Handbook (FAA-H-8083-2A) 5-1",120.46799997915514,203.53262501885183
+İnsan faktörlerinin havacılık emniyetine etkisi nedir?,standard,1,1,,Risk Management Handbook,77,,d84f16274b660ad916e8bad008051a7cc2002e473120c2f9aa7433356ebd6eb0,0.7940549850463867,,"C-4, G-1, G-3
+F
+Federal Aviation Administration (FAA)............................................ 1-1, 2-5, 3-3, 3-5, 3-11, 5-5, 8-1, AI-1, C-2, G-2
+WINGS Program ��������������������������������������������������������������������������������������������������������������������������������������������������2-5
+Flight Risk Assessment Tool (FRAT)............................................................ 3-10, 3-11, 3-12, 3-16, 4-3, 4-4, 4-5, 5-4
+H
+human
+behavior ����������������������������������������������������������������������������������������������������������������������������������������������������������������G-2
+error............................................................................................................................................................... 8-1, G-2
+factors.................................................................................................................................................... 6-4, G-1, G-2
+hypoxia .................................................................................................................................................................... 3-5
+IMSAFE checklist......................................................................................................................3-5, 3-6, 4-3, 5-1, G-2
+Risk Management Handbook (FAA-H-8083-2A) I-1",113.56324999360368,
+İnsan faktörlerinin havacılık emniyetine etkisi nedir?,standard,2,2,,Safety Management Systems for Aviation Service Providers,146,I-2,42e208da87ad9ad5f855ff108601be8c54183213cef56522a9d96e8513a59790,0.7936938405036926,,"Appendix I
+FBO Fixed-Base Operator
+FDA Flight Data Analysis
+FMS Flight Management System
+FOM Flight Operations Manual
+FOQA Flight Operations Quality Assurance
+FRAT Flight Risk Assessment Tool
+GOM General Operations Manual
+HAZMAT Hazardous Materials
+HF Human Factor
+ICAO International Civil Aviation Organization
+IEP Internal Evaluation Program
+IMC Instrument Meteorological Conditions
+InFO Information for Operators
+LOA Letter of Authorization
+LOSA Line Operations Safety Audit
+MEL Minimum Equipment List
+NASA National Aeronautics and Space Administration
+NTSB National Transportation Safety Board
+OpSpec Operations Specification
+PD Pilot Deviation
+POC Point of Contact
+RCA Root Cause Analysis
+RII Required Inspection Item
+RNAV Area Navigation
+RSM Repair Station Manual
+SAFO Safety Alert For Operators
+SB Service Bulletin
+SDR Service Difficulty Report
+SM ICG Safety Management International Collaboration Group
+SME Subject Matter Expert
+SMS Safety Management System
+SMSVP Safety Management System Voluntary Program",113.56324999360368,
+İnsan faktörlerinin havacılık emniyetine etkisi nedir?,standard,3,3,,Risk Management Handbook,73,G-1,63271f88baa4e6742cd021e9ec0bbaa5a5a039282551100ff60c25b81843207f,0.7924171090126038,,"nautical and
+performance data, weight and balance, and aircraft checklists in digital form and may allow remote manipulation of the avionics
+through wireless radio connections.
+Emergency. An urgent condition or distress that requires immediate attention.
+Error. Deviations from intended or expected actions that are caused by the flight crew that cause confusion, increase workload,
+absorb attention, reduce safety margins, increase risk, and may lead to undesired aircraft states.
+External pressures. Influences external to the flight that create a sense of pressure to complete a flight—often at the expense
+of safety.
+Risk Management Handbook (FAA-H-8083-2A) G-1",113.56324999360368,
+İnsan faktörlerinin havacılık emniyetine etkisi nedir?,reranked,1,5,1,Risk Management Handbook,74,,b8f4782abad63f98d4c9cae72b28a93354ef8f236b8b8ef81905b6f66d52a339,0.7906731367111206,-0.6959037184715271,"F
+Flight management system (FMS). A system normally integrated into a technically advanced aircraft that provides an efficient
+means of loading and programming horizontal and vertical flight path information that can be tracked by the autopilot or
+followed manually by the pilot using flight director and other guidance cues.
+Flight risk assessment tool (FRAT). A way to record and analyze identified hazards and risks. A FRAT can be numerical
+(scoring predetermined hazards) to measure risk or narrative (recording identified hazards, associate risk, and individual risk
+mitigations).
+G
+General aviation. All flights other than military and scheduled airline flights, both private and commercial.
+General Aviation Joint Steering Committee (GAJSC). Team of FAA and general aviation community members formed to
+analyze general aviation accidents and create safety enhancements that can mitigate leading accident causes.
+H
+Hazard. A present condition, event, object, or circumstance that could lead to or contribute to an unplanned or undesired event,
+such as an accident.
+Human behavior. The product of factors that cause people to act in predictable ways.
+Human factors. A multidisciplinary field devoted to optimizing human performance and reducing human error. It incorporates
+the methods and principles of the behavioral and social sciences, engineering, and physiology. It may be described as the
+applied science which studies people working together in concert with machines. Human factors involve variables that influence
+individual performance, as well as team or crew performance.
+I",113.56324999360368,196.4219580113422
+İnsan faktörlerinin havacılık emniyetine etkisi nedir?,reranked,2,4,2,Safety Management Systems for Aviation Service Providers,119,F-2,25392fa3dddcec482f28180ecbd4e474fa172a8c4e2e53911d1b98527ee615b0,0.790907084941864,-2.011209011077881,"to do so. Once sufficient resources are distributed to the technical managers, they
+must appropriately apply those resources in a manner that supports the safety objectives
+of the aviation organization. In a less complex organization, the same individual could
+“wear multiple hats.” In these organizations, it is important to only look at the attribute",113.56324999360368,196.4219580113422
+İnsan faktörlerinin havacılık emniyetine etkisi nedir?,reranked,3,6,3,Risk Management Handbook,23,3-5,632c6b4f2593c3410c71cd523a81b5ec23411294d397209d9f70d40aebef9d53,0.7906672358512878,-2.870215654373169,"side effects that can affect a pilot’s physical and mental performance. The FAA provides
+information regarding OTC drugs here.
+11825
+• Stress–Has a stressful life situation affected the pilot? Many personal or business events and activities can cause
+stress. Stress has many manifestations and affects thinking, behavior, and health.
+11826
+• Alcohol–Has the pilot consumed alcohol recently? The CFRs include a time limit (no consumption within eight hours
+before a flight), a quantity limit (blood alcohol must be below 0.04 percent), and a performance limit (flight duty
+prohibited while under the influence of alcohol). Aftereffects of alcohol consumption (dehydration, hangover, and
+headaches, etc.) may trigger a “P” hazard for longer than eight hours after consumption.
+11827
+• Fatigue–How alert is the pilot? Fatigue may result from insufficient sleep. However, sufficient sleep only corrects
+acute fatigue. Chronic fatigue may involve multiple factors and requires additional analysis and remedy. Fatigue can
+be intensified by hypoxia as well as emotional state. While fatigued pilots have fallen asleep while flying, the effects
+of fatigue may be subtle. For example, fatigue may degrade cognitive skills and decision-making ability.
+11828
+• Emotion–Has the pilot experienced an event or received information that creates strong feelings? Emotions may
+affect normal pilot ability to focus.
+11829",113.56324999360368,196.4219580113422
+Aviation Safety ve Aviation Security arasındaki fark nedir?,standard,1,1,,Safety Management Systems for Aviation Service Providers,7,2-1,e6c9dfd631cd2f75033dd637a64715c68e57052cefbb5c1b181a5ad63332678a,0.8354066610336304,,"understanding of
+the organization’s systems and their operating environment. SRM includes decision
+making regarding what level of safety risk is acceptable. The SRM component is the
+organization’s way of fulfilling its commitment to consider risk in their operations and to
+eliminate risk or reduce it to an acceptable level. In that sense, SRM is a design process
+and a way to incorporate risk controls into processes, products, and services or to
+redesign controls where existing ones are not meeting the organization’s expectations.
+2.1.4 Safety Assurance. Safety assurance provides aviation organizations with the necessary
+processes to promote confidence that the system is meeting defined safety objectives and
+that implemented mitigations or existing risk controls are working. In safety assurance,
+the goal is to monitor what is going on and review what has happened to ensure safety
+objectives are being met. Thus, safety assurance requires monitoring and measuring
+safety performance of operational processes and continuously improving the level of
+safety performance. Strong safety assurance processes will yield information used to
+maintain the integrity of risk controls. Safety assurance processes are thus a means of
+assuring the safety performance of the organization, keeping it on track, and identifying
+needs for rethinking (or correcting) existing processes.
+2.1.5 Safety Promotion. The last component, safety promotion, is designed to ensure that
+employees have a solid understanding regarding their safety responsibilities and the
+aviation organization’s safety policies and expectations, reporting procedures, and risk
+controls. Thus, training and communication are key areas of safety promotion.",42.48095798538998,
+Aviation Safety ve Aviation Security arasındaki fark nedir?,standard,2,2,,Safety Management Systems for Aviation Service Providers,31,3-17,1d0bd76b2e0f692361317bb2f7582dbe124832e2eeb4f47ab03acf7ec2aefbb0,0.8222696781158447,,"aviation safety
+as well as to propose solutions and safety improvements. Employees have a
+duty and responsibility to follow an organization’s processes and procedures.
+3.3.2.4 Implementation Strategies. The method for meeting these requirements
+could vary greatly between different organizations. The numbers and
+relationships of personnel will be unique to each organization, and the
+organizational structure and accountability should be appropriate to the
+aviation organization.
+3.3.2.4.1 Aviation organizations are required to define the duties and responsibilities of
+the accountable executive. The accountable executive has the ultimate
+responsibility for safety management within the organization. The specific
+duties of the accountable executive are defined in § 5.25.
+3.3.2.4.2 Aviation organizations need to define the duties and responsibilities of
+management (process owners) in their areas of the operation.
+3.3.2.4.3 All employee safety-related duties and responsibilities must be documented
+(where required). They could be located in the safety manual or in another
+organizational document. The SMS documentation should point to where the
+requirement is located if it is in a place other than the safety documentation.
+3.3.2.4.4 A key element in the SRM process is to identify the levels of management
+with the authority to make risk decisions related to aviation safety. The
+positions identified must have the knowledge and skills to determine the
+acceptability of risk in their functional areas. Managers that have the authority",42.48095798538998,
+Aviation Safety ve Aviation Security arasındaki fark nedir?,standard,3,3,,Safety Management Systems for Aviation Service Providers,7,2-1,c528948c80b04c7e6073f0731b8de0c50f7cf73ea07c55d61d4b895a5c1059ab,0.8195119500160217,,"CHAPTER 2. SAFETY MANAGEMENT SYSTEM (SMS) FOUNDATIONS
+2.1 SMS Fundamentals.
+2.1.1 What is an SMS? An SMS is a formal, top-down, organization-wide approach to
+managing safety risk and assuring the effectiveness of safety risk controls. It includes
+systematic procedures, practices, and policies for the management of safety risk. An SMS
+does not have to be an extensive, expensive, or sophisticated array of techniques to do
+what it is supposed to do. Rather, an SMS is built by structuring safety management
+around four components: safety policy, Safety Risk Management (SRM), safety
+assurance, and safety promotion. A brief description of these components is provided
+below.
+2.1.2 Safety Policy. Safety policy is where an aviation organization sets objectives, assigns
+responsibilities, and sets standards for the organization and employees. It is also where
+management conveys its commitment to the safety performance of the organization to its
+employees. As SRM and safety assurance processes are developed, the aviation
+organization revisits the safety policy to ensure that the commitments in the policy are
+being realized and the standards are being upheld.
+2.1.3 Safety Risk Management (SRM). The SRM component provides a decision-making
+process for identifying hazards and mitigating risk based on a thorough understanding of
+the organization’s systems and their operating environment. SRM includes decision
+making regarding what level of safety risk is acceptable. The SRM component is the
+organization’s way of fulfilling its commitment to consider risk in their operations and to",42.48095798538998,
+Aviation Safety ve Aviation Security arasındaki fark nedir?,reranked,1,1,1,Safety Management Systems for Aviation Service Providers,7,2-1,e6c9dfd631cd2f75033dd637a64715c68e57052cefbb5c1b181a5ad63332678a,0.8354066610336304,-0.797173261642456,"understanding of
+the organization’s systems and their operating environment. SRM includes decision
+making regarding what level of safety risk is acceptable. The SRM component is the
+organization’s way of fulfilling its commitment to consider risk in their operations and to
+eliminate risk or reduce it to an acceptable level. In that sense, SRM is a design process
+and a way to incorporate risk controls into processes, products, and services or to
+redesign controls where existing ones are not meeting the organization’s expectations.
+2.1.4 Safety Assurance. Safety assurance provides aviation organizations with the necessary
+processes to promote confidence that the system is meeting defined safety objectives and
+that implemented mitigations or existing risk controls are working. In safety assurance,
+the goal is to monitor what is going on and review what has happened to ensure safety
+objectives are being met. Thus, safety assurance requires monitoring and measuring
+safety performance of operational processes and continuously improving the level of
+safety performance. Strong safety assurance processes will yield information used to
+maintain the integrity of risk controls. Safety assurance processes are thus a means of
+assuring the safety performance of the organization, keeping it on track, and identifying
+needs for rethinking (or correcting) existing processes.
+2.1.5 Safety Promotion. The last component, safety promotion, is designed to ensure that
+employees have a solid understanding regarding their safety responsibilities and the
+aviation organization’s safety policies and expectations, reporting procedures, and risk
+controls. Thus, training and communication are key areas of safety promotion.",42.48095798538998,230.79229102586396
+Aviation Safety ve Aviation Security arasındaki fark nedir?,reranked,2,6,2,Safety Management Systems for Aviation Service Providers,8,2-2,0e78cf6bf37223d56dc39a82407ddf88514152f895f576d7630f29426310a99d,0.8167839646339417,-1.5914456844329834,"communication up and down the aviation organization and among peers, staying vigilant
+in looking for new hazards and identifying associated risks, and ensuring that employees
+know that safety is an essential part of their job performance are key elements that can
+have a positive effect on the aviation organization’s SRM decisions.
+2.2 Conceptual Overview of Safety Assurance and SRM.
+2.2.1 Graphical Overview of Safety Assurance and SRM Processes. Figure 2-1, Safety
+Management Decision-Making Processes, provides an expanded view of the principal
+processes of the SMS: safety assurance and SRM. In the discussion that follows, some
+key terms and concepts related to SMS processes will be introduced. A more detailed
+discussion of the SRM and safety assurance processes is presented below each regulatory
+requirement in Chapter 3, Safety Management System (SMS) Components Explained.
+Because safety management is a decision-making process, SRM and safety assurance
+follow a structured set of processes outlined in Figure 2-1.",42.48095798538998,230.79229102586396
+Aviation Safety ve Aviation Security arasındaki fark nedir?,reranked,3,5,3,Safety Management Systems for Aviation Service Providers,12,2-6,f587834c3e5bb0c69a25023fb1721206da15d4e6e44e5e0833043a68525b1fb2,0.8170972466468811,-1.6463568210601807,"2.5.2.1 Personnel Involvement. Involvement of personnel at all levels of an
+organization is critical to effective safety management. All employees who are
+directly involved with aviation safety play a key role in hazard identification
+and open communication.
+2.5.2.2 Use of Information. Effective use of relevant information ensures informed
+management decision making.
+2.5.2.3 Commitment to Risk Reduction. Management directly involves itself in
+identifying hazards and managing risk.
+2.5.2.4 Vigilance. Processes that monitor ongoing operations and the environment
+increase effectiveness of risk controls and awareness of emerging hazards.
+2.5.2.5 Flexibility. The organization uses information effectively to adjust and
+change to reduce risk and is willing to commit resources to making changes
+necessary to reduce risk.
+2.5.2.6 Learning. The organization learns from its own failures and from those of
+allied and similar businesses. The organization uses acquired data to feed
+analysis processes and assess performance, the results of which yield
+information that can be acted on to improve safety.
+2.5.2.7 Code of Ethics. A code of ethics is a set of principles designed to help
+aviation professionals conduct aviation operations honestly, with integrity,
+and with safe operations at the core of all decisions.
+2.5.2.8 Safety Attributes. System safety attributes are the core characteristics that are
+integrated into all processes and procedures. For additional discussion, see
+Appendix F, Safety Attributes.
+2.5.3 Management Involvement. An organization’s employees look to executive leadership to
+demonstrate their visible commitment to and involvement in safe operation while",42.48095798538998,230.79229102586396
+FAA dokümanlarında 2026 yılına ait toplam uçak kazası sayısı kaçtır?,standard,1,1,,Risk Management Handbook,2,,db5a7ef7b4e0c997562114d4681abd659a3850aa6da2d53567d50fbaa6aca0cb,0.8278348445892334,,"Risk Management
+Handbook
+2022
+U.S. Department of Transportation
+Federal Aviation Administration
+Flight Standards Service",132.43362499633804,
+FAA dokümanlarında 2026 yılına ait toplam uçak kazası sayısı kaçtır?,standard,2,2,,Risk Management Handbook,21,3-3,43777b85363bbb8d4b6ed2b932fd04319093c5f6c79953ba5c1f73587d069037,0.8159934878349304,,".
+try or not.”
+Figure 3-2. Antidotes to hazardous attitudes.
+Leading Accident Causes
+11800
+The aviation accident record has improved considerably in recent years, but the reduction in accident rates has not been uniform
+across the aviation community. For example, the accident rate for air carriers operating under 14 CFR part 121 was reduced by
+nearly 80 percent in the ten-year period beginning in the mid-1990s. In contrast, general aviation aircraft operating under 14
+CFR part 91 maintained a static accident rate of about one fatal accident per 100,000 flight hours.
+11801
+The FAA and the general aviation community collaborate through the General Aviation Joint Steering Committee (GAJSC),
+to suggest safety enhancements that could reduce accidents. As part of this effort, the GAJSC analyzed hundreds of general
+aviation accidents and evaluated the causal factors. The FAA Fact Sheet on General Aviation Safety ranks the following ten
+leading causes of general aviation fatal accidents during the period 2001-2016:
+11802
+1. Loss of control in-flight (LOC-I)
+14624
+2. Controlled flight into terrain (CFIT)
+14625
+3. System component failure–powerplant
+14626
+4. Fuel related
+14627
+5. Unknown or undetermined
+14628
+6. System component failure–non powerplant
+14629
+7. Unintended flight into IMC
+14630
+8. Midair collisions
+Risk Management Handbook (FAA-H-8083-2A) 3-3",132.43362499633804,
+FAA dokümanlarında 2026 yılına ait toplam uçak kazası sayısı kaçtır?,standard,3,3,,Risk Management Handbook,77,,d84f16274b660ad916e8bad008051a7cc2002e473120c2f9aa7433356ebd6eb0,0.8032098412513733,,"C-4, G-1, G-3
+F
+Federal Aviation Administration (FAA)............................................ 1-1, 2-5, 3-3, 3-5, 3-11, 5-5, 8-1, AI-1, C-2, G-2
+WINGS Program ��������������������������������������������������������������������������������������������������������������������������������������������������2-5
+Flight Risk Assessment Tool (FRAT)............................................................ 3-10, 3-11, 3-12, 3-16, 4-3, 4-4, 4-5, 5-4
+H
+human
+behavior ����������������������������������������������������������������������������������������������������������������������������������������������������������������G-2
+error............................................................................................................................................................... 8-1, G-2
+factors.................................................................................................................................................... 6-4, G-1, G-2
+hypoxia .................................................................................................................................................................... 3-5
+IMSAFE checklist......................................................................................................................3-5, 3-6, 4-3, 5-1, G-2
+Risk Management Handbook (FAA-H-8083-2A) I-1",132.43362499633804,
+FAA dokümanlarında 2026 yılına ait toplam uçak kazası sayısı kaçtır?,reranked,1,2,1,Risk Management Handbook,21,3-3,43777b85363bbb8d4b6ed2b932fd04319093c5f6c79953ba5c1f73587d069037,0.8159934878349304,-2.0488760471343994,".
+try or not.”
+Figure 3-2. Antidotes to hazardous attitudes.
+Leading Accident Causes
+11800
+The aviation accident record has improved considerably in recent years, but the reduction in accident rates has not been uniform
+across the aviation community. For example, the accident rate for air carriers operating under 14 CFR part 121 was reduced by
+nearly 80 percent in the ten-year period beginning in the mid-1990s. In contrast, general aviation aircraft operating under 14
+CFR part 91 maintained a static accident rate of about one fatal accident per 100,000 flight hours.
+11801
+The FAA and the general aviation community collaborate through the General Aviation Joint Steering Committee (GAJSC),
+to suggest safety enhancements that could reduce accidents. As part of this effort, the GAJSC analyzed hundreds of general
+aviation accidents and evaluated the causal factors. The FAA Fact Sheet on General Aviation Safety ranks the following ten
+leading causes of general aviation fatal accidents during the period 2001-2016:
+11802
+1. Loss of control in-flight (LOC-I)
+14624
+2. Controlled flight into terrain (CFIT)
+14625
+3. System component failure–powerplant
+14626
+4. Fuel related
+14627
+5. Unknown or undetermined
+14628
+6. System component failure–non powerplant
+14629
+7. Unintended flight into IMC
+14630
+8. Midair collisions
+Risk Management Handbook (FAA-H-8083-2A) 3-3",132.43362499633804,226.75750000053085
+FAA dokümanlarında 2026 yılına ait toplam uçak kazası sayısı kaçtır?,reranked,2,7,2,Risk Management Handbook,77,,c6cfce88ce3254be04bd92ecea61180a33d6c2a1b5839e14a8f8ecd602475134,0.7904561161994934,-4.693334102630615,"CARE checklist...............................................................................................................................................B-3, G-1
+checklist................................................................................................... 1-2, 3-2, 3-4, 3-5, 3-12, 3-15, 3-16, 4-3, 5-1,
+5-5, 6-2, 6-3, 6-4, 6-5, 6-6, 8-3, 8-4, B-1, B-2, B-3, B-4, C-1, C-4, C-5, G-1
+controlled flight into terrain (CFIT)............................................................3-3, 3-4, 3-7, 3-16, 4-3, 4-4, 8-3, C-4, G-1
+crew resource management (CRM).........................................................................................6-5, 8-3, AI-1, C-1, G-1
+D
+DECIDE Model................................................................................................................................................8-1, B-4
+E
+electronic flight bag (EFB).........................................................................................................2-6, 5-3, 5-5, 8-2, G-1
+environment..............................................................................................................1-2, 3-7, 3-15, 3-16, 4-4, 6-4, G-3
+expectation bias................................................................................................................................................ 6-2, 6-3
+external pressures................................................................................1-2, 3-8, 3-16, 4-4, 5-2, 5-3, 5-5, 6-2, A-1, B-3,
+C-2, C-3, C-4, G-1, G-3
+F
+Federal Aviation Administration (FAA)............................................ 1-1, 2-5, 3-3, 3-5, 3-11, 5-5, 8-1, AI-1, C-2, G-2
+WINGS Program ��������������������������������������������������������������������������������������������������������������������������������������������������2-5",132.43362499633804,226.75750000053085
+FAA dokümanlarında 2026 yılına ait toplam uçak kazası sayısı kaçtır?,reranked,3,8,3,Risk Management Handbook,22,3-4,8df83653a98798ede4beae0bd49f226f383cf7f382b3dd73b223af72eb8ca3fe,0.7884793281555176,-4.854289531707764,"14631
+9. Low-altitude operations
+14632
+10. Other
+11803
+The top four causes of general aviation fatal accidents include loss of control in-flight (LOC-I), controlled flight into terrain
+(CFIT), system component failure of the powerplant (SCF-PP), and fuel-related issues. These causes often signify the final
+result of a chain of events. However, an in-depth analysis of these accidents will often reveal inadequate risk management as a
+common thread. To begin with, pilots should recognize hazards linked to causes of aircraft accidents as presented below:
+11806
+1. Loss of Control In-flight (LOC-I)–Examples of loss of control scenarios include continued VFR into IMC, wake
+turbulence upsets, thunderstorm encounters, instrument failure, improper aircraft loading, loss of outside references
+during flight at night or over water, and conditions that exceed the pilot’s capability.
+11807
+2. Controlled Flight into Terrain (CFIT)–CFIT often results from continued VFR flight into areas with a low ceiling or
+low visibility, flight at night, incorrect interpretation of a chart, flight at high density altitude, flight in mountainous
+terrain, or intentionally flying too low.
+11808
+3. System Component Failure Powerplant (SCF-PP)–This category includes a variety of hazards, some which the pilot or
+operator may not easily identify. If a pilot experiences difficulty with an engine run-up or experiences an engine issue
+after maintenance, a significant hazard may exist.
+11805",132.43362499633804,226.75750000053085

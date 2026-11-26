@@ -48,3 +48,7 @@ id_ed25519*
 !results/reranker_real_comparison.csv
 !results/reranker_real_comparison.json
 !results/reranker_real_performance.json
+!results/minilm_reranker_test.json
+!results/minilm_retrieval_comparison.csv
+!results/minilm_memory_performance.json
+!results/minilm_generation_comparison.json

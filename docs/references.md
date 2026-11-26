@@ -14,3 +14,6 @@
 - [BAAI BGE reranker v2 M3 model kartı, lisans ve Sentence Transformers örneği](https://huggingface.co/BAAI/bge-reranker-v2-m3)
 - [BGE model dosyaları ve boyutları](https://huggingface.co/BAAI/bge-reranker-v2-m3/tree/main)
 - [Sentence Transformers CrossEncoder referansı](https://sbert.net/docs/package_reference/cross_encoder/model.html)
+- [MiniLM reranker model kartı ve lisans](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1)
+- [MiniLM model mimarisi](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/blob/main/config.json)
+- [mMARCO veri kümesinin desteklenen dilleri](https://huggingface.co/datasets/unicamp-dl/mmarco)

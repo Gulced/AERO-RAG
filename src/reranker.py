@@ -4,8 +4,9 @@ import platform
 import re
 import subprocess
 import time
+from .config import RERANKER_MODEL, BGE_RERANKER_MODEL
 
-MODEL_NAME='BAAI/bge-reranker-v2-m3'
+MODEL_NAME=RERANKER_MODEL
 DEFAULT_BATCH_SIZE=1
 MIN_FREE_PERCENT=20
 MAX_ACTIVE_SWAP_BYTES_PER_SECOND=4 * 1024**2
@@ -37,35 +38,42 @@ def memory_snapshot():
         raise MemorySafetyError('Güncel bellek baskısı veya swap hareketi okunamadı; işlem durduruldu.') from exc
 
 def ensure_memory_safe():
-    before=memory_snapshot()
-    if before is None: return
-    time.sleep(1)
-    after=memory_snapshot()
-    elapsed=max(after['time']-before['time'],0.001)
-    rate=max(0,after['swapins']-before['swapins']+after['swapouts']-before['swapouts'])*after['page_size']/elapsed
-    if after['free_percent']<MIN_FREE_PERCENT or rate>=MAX_ACTIVE_SWAP_BYTES_PER_SECOND:
-        raise MemorySafetyError(f"Aktif bellek koşulları yetersiz: boş gösterge %{after['free_percent']}, swap hareketi {rate/1024**2:.2f} MiB/sn; işlem durduruldu.")
+    previous=memory_snapshot()
+    if previous is None: return
+    high=0; high_in=0; high_out=0; low=0
+    for _ in range(3):
+        time.sleep(1)
+        after=memory_snapshot(); elapsed=max(after['time']-previous['time'],0.001)
+        swap_in=max(0,after['swapins']-previous['swapins'])*after['page_size']/elapsed
+        swap_out=max(0,after['swapouts']-previous['swapouts'])*after['page_size']/elapsed
+        high+=int(swap_in+swap_out>=MAX_ACTIVE_SWAP_BYTES_PER_SECOND)
+        high_in+=int(swap_in>=MAX_ACTIVE_SWAP_BYTES_PER_SECOND)
+        high_out+=int(swap_out>=MAX_ACTIVE_SWAP_BYTES_PER_SECOND)
+        low+=int(after['free_percent']<MIN_FREE_PERCENT)
+        previous=after
+    if high>=2 or low>=2:
+        raise MemorySafetyError(f"Sürekli bellek baskısı: düşük bellek {low}/3; yüksek toplam swap {high}/3 (giriş {high_in}/3, çıkış {high_out}/3); işlem durduruldu.")
 
 class BGEReranker:
-    def __init__(self, batch_size=DEFAULT_BATCH_SIZE, loader=None, device=None, memory_check=ensure_memory_safe, local_files_only=False):
+    def __init__(self, batch_size=DEFAULT_BATCH_SIZE, loader=None, device=None, memory_check=ensure_memory_safe, local_files_only=False, model_name=None):
         import torch
         self.torch=torch; self.batch_size=batch_size; self.memory_check=memory_check
         if batch_size < 1: raise ValueError('batch_size pozitif olmalı')
-        self.device=device or ('mps' if torch.backends.mps.is_available() else 'cpu')
+        self.device=device or 'cpu'; self.model_name=model_name or RERANKER_MODEL
         self.memory_check()
         if loader is None:
             from sentence_transformers import CrossEncoder
             loader=CrossEncoder
         self._loader=loader; start=time.perf_counter()
         try:
-            self.model=loader(MODEL_NAME,device=self.device,trust_remote_code=False,local_files_only=local_files_only)
+            self.model=loader(self.model_name,device=self.device,trust_remote_code=False,local_files_only=local_files_only)
         except Exception as exc:
             if isinstance(exc, torch.OutOfMemoryError) or 'out of memory' in str(exc).lower():
                 raise MemorySafetyError('Model yüklenirken bellek yetersizliği; işlem durduruldu.') from exc
             if self.device != 'mps' or not isinstance(exc,(RuntimeError,NotImplementedError)):
                 raise RerankerLoadError(f'Reranker yüklenemedi: {exc}') from exc
             self.memory_check(); self.device='cpu'
-            try: self.model=loader(MODEL_NAME,device='cpu',trust_remote_code=False,local_files_only=local_files_only)
+            try: self.model=loader(self.model_name,device='cpu',trust_remote_code=False,local_files_only=local_files_only)
             except Exception as fallback: raise RerankerLoadError(f'Reranker CPU üzerinde yüklenemedi: {fallback}') from fallback
         self.memory_check()
         self.load_seconds=time.perf_counter()-start
@@ -77,7 +85,8 @@ class BGEReranker:
             scores=[]
             for i in range(0,len(pairs),self.batch_size):
                 self.memory_check()
-                part=self.model.predict(pairs[i:i+self.batch_size],batch_size=self.batch_size,show_progress_bar=False,convert_to_numpy=True,activation_fn=self.torch.nn.Identity())
+                with self.torch.inference_mode():
+                    part=self.model.predict(pairs[i:i+self.batch_size],batch_size=self.batch_size,show_progress_bar=False,convert_to_numpy=True,activation_fn=self.torch.nn.Identity())
                 self.memory_check()
                 scores.extend(list(part))
             return scores

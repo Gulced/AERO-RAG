@@ -2,7 +2,7 @@
 import json,os,subprocess,sys,time
 from pathlib import Path
 from src.config import ROOT
-from src.reranker import MODEL_NAME,ensure_memory_safe,memory_snapshot,macos_swap_used,MemorySafetyError
+from src.reranker import BGE_RERANKER_MODEL as MODEL_NAME,ensure_memory_safe,memory_snapshot,macos_swap_used,MemorySafetyError
 
 OUTPUT=ROOT/'results/reranker_staged_real.json'
 def save(data):
@@ -30,7 +30,7 @@ def worker():
         result['downloaded_files']={p.name:p.stat().st_size for p in path.iterdir() if p.is_file()}
         result['downloaded_bytes']=sum(result['downloaded_files'].values())
         result['measurements'].append({'phase':'before_model_load','value':reading()}); save(result)
-        print('Model yükleniyor...',flush=True); model=BGEReranker(batch_size=1,local_files_only=True)
+        print('Model yükleniyor...',flush=True); model=BGEReranker(batch_size=1,local_files_only=True,model_name=MODEL_NAME)
         result['device']=model.device; result['model_load_seconds']=model.load_seconds
         result['parameter_count']=sum(p.numel() for p in model.model.model.parameters())
         result['measurements'].append({'phase':'after_model_load','value':reading()}); save(result)

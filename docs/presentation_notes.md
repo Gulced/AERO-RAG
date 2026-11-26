@@ -16,3 +16,7 @@
 ## Bellek kontrolü — 26.11.2026
 
 16 GiB birleşik RAM; kullanılmış swap tek başına güncel yük değildir. İlk kısa `vm_stat` serisinde swap-out sıfırdı, fakat ayrı bir saniyelik model ön kontrolü 12,21 MiB/sn swap hareketi gördü ve muhafazakâr eşikte durdu. Model henüz denenmedi; ölçülmüş hız veya BGE kaynak sıralaması yok. MPS Apple GPU arka ucudur; batch 1 planlandı. Ayrıntı ve alternatif adaylar [bellek notunda](reranker_memory_2026-11-26.md).
+
+## Küçük reranker — gerçek ön test
+
+MiniLM 117.641.089 parametre; batch 1, CPU/MPS ayrı süreçler. Yedi önceden kaydedilmiş aday listesinde tehlike/risk için AC 17 tanımları 2→1, RMH 77 dizini 1→10. Bu iyi bir örnek; bağımsız insan etiketlemesi olmadan genel kalite iddiası değil. BGE hiç yüklenmedi, çalışamayacağı kanıtlanmadı. 30 saniye boyunca swap-in ve swap-out ayrı ölçüldü; küçük model testleri sonrasında Llama aşamasında sürdürülen yüksek swap nedeniyle kalan yanıtlar durduruldu. Sıcaklık, batch, RSS ve MPS tahsislerinin anlamı teknik sözlüktedir.

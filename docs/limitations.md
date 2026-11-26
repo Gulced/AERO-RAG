@@ -15,3 +15,5 @@
 - BGE modeli sistemdeki yüksek swap nedeniyle indirilmedi veya çalıştırılmadı. Reranker sıralaması, hız, gerçek bellek tüketimi ve reranked RAG cevapları henüz bilinmiyor. Mock sonuçları gerçek model başarısı değildir.
 - İlk 10 adaydan sonra yapılan reranking ilgili belgeyi bulamazsa erişim başarısızlığını çözmez; başka dil, eksik OCR, dizin/görsel ve kesilmiş bağlam sonucu etkileyebilir. Modelin ham skoru olasılık değildir.
 - `relevance_draft.json` etiketleri sayfa düzeyinde, provisional ve eksiktir; insan gözden geçirmesi yapılmadı. Mevcut taslakla metrik veya güvenilir recall üretilmedi.
+- MiniLM'in mMARCO eğitim veri kümesinin yayınlanan dilleri arasında Türkçe listelenmez; Türkçe–İngilizce performansının yedi gelişim sorusundan öte kanıtı yoktur. Kullanılan adaylar önceki E5 denemesinden kayıtlıdır, bu tur yeni retrieval ölçülmedi.
+- Llama karşılaştırması yüksek swap nedeniyle yalnızca beş çıktıdan sonra kesildi; gerçek reranked_rag CLI hattı LLM ile uçtan uca doğrulanmadı. E5 yeniden yükleyen üç entegrasyon testi bu bellek olayından sonra çalıştırılmadı.

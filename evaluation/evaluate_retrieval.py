@@ -30,12 +30,13 @@ def run_comparison(output_dir):
     from pathlib import Path
     import torch
     from src.reranker import BGEReranker
+    from src.config import RERANKER_MODEL
     from src.retriever import Retriever
     output_dir=Path(output_dir); output_dir.mkdir(parents=True,exist_ok=True)
     targets=[output_dir/'retrieval_comparison.csv',output_dir/'reranker_performance.json',output_dir/'reranker_smoke_test.json']
     if any(p.exists() for p in targets): raise FileExistsError('Var olan deney sonuçlarının üzerine yazılmaz; yeni çıktı klasörü seçin')
     # Check and load the reranker before the embedding model; guard may stop here.
-    reranker=BGEReranker(batch_size=2); retriever=Retriever()
+    reranker=BGEReranker(batch_size=1); retriever=Retriever()
     draft=json.loads((Path(__file__).parent/'relevance_draft.json').read_text())
     rows=[]; all_results=[]
     for item in draft['queries']:
@@ -50,7 +51,7 @@ def run_comparison(output_dir):
                     'reranker_score':c.get('reranker_score',''),'text':c['text'],'retrieval_ms':retrieval,'reranking_ms':reranking if mode=='B' else ''})
     with targets[0].open('x',newline='',encoding='utf-8') as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
-    targets[1].write_text(json.dumps({'status':'completed','model': 'BAAI/bge-reranker-v2-m3','device':reranker.device,
+    targets[1].write_text(json.dumps({'status':'completed','model': RERANKER_MODEL,'device':reranker.device,
         'model_load_seconds':reranker.load_seconds,'batch_size':reranker.batch_size,'python_peak_rss_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
         'mps_current_allocated_bytes':torch.mps.current_allocated_memory() if reranker.device=='mps' else None,
         'mps_driver_allocated_bytes':torch.mps.driver_allocated_memory() if reranker.device=='mps' else None,

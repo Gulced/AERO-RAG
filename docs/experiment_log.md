@@ -256,3 +256,26 @@ Yukarıdaki A sonuçları korunmuştur. B: eski prompta kısa JSON talimatı + �
 Tekrar taraması ham JSON yapısı ve metinde ortak ifadeleri sayabilir; anlamca tekrarı ölçmez. Geçerli kaynak kimliği, doğru veya desteklenmiş iddia sayısı değildir: B/C/D'de bazı `claims.text` alanları sorunun kendisiydi. 2026 sorusunda B/C/D RAG `insufficient_evidence` üretti; D'nin limitations alanında ayrıca doğrulanmamış genel bir FAA yayın iddiası vardı. B baseline aynı soru için şemaya aykırı ve anlamsız sayısal metin üretti; C/D baseline yetersizlik bildirdi. Dolayısıyla daha kısa süre veya daha az ölçülen tekrar tek başına kalite iyileşmesini kanıtlamaz. Türkçe karakter/terim sorunları ve İngilizce karışımı sürmektedir.
 
 İlk B baseline denemesinde Pydantic hata nesnesi çıkarılırken uygulama hatası oluştu. Hata kaydı korundu fakat o denemenin ham model çıktısı kaydedilemedi; kod düzeltildikten sonra aynı koşul tekrar denendi. Diğer çıktılar ve hata kayıtları sonuç dosyasındadır. Kimlik doğrulaması modelin seçmediği atıf eklemez ve anlamsal desteği doğrulamaz.
+
+# MiniLM reranker gelişim deneyi — 26.11.2026
+
+30,12 saniyelik ön örneklemede `memory_pressure` sistem göstergesi %46–47, swap-in ortalaması 0,330 MiB/sn, 5 saniyelik en yüksek swap-in 0,946 MiB/sn ve swap-out 0 idi. Bu, yalnızca geçmiş swap kullanımıyla karar vermemek için yapıldı. Model CPU ve MPS üzerinde **ayrı süreçlerle**, batch 1 ve `trust_remote_code=False` ile çalıştı. Adaylar önceki yedi-soru deneyinde kaydedilmiş E5 top-10 kayıtlarıdır; bu turda yeni retrieval gecikmesi ölçülmedi.
+
+| Ölçüm | CPU | MPS |
+|---|---:|---:|
+| Yükleme | 3,012 sn | 3,296 sn |
+| 1 aday | 0,188 sn | 0,327 sn |
+| 3 aday | 0,061 sn | 0,154 sn |
+| 10 aday | 0,244 sn | 0,150 sn |
+| Yedi sorguda ortalama 10 aday sıralama | 0,212 sn | 0,125 sn |
+| Python tepe RSS | 989,0 MiB | 974,8 MiB |
+| MPS aktif tensör tahsisi | 0 MiB | 450,6 MiB |
+| MPS sürücü tahsisi | 0,4 MiB | 1064,7 MiB |
+
+İlk tek aday ölçümünde modelin ilk çalışma/ısınma maliyeti vardır; sayıların sırası tek aday için daha yavaş görünmesini açıklayabilir, ancak bu ölçümle kesin neden belirlenmedi. RSS tepe değerdir; MPS tahsisleri ve birleşik bellekle doğrudan toplanmaz. Çalışmalar küçük ve ısınma etkili olduğu için genellenebilir benchmark değildir.
+
+Aynı adaylarda tehlike/risk sorgusunda RMH fiziksel 77 dizini ilk sıradan 10'a, AC 120-92D fiziksel 17 tanımları 2'den 1'e çıktı. Diğer sıralamaların tamamı `results/minilm_retrieval_comparison.csv` içindedir. 2026 kaza toplamı sorusunda önce/sonra ilk üçte yalnızca genel içerik/dizinler vardır; sıralayıcı cevabı bilmediğine karar veren bir mekanizma değildir. İnsan kontrollü ilgililik etiketleri olmadığından sayısal başarı metriği verilmedi.
+
+Llama karşılaştırmasında aynı prompt, 4096 bağlam, 512 çıktı, temperature 0, seed 42, top-p 0.9 ve önceden sıralanmış adaylar kullanıldı; E5 ve MiniLM o sırada bellekte değildi. Standart ve reranked SMS tanımı ile bileşen soruları ve tehlike/risk standart cevabı tamamlandı. SMS tanımında reranked cevap tekrar içerdi; bileşen sorusunda standart cevap hatalı dört öğe, reranked cevap belgedeki dört İngilizce bileşeni verdi. Beş çıktının hiçbirinde geçerli kaynak kimliği yoktu. Ardışık iki yüksek aktif swap örneğinde Llama işlemi durduruldu; kalan dokuz cevap tamamlanmadı, Ollama modeli boşaltıldı. Bu kısmi örnek genel başarı karşılaştırması değildir. Gerçek yeni `reranked_rag` CLI yolu LLM ile uçtan uca henüz test edilmedi; karşılaştırma aynı RAG koduna önceden sıralanmış adaylar verilerek yapıldı.
+
+Ham sonuçlar: `results/minilm_reranker_test.json`, `results/minilm_retrieval_comparison.csv`, `results/minilm_memory_performance.json`, `results/minilm_generation_comparison.json`. İlk başarısız snapshot kontrolü kaydı korunmuştur.

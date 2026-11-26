@@ -1,0 +1,457 @@
+{
+  "baseline_samples": [
+    {
+      "t": 1795694904.8610392,
+      "swapins": 664561,
+      "swapouts": 1413315,
+      "compressions": 188935703,
+      "decompressions": 171153596,
+      "compressor_pages": 357368,
+      "free_percent": 46,
+      "swap": "total = 8192.00M  used = 6988.06M  free = 1203.94M  (encrypted)"
+    },
+    {
+      "t": 1795694909.877923,
+      "swapins": 664573,
+      "swapouts": 1413315,
+      "compressions": 188947634,
+      "decompressions": 171172136,
+      "compressor_pages": 356123,
+      "free_percent": 47,
+      "swap": "total = 8192.00M  used = 6988.06M  free = 1203.94M  (encrypted)"
+    },
+    {
+      "t": 1795694914.898964,
+      "swapins": 664877,
+      "swapouts": 1413315,
+      "compressions": 188966770,
+      "decompressions": 171198009,
+      "compressor_pages": 355148,
+      "free_percent": 47,
+      "swap": "total = 8192.00M  used = 6980.06M  free = 1211.94M  (encrypted)"
+    },
+    {
+      "t": 1795694919.918079,
+      "swapins": 664885,
+      "swapouts": 1413315,
+      "compressions": 189029453,
+      "decompressions": 171244454,
+      "compressor_pages": 356009,
+      "free_percent": 46,
+      "swap": "total = 8192.00M  used = 6980.06M  free = 1211.94M  (encrypted)"
+    },
+    {
+      "t": 1795694924.9384372,
+      "swapins": 665073,
+      "swapouts": 1413315,
+      "compressions": 189031290,
+      "decompressions": 171251286,
+      "compressor_pages": 352626,
+      "free_percent": 47,
+      "swap": "total = 8192.00M  used = 6972.06M  free = 1219.94M  (encrypted)"
+    },
+    {
+      "t": 1795694929.959133,
+      "swapins": 665137,
+      "swapouts": 1413315,
+      "compressions": 189043030,
+      "decompressions": 171262266,
+      "compressor_pages": 352724,
+      "free_percent": 47,
+      "swap": "total = 8192.00M  used = 6972.06M  free = 1219.94M  (encrypted)"
+    },
+    {
+      "t": 1795694934.9811049,
+      "swapins": 665197,
+      "swapouts": 1413315,
+      "compressions": 189043508,
+      "decompressions": 171266128,
+      "compressor_pages": 351603,
+      "free_percent": 47,
+      "swap": "total = 8192.00M  used = 6972.06M  free = 1219.94M  (encrypted)"
+    }
+  ],
+  "monitor_samples": [
+    {
+      "device": "cpu",
+      "samples": [
+        {
+          "time": 174109.351810375,
+          "page_size": 16384,
+          "swapins": 672426,
+          "swapouts": 1413315,
+          "free_percent": 46
+        },
+        {
+          "time": 174111.361028541,
+          "page_size": 16384,
+          "swapins": 672430,
+          "swapouts": 1413315,
+          "free_percent": 44
+        },
+        {
+          "time": 174113.369755625,
+          "page_size": 16384,
+          "swapins": 672438,
+          "swapouts": 1413315,
+          "free_percent": 42
+        }
+      ],
+      "worker_returncode": 1
+    },
+    {
+      "device": "cpu",
+      "samples": [
+        {
+          "time": 174160.740303583,
+          "page_size": 16384,
+          "swapins": 672454,
+          "swapouts": 1413315,
+          "free_percent": 46
+        },
+        {
+          "time": 174162.749153,
+          "page_size": 16384,
+          "swapins": 672454,
+          "swapouts": 1413315,
+          "free_percent": 45
+        },
+        {
+          "time": 174164.753834708,
+          "page_size": 16384,
+          "swapins": 672454,
+          "swapouts": 1413315,
+          "free_percent": 43
+        },
+        {
+          "time": 174166.7604505,
+          "page_size": 16384,
+          "swapins": 672454,
+          "swapouts": 1413315,
+          "free_percent": 43
+        }
+      ],
+      "worker_returncode": 0
+    },
+    {
+      "device": "mps",
+      "samples": [
+        {
+          "time": 174201.224980375,
+          "page_size": 16384,
+          "swapins": 672874,
+          "swapouts": 1413315,
+          "free_percent": 44
+        },
+        {
+          "time": 174203.234042041,
+          "page_size": 16384,
+          "swapins": 672874,
+          "swapouts": 1413315,
+          "free_percent": 44
+        },
+        {
+          "time": 174205.243058291,
+          "page_size": 16384,
+          "swapins": 672874,
+          "swapouts": 1414203,
+          "free_percent": 30
+        },
+        {
+          "time": 174207.252230541,
+          "page_size": 16384,
+          "swapins": 672906,
+          "swapouts": 1414203,
+          "free_percent": 32
+        }
+      ],
+      "worker_returncode": 0
+    }
+  ],
+  "status": "measured",
+  "baseline_summary": {
+    "sampling_seconds": 30.120065689086914,
+    "free_percent_min": 46,
+    "free_percent_max": 47,
+    "swapins_pages": 636,
+    "swapouts_pages": 0,
+    "page_size_bytes": 16384,
+    "swapin_mean_mib_s": 0.32992955933693563,
+    "swapin_max_mib_s": 0.9460189787429797,
+    "swapout_max_mib_s": 0.0,
+    "compressor_pages_min": 351603,
+    "compressor_pages_max": 357368,
+    "swapout_mean_mib_s": 0.0,
+    "compressor_min_mib": 5493.796875,
+    "compressor_max_mib": 5583.875
+  },
+  "model_runs": [
+    {
+      "requested_device": "cpu",
+      "actual_device": "cpu",
+      "status": "failed",
+      "error": "IncompleteSnapshotError: The cached snapshot for 'cross-encoder/mmarco-mMiniLMv2-L12-H384-v1' (revision 'main', commit 1427fd652930e4ba29e8149678df786c240d8825) is incomplete: 17 file(s) are missing (.gitattributes, README.md, onnx/model.onnx, ... (14 more)). Outgoing traffic is disabled ('local_files_only=True'). Re-run the download with network access to complete the snapshot.",
+      "load_seconds": 3.0843274999933783,
+      "stage_times": [],
+      "mean_query_reranking_seconds": null,
+      "memory": [
+        {
+          "stage": "before_load",
+          "measurement": {
+            "system": {
+              "time": 174110.182479541,
+              "page_size": 16384,
+              "swapins": 672430,
+              "swapouts": 1413315,
+              "free_percent": 45
+            },
+            "swap_used_bytes": 7210071490,
+            "python_peak_rss_bytes": 218169344,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          }
+        }
+      ]
+    },
+    {
+      "requested_device": "cpu",
+      "actual_device": "cpu",
+      "status": "completed",
+      "error": null,
+      "load_seconds": 3.0124247499916237,
+      "stage_times": [
+        {
+          "candidate_count": 1,
+          "seconds": 0.1875419999996666
+        },
+        {
+          "candidate_count": 3,
+          "seconds": 0.06073204200947657
+        },
+        {
+          "candidate_count": 10,
+          "seconds": 0.24393399999826215
+        }
+      ],
+      "mean_query_reranking_seconds": 0.21243735100974195,
+      "memory": [
+        {
+          "stage": "before_load",
+          "measurement": {
+            "system": {
+              "time": 174161.4410285,
+              "page_size": 16384,
+              "swapins": 672454,
+              "swapouts": 1413315,
+              "free_percent": 45
+            },
+            "swap_used_bytes": 7210071490,
+            "python_peak_rss_bytes": 218087424,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          }
+        },
+        {
+          "stage": "after_load",
+          "measurement": {
+            "system": {
+              "time": 174164.499227416,
+              "page_size": 16384,
+              "swapins": 672454,
+              "swapouts": 1413315,
+              "free_percent": 43
+            },
+            "swap_used_bytes": 7210071490,
+            "python_peak_rss_bytes": 1021542400,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          }
+        },
+        {
+          "stage": "after_1",
+          "measurement": {
+            "system": {
+              "time": 174164.727455333,
+              "page_size": 16384,
+              "swapins": 672454,
+              "swapouts": 1413315,
+              "free_percent": 43
+            },
+            "swap_used_bytes": 7210071490,
+            "python_peak_rss_bytes": 1034338304,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          }
+        },
+        {
+          "stage": "after_3",
+          "measurement": {
+            "system": {
+              "time": 174164.850813208,
+              "page_size": 16384,
+              "swapins": 672454,
+              "swapouts": 1413315,
+              "free_percent": 42
+            },
+            "swap_used_bytes": 7210071490,
+            "python_peak_rss_bytes": 1034338304,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          }
+        },
+        {
+          "stage": "after_10",
+          "measurement": {
+            "system": {
+              "time": 174165.142749666,
+              "page_size": 16384,
+              "swapins": 672454,
+              "swapouts": 1413315,
+              "free_percent": 42
+            },
+            "swap_used_bytes": 7210071490,
+            "python_peak_rss_bytes": 1034338304,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          }
+        },
+        {
+          "stage": "after_all_queries",
+          "measurement": {
+            "system": {
+              "time": 174166.678838125,
+              "page_size": 16384,
+              "swapins": 672454,
+              "swapouts": 1413315,
+              "free_percent": 43
+            },
+            "swap_used_bytes": 7210071490,
+            "python_peak_rss_bytes": 1037041664,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          }
+        }
+      ]
+    },
+    {
+      "requested_device": "mps",
+      "actual_device": "mps",
+      "status": "completed",
+      "error": null,
+      "load_seconds": 3.2956270840077195,
+      "stage_times": [
+        {
+          "candidate_count": 1,
+          "seconds": 0.32693833400844596
+        },
+        {
+          "candidate_count": 3,
+          "seconds": 0.15428020802210085
+        },
+        {
+          "candidate_count": 10,
+          "seconds": 0.14995237500988878
+        }
+      ],
+      "mean_query_reranking_seconds": 0.12544533329284085,
+      "memory": [
+        {
+          "stage": "before_load",
+          "measurement": {
+            "system": {
+              "time": 174201.8348645,
+              "page_size": 16384,
+              "swapins": 672874,
+              "swapouts": 1413315,
+              "free_percent": 44
+            },
+            "swap_used_bytes": 7210071490,
+            "python_peak_rss_bytes": 218857472,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          }
+        },
+        {
+          "stage": "after_load",
+          "measurement": {
+            "system": {
+              "time": 174205.178564208,
+              "page_size": 16384,
+              "swapins": 672874,
+              "swapouts": 1414203,
+              "free_percent": 30
+            },
+            "swap_used_bytes": 7224625725,
+            "python_peak_rss_bytes": 1022164992,
+            "mps_tensor_bytes": 472446208,
+            "mps_driver_bytes": 1107771392
+          }
+        },
+        {
+          "stage": "after_1",
+          "measurement": {
+            "system": {
+              "time": 174205.538750625,
+              "page_size": 16384,
+              "swapins": 672874,
+              "swapouts": 1414203,
+              "free_percent": 30
+            },
+            "swap_used_bytes": 7224625725,
+            "python_peak_rss_bytes": 1022164992,
+            "mps_tensor_bytes": 472446208,
+            "mps_driver_bytes": 1108033536
+          }
+        },
+        {
+          "stage": "after_3",
+          "measurement": {
+            "system": {
+              "time": 174205.727206625,
+              "page_size": 16384,
+              "swapins": 672874,
+              "swapouts": 1414203,
+              "free_percent": 30
+            },
+            "swap_used_bytes": 7224625725,
+            "python_peak_rss_bytes": 1022164992,
+            "mps_tensor_bytes": 472446208,
+            "mps_driver_bytes": 1116405760
+          }
+        },
+        {
+          "stage": "after_10",
+          "measurement": {
+            "system": {
+              "time": 174205.911063333,
+              "page_size": 16384,
+              "swapins": 672874,
+              "swapouts": 1414203,
+              "free_percent": 30
+            },
+            "swap_used_bytes": 7224625725,
+            "python_peak_rss_bytes": 1022164992,
+            "mps_tensor_bytes": 472446208,
+            "mps_driver_bytes": 1116405760
+          }
+        },
+        {
+          "stage": "after_all_queries",
+          "measurement": {
+            "system": {
+              "time": 174206.839528416,
+              "page_size": 16384,
+              "swapins": 672886,
+              "swapouts": 1414203,
+              "free_percent": 31
+            },
+            "swap_used_bytes": 7224625725,
+            "python_peak_rss_bytes": 1022164992,
+            "mps_tensor_bytes": 472446208,
+            "mps_driver_bytes": 1116405760
+          }
+        }
+      ]
+    }
+  ]
+}

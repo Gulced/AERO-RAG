@@ -107,3 +107,6 @@ id_ed25519*
 !results/vlm_pdf_evaluation.json
 !results/vlm_performance.json
 !results/vlm_checkpoint_f2ee9ac.json
+
+!results/system_validation_rag_b9f61c9.json
+!results/system_validation_memory_b9f61c9.json

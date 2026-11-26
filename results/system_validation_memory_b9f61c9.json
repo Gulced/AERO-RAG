@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-26",
+  "physical_ram_gib": 16,
+  "page_size_bytes": 16384,
+  "initial_compressed_pages": 389732,
+  "initial_swap_used_mb_reported": 8243.94,
+  "initial_memory_pressure_free_percent": 42,
+  "vm_stat_interval_seconds": 5,
+  "vm_stat_intervals": 6,
+  "swap_in_pages": [1267, 180, 92, 172, 24, 720],
+  "swap_out_pages": [0, 0, 0, 0, 0, 0],
+  "initial_ollama_models": [],
+  "post_attempt_ollama_models": [],
+  "post_attempt_project_worker_observed": false,
+  "rag_attempt": "results/system_validation_rag_b9f61c9.json",
+  "note": "Initial observation does not describe later worker-monitor intervals."
+}

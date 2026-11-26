@@ -1,0 +1,24 @@
+{
+  "status": "stopped_or_failed",
+  "question": "SMS'in dört temel bileşeni nelerdir?",
+  "mode": "reranked_rag",
+  "protected": false,
+  "events": [
+    {
+      "event": "retrieval_started",
+      "seconds": 0.0003330409817863256
+    }
+  ],
+  "stages": [
+    {
+      "stage": "retrieval",
+      "status": "failed",
+      "reason": "Sürekli bellek baskısı: yüksek swap 2, düşük bellek 0"
+    }
+  ],
+  "started_at": "2026-11-26T21:37:49.238966+03:00",
+  "current_stage": "retrieval",
+  "reason": "Sürekli bellek baskısı: yüksek swap 2, düşük bellek 0",
+  "error_type": "WorkerError",
+  "elapsed_seconds": 7.305235582985915
+}

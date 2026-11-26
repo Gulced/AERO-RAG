@@ -1,0 +1,9 @@
+# Prompt karşılaştırması: çalışma notu
+
+Önceki `economy_ui_probe_9a23604.json` yalnızca sonuç özetlerini ve PDF sayfalarını içerir; o çalışmanın tam istemi, kaynak parçaları ve tam model çıktıları bu dosyada yoktur. Bu nedenle önceki atıfsızlık ve structured yetersiz kanıt kararının kesin nedeni belirlenemez. Önceki yedi soruluk `generation_improvement_test.json` eski prompt + şema, ortak kısa prompt + şema ve repeat penalty varyantlarını zaten inceler; `llama_structured_comparison.json` ise bellek nedeniyle yapılmamıştır.
+
+Yeni karşılaştırmada soru için gerçek retrieval ve CPU MiniLM reranker bir kez çalıştırıldı. Tam 10 aday, sıralama, üç seçilmiş parçanın tamamı, metadata, gerçek sistem/kullanıcı mesajları, model parametreleri, ham cevap ve ölçümler `results/prompt_quality_239ca32.json` içinde saklandı. S1, AC 120-92D fiziksel sayfa 7, dört SMS bileşenini açıkça sıralar. S2 fiziksel sayfa 1, S3 fiziksel sayfa 22'dir. Seçilen kaynaklar yerel LlamaFirewall taramasından geçti.
+
+Mevcut Türkçe düz metin istemi dört bileşeni İngilizce adlarıyla doğru sıraladı fakat Türkçe adlandırma veya istenen [S1] atfını üretmedi. Talimatın mevcut olması ve ilgili bilginin S1'de bulunması, tek başına modelin atfı niçin atladığını açıklamaz. İkinci, sade Türkçe istem çalıştırılmadan önce üç örneğin ikisinde yüksek swap-in saptanmasıyla mevcut koruma durdurdu; swap-out yüksek sayılmadı. İngilizce talimat ve structured karşılaştırmaları ile ikinci soru denenmedi. Structured için önceki gözlem geçerli JSON/şema fakat yetersiz kanıt ve atıfsız yanıttır; elde tam bağlam bulunmadığından hata kaynağı kesinleştirilemez.
+
+Kontrollü yeni/önce karşılaştırması tamamlanmadığı için varsayılan prompt veya JSON şeması değiştirilmedi. Atıf kimliği eşleşmesi anlamsal destek veya doğruluk garantisi değildir. Buradaki tek örnek Türkçe/İngilizce prompt etkisi ya da genel başarı oranı çıkarmak için yeterli değildir.

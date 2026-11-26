@@ -122,3 +122,15 @@ def test_economy_structured_uses_reranker_and_local_security(monkeypatch):
     assert seen['local_security'] and seen['mode']=='reranked_rag' and seen['structured']
     assert any('Yapılandırılmış yanıt doğrulanamadı' in w.value for w in app.warning)
     assert any('JSON: geçersiz' in c.value for c in app.caption)
+
+def test_retrieval_candidates_and_semantic_status_are_distinct(monkeypatch):
+    class Fake:
+        def __init__(self,**kwargs): pass
+        def answer(self,*args,**kwargs):
+            return {'mode':'reranked_rag','answer':'Yanıt', 'retrieved_chunks':[{'document_title':'FAA aday','pdf_page':5,'chunk_id':'c5','text':'gizli metin'}], 'selected_chunks':[{'source_id':'S1','document_title':'FAA seçilen','pdf_page':7,'text':'Kaynak'}], 'citations':[]}
+    monkeypatch.setattr(assistant,'SequentialEngine',Fake)
+    app=app_on('Yapay Zekâ Asistanı');app.text_area[0].set_value('Soru');app.button[0].click().run()
+    assert not app.exception
+    assert any('Retrieval adayları' in e.label for e in app.expander)
+    assert any('anlamsal' in x.value.lower() and 'doğrulanmamıştır' in x.value for x in app.caption)
+    assert 'text' not in app.session_state['last_results'][0]['retrieval_candidates'][0]

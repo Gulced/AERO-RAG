@@ -29,6 +29,7 @@ def error_message(exc):
 def render_result(item):
     mode=item.get('mode','');labels={'baseline':'Baseline','rag':'Standart RAG','reranked_rag':'Reranked RAG'}
     st.markdown('### '+labels.get(mode,mode))
+    st.caption('Cevap üretimi: '+('kaynak bulunamadı; model çağrılmadı' if item.get('citation_validation_status')=='no_retrieval_results' else 'model çıktısı alındı'))
     if mode=='baseline': st.caption('Doküman destekli olmayan model yanıtı')
     validation=item.get('validation') or {}
     if item.get('structured'):
@@ -61,7 +62,14 @@ def render_result(item):
     else: st.warning('Model doğrulanabilir bir kaynak kimliği üretmedi.')
     invalid=item.get('invalid_citations',[])
     if invalid: st.error('Geçersiz kaynak kimlikleri: '+', '.join(map(str,invalid)))
+    st.caption('Anlamsal kaynak desteği ayrıca değerlendirilmediyse doğrulanmamıştır.')
+    candidates=item.get('retrieval_candidates',[])
+    if candidates:
+        with st.expander('Retrieval adayları · yeniden sıralama öncesi'):
+            for i,c in enumerate(candidates,1):
+                st.write(f"{i}. {c.get('document_title','Belge')} · PDF {c.get('pdf_page','—')} · parça {c.get('chunk_id','—')}")
     st.markdown('#### Cevap üretiminde kullanılan bağlam parçaları')
+    if mode=='reranked_rag': st.caption('Bunlar reranker tarafından seçilen kaynaklardır.')
     selected=item.get('selected_chunks',[])
     if not selected: st.info('Cevap üretimi için kaynak parçası bulunmadı.')
     for c in selected:
@@ -123,6 +131,7 @@ def render():
                             st.session_state['security_status']={'decision':'ALLOW','items':result.get('security_results',[])} if profile!='Deneysel Mod' else {'decision':'DISABLED'}
                             # Keep display data only; do not retain models, all candidates or telemetry samples.
                             display_result={k:v for k,v in result.items() if k not in ('retrieved_chunks','ollama_loaded_samples','metrics')}
+                            display_result['retrieval_candidates']=[{k:c.get(k) for k in ('document_title','pdf_page','chunk_id')} for c in result.get('retrieved_chunks',[])]
                             st.session_state['last_results'].append(display_result)
                             completed_this_run+=1
                             status.update(label=f'{mode}: tamamlandı',state='complete',expanded=False)

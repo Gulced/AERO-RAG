@@ -23,3 +23,7 @@ Aktif swap-out artışı nedeniyle ağır deneyler durduruldu. Düşük Bellek M
 ## Düşük bellek kod hazırlığı
 
 Düşük bellek parametreleri, CPU/batch 1 retrieval worker yönlendirmesi ve arayüz seçeneği eklendi. Model ağırlığı yüklenmedi; yalnız mock ve birim testleri çalıştırıldı. Bağlamın sessiz kesilmeyeceğini sağlayan doğrulanmış tam token ve sunucu kontrolü bulunmadığından mod şu anda worker başlatmadan güvenli hata üretir; gerçek model testi tamamlanmamıştır. Normal mod ve bellek koruması korunur.
+
+## Context Budget Management araştırması
+
+Ollama sunucu ve CLI 0.40.18, Python istemcisi 0.6.3 olarak incelendi. Model yüklenmeden yerel chat şablonu görüntülendi. Saf bütçe planlayıcısı ve varsayılan kapalı HTTP adaptörü eklendi; sahte sayaç ve HTTP taşıyıcı ile test edildi. Resmî Llama tokenizer erişimi ve şablon eşdeğerliği yok; planlayıcı gerçek düşük bellek üretim yoluna bağlanmadı ve mod kapalı tutuldu. Gerçek model testi yapılmadı.

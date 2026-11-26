@@ -44,3 +44,14 @@ Aviation Safety emniyet yönetimi ve kazaların önlenmesiyle ilgilidir; Aviatio
 Düşük bellek modu 3B model, 2048 context window, 256 çıktı tokeni, CPU embedding ve CPU reranker ile batch 1 hedefler. Sequential yürütme aşamaları ayrı worker süreçlerine ayırır; `keep_alive=0` Ollama'ya istek sonunda modeli bellekte tutmama talebi iletir. Daha küçük context, KV cache ve işlenen bağlam için bellek gereksinimini azaltabilir; daha az kaynak ve kısa cevap, kaliteyi olumsuz etkileyebilir. CPU/GPU seçimi bellek ve performans dengesi için yapılır; gerçek kazanç ölçülmeden iddia edilmez.
 
 Bağlam boyutu tokenlerle sınırlandığından yaklaşık karakter veya bayt hesabı kesin token sayımı değildir. Kaynakları sessiz kesmemek için bu mod şu anda worker başlamadan durur; gerçek modelde doğrulanmamıştır. Güvenlik ve Muse modülleri ileride ayrı isteğe bağlı adaptörler olarak planlanır; şu anda koruma sağladıkları iddia edilmez.
+
+## Context Budget Management
+
+- **Context window:** İstem ve üretilen tokenler için ayrılan pencere; bu yapılandırmada 2048 token.
+- **Tokenizer:** Metni modelin token kimliklerine çevirir; başka modelin tokenizer'ı kesin ölçüm vermez.
+- **Token budget:** Sistem mesajı, soru, şablon, özel tokenler ve kaynaklar için 2048 − 256 çıktı − 128 pay = 1664 token hedefi.
+- **Chat template:** Mesajları modelin beklediği rol başlıkları ve özel işaretlerle biçimlendirir; bunlar bütçeye dahildir.
+- **Context truncation:** Sınır aşılınca girdinin bir kısmının kesilmesi; kaynak bütünlüğünü bozabilir.
+- **Context shifting:** Üretim sırasında pencereye yer açmak üzere eski bağlamın kaydırılması.
+
+Saf bütçe planlayıcısı bütün kaynakları öncelik sırasının sonundan çıkarır, nedenleri kaydeder ve mock sayaçla sınanmıştır. Gerçek tokenizer eşdeğerliği ve Ollama'nın gerçek yük altındaki kesme/kaydırma davranışı henüz doğrulanmadı; mod güvenli biçimde kapalıdır.

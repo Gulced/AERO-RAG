@@ -49,3 +49,11 @@ Kesin Llama token sayımı ve sunucunun bağlamı sessizce kırpmadığını gü
 - Muse Multimodal Analysis: PDF çıkarma/indeksleme hattında görsel içeriğe yönelik ayrı, isteğe bağlı ön işleme adaptörü.
 
 Bu entegrasyonlar kurulu değildir. Sınırlar: açık etkinleştirme, ayrı sonuç ve hata alanları, bellek denetimli sıralı worker, zaman aşımı ve devre dışı/erişilemez durumunda temel RAG akışına dönme hedeflenir. Devre dışı veya başarısız güvenlik kontrolü güvenli/doğrulanmış sonucu olarak gösterilmemelidir. Bu bir tasarımdır; koruma güvencesi değildir.
+
+## Bağlam bütçesi çalışması
+
+`src/context_budget.py`, 2048 toplam token, 256 çıktı ve 128 güvenlik payını ayırarak verilen tam şablon/token sayacı ile düşük öncelikli kaynakları bütün olarak dışlar. Dışlanan kaynak ve neden `BudgetPlan.excluded` içindedir; atıf doğrulaması yalnız seçilen kaynakları almalıdır. `prepare_low_memory_context` backend için hazırlanmış köprüdür, ancak üretim akışına bağlanmamış ve gerçek Llama tokenizere karşı doğrulanmamıştır. Düşük bellek modunun model öncesi güvenli durması sürmektedir.
+
+`src/ollama_context_api.py`, doğrulanmış yetenek verilmediğinde hiçbir istek göndermeyen ve `truncate=false`, `shift=false`, `keep_alive=0` göndermek için tasarlanmış HTTP adaptörüdür. Sunucu davranışı gerçek modelle doğrulanmadığından adaptör uygulamanın üretim yolunda kullanılmaz. 0.40.18 sunucu ve CLI, Python ollama 0.6.3 ölçüldü. Sürüm etiketli Ollama kodu alanları ve sunucu yollarını tanımlar; istemcinin `chat` imzasında bu alanlar yoktur. Alanların HTTP 200 ile kabul edilmesi tek başına uygulandığının kanıtı değildir.
+
+Yerel `ollama show llama3.2:3b --modelfile` ile Go chat şablonu görüldü. Meta Llama 3.2 tokenizer dosyaları yerel Hugging Face önbelleğinde bulunmadı; resmî model deposu erişim/lisans koşulu ister. Tokenizer/şablon uyumu ve özel tokenlerin Ollama ile eşdeğerliği doğrulanmalıdır; E5 tokenizer kullanılmamalıdır.

@@ -20,3 +20,7 @@ Prompt Guard 2, LlamaFirewall, Llama Guard 3 1B, Muse cevap doğrulama ve Muse m
 ## Düşük bellek modu: kod hazır, üretim engelli
 
 Parametreler ve CPU worker yönlendirmesi mock testlerle hazırlandı. Tam token sayımı ve sunucuda kesmeyi önleme doğrulandıktan sonra uygun bellek koşullarında baseline, RAG ve reranked RAG gerçek deneyleri sırayla yapılmalıdır. Yeni güvenlik ve Muse entegrasyonları mimari önerisi aşamasındadır.
+
+## Bağlam bütçesi: açık doğrulamalar
+
+Meta erişim/lisans koşullarının kullanıcı tarafından değerlendirilmesi, uygun tokenizer dosyaları ve yerel Ollama şablonunun token eşdeğerliğinin doğrulanması; `truncate=false` ve `shift=false` davranışının kontrollü gerçek sınır testleri; ardından planlayıcı ve HTTP adaptörünün üretim akışına bağlanması gereklidir. Bu eksiklikler normal modu engellemez.

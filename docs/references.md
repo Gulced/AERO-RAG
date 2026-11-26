@@ -29,3 +29,8 @@
 
 - Streamlit, [temel mimari](https://docs.streamlit.io/develop/concepts/architecture/architecture) ve [Session State](https://docs.streamlit.io/develop/api-reference/caching-and-state/st.session_state): betiğin yeniden çalışması ve oturum durumu.
 - [FastAPI resmî dokümantasyonu](https://fastapi.tiangolo.com/): alternatif Python API mimarisi.
+
+## Ollama sürümüne sabit kaynaklar ve tokenizer
+
+- [Ollama v0.40.18 API türleri](https://github.com/ollama/ollama/blob/v0.40.18/api/types.go), [sunucu rotaları](https://github.com/ollama/ollama/blob/v0.40.18/server/routes.go) ve [llama-server adaptörü](https://github.com/ollama/ollama/blob/v0.40.18/llm/llama_server.go).
+- [Meta Llama 3.2 3B Instruct model kartı ve erişim koşulları](https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct).

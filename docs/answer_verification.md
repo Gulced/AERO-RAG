@@ -30,3 +30,9 @@ Uygulamada geçici belirsizlik kuralı: en yüksek skor <0,5 veya iki en yüksek
 Yanlış sınıflandırma model değerlendirmesinin verisidir; deneyi tek başına durdurmaz. 24 örnekli yeni çalışma, model yanlışları nedeniyle değil, gerçek worker izleyicisinin iki ardışık yüksek swap ölçümü sonrasında süreç sonlandırması nedeniyle tamamlanmadı. İlerleme çıktısı worker tamamlanmadan dönmediği için ara tahminler mevcut değildir; accuracy veya sınıf metrikleri hesaplanmadı. İlk neutral → contradiction 0,976 örneği eski smoke kaydında korunur. Önceki RAG/Oracle yanıtlarından 12 gerçek metin parçası ve model atfından ayrı gerçek bağlam kaynakları karşılaştırma için hazırlandı; NLI sonuçları mevcut değildir.
 
 Entailment modelin destek, contradiction olası çelişki, neutral ise kaynakta yetersiz destek tahminidir. Kaynakta bilginin yokluğu iddianın yanlışlığını kanıtlamaz; bunlar insan incelemesinin yerine geçmez. Eşikler kalibre edilmemiştir ve yüksek güvenli yanlışlıkları giderme garantisi yoktur.
+
+## NLI checkpoint ve sürdürme
+
+Yerel deney `evaluation.nli_checkpoint_run` ile 3 örnekli gruplar, batch 1 ve aynı bellek ön kontrolü/worker izleyicisi kullanır. Her tahmin atomik dosya değiştirme ve fsync ile yazılır; yarım grup kaybolmaz. Checkpoint veri dosyası SHA-256, model ve revision, aygıt, batch, grup, eşikler ve şema ayarlarını karşılaştırır. Uyuşmazlıkta devam etmez ve biten örnekler tekrar işlenmez.
+
+İlk çalışmada 12/24 tamamlandı, ardından aktif swap nedeniyle durduruldu; daha fazla otomatik deneme yapılmadı. RAG için önceki 12 iddia/32 gerçek bağlam parçası çifti hazır, 0/32 çalıştı. İddia–bağlam çifti model atfı anlamına gelmez; kayıtlar atıfları ayrı içerir. Kısmi küme üzerinden toplam doğruluk hesaplanmaz.

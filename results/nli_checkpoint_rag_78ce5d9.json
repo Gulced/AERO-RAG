@@ -1,0 +1,21 @@
+{
+  "identity": {
+    "dataset_sha256": "f1398085ec908ba95579b273e9005586a0fe1c5217f5a0f1c63a8aabe221a743",
+    "kind": "rag",
+    "config": {
+      "model": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
+      "revision": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca",
+      "device": "cpu",
+      "batch_size": 1,
+      "max_tokens": 512,
+      "ambiguity_max_min": 0.5,
+      "ambiguity_margin_min": 0.1,
+      "schema_version": 1,
+      "group_size": 3
+    }
+  },
+  "results": {},
+  "groups": [],
+  "status": "pending",
+  "reason": "Geliştirme deneyi aktif swap korumasında durdu; yeni model yüklemesi yapılmadı."
+}

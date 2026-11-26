@@ -8,7 +8,7 @@ def validate_claim(claim,question=None):
     if not isinstance(claim,str) or not claim.strip() or len(claim.strip())<4: raise ValueError('Anlamlı atomik iddia gerekli.')
     if claim.strip().endswith('?') or (question and claim.strip().casefold()==question.strip().casefold()): raise ValueError('Soru, doğrulanacak iddia değildir.')
 
-def scan(items):
+def scan(items,on_item=None):
     import torch
     from transformers import AutoTokenizer,AutoModelForSequenceClassification
     started=time.perf_counter()
@@ -30,4 +30,5 @@ def scan(items):
         ordered=sorted(probabilities,key=probabilities.get,reverse=True);label=ordered[0];score=probabilities[label]
         ambiguous=score<0.5 or score-probabilities[ordered[1]]<0.1
         rows.append({'id':item.get('id'),'nli_label':label,'probabilities':probabilities,'score':score,'decision':'NOT_VERIFIED' if ambiguous else LABELS[label],'ambiguity_rule':'geçici: skor <0,5 veya sınıflar arası fark <0,1','token_count':int(inputs['input_ids'].shape[-1]),'elapsed_seconds':time.perf_counter()-step})
+        if on_item is not None: on_item(rows[-1],{'load_seconds':load_seconds,'worker_peak_rss_bytes':__import__('resource').getrusage(__import__('resource').RUSAGE_SELF).ru_maxrss})
     return {'model':MODEL,'revision':REVISION,'architecture':type(model).__name__,'tokenizer':type(tokenizer).__name__,'token_limit':limit,'label_mapping':labels,'total_parameters':sum(p.numel() for p in model.parameters()),'load_seconds':load_seconds,'elapsed_seconds':time.perf_counter()-started,'items':rows}

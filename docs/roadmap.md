@@ -56,3 +56,7 @@ Neutral yanlış sınıflandırmasının nedenleri ve atomik iddia–kaynak yön
 ## NLI deneyinin yeniden çalıştırılması
 
 Yanlış sınıflandırmalar çalışma durdurma koşulu değildir. Gerçek 24 örnekli deneme bellek korumasında durduruldu; uygun bellek koşullarında tekrar değerlendirme ve ayrı hazırlanmış önceki RAG/Oracle iddialarının NLI analizi bekliyor.
+
+## NLI checkpoint devamı
+
+Gelişim checkpoint 12/24; RAG checkpoint 0/32. Aynı revision, veri hash'i ve üçlü grup yapılandırmasıyla `python -m evaluation.nli_checkpoint_run development` veya `rag` komutları kullanılarak uygun bellek koşullarında sürdürülebilir. Eski tahminler atlanır; bellek baskısında tekrar durulur.

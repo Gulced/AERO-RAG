@@ -1,0 +1,27 @@
+{
+  "measured_at": "2026-11-26T21:01:58.423840+03:00",
+  "total_ram_bytes": 17179869184,
+  "memory_pressure_free_percent": 39,
+  "swap_used_mib": 9953.06,
+  "compressed_memory_pages_at_start": 416511,
+  "page_size_bytes": 16384,
+  "observation_seconds": 30,
+  "swapin_pages_5s": [
+    75,
+    48,
+    60,
+    28,
+    164,
+    16
+  ],
+  "swapout_pages_5s": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "ollama_loaded_models": [],
+  "note": "Örnekleme anı; daha sonra deney esnasında yüksek swap nedeniyle koruma durdurdu."
+}

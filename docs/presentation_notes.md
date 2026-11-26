@@ -95,3 +95,7 @@ Natural Language Inference, premise (kaynak öncül) ve hypothesis (atomik iddia
 ## Model güveni ve değerlendirme
 
 Model confidence sınıf skorudur; probability calibration bu skorların gerçek veri üzerindeki gözlenen sıklıklarla uyumunu ölçer. Cross-lingual NLI farklı dillerde kaynak ve iddia karşılaştırır; semantic entailment kaynağın iddiayı desteklemesi demektir. Contradiction çelişki, insufficient evidence ise eldeki kaynağın karar için yetersiz olmasıdır. Yüksek skor yanlışlığı dışlamaz: ilk Türkçe neutral örneği 0,976 skorla yanlış contradiction tahmin edildi. Yanlışlar değerlendirmede korunur ve hata analizi için önemlidir; model kararı insan doğrulaması değildir. Yeni 24 örnekli deneme sınıflandırma nedeniyle değil aktif swap güvenliği nedeniyle tamamlanmadı.
+
+## Checkpoint ve bellek
+
+Checkpoint her tamamlanan tahmini diskte güvenle saklar; resume daha önceki sonuçları atlar ve veri/ayar/revision uyumluluğu arar. Küçük grup başına bir model yükleme maliyeti vardır, ancak model gereksiz uzun süre bellekte tutulmaz. 12/24 sonrasında bellek koruması durdurdu; kısmi sonuçlardan bütün set doğruluğu hesaplanmaz. İlk yüksek skorlu yanlış neutral tahmini ve sonraki yanlışlar silinmez.

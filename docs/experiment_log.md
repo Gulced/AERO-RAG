@@ -336,3 +336,9 @@ Model tek başına, CPU batch 1 ve mevcut bellek korumasıyla denendi. Dört ör
 ## NLI değerlendirme devamı
 
 Önceki neutral yanlışının deney durdurma nedeni olarak kullanılması yanlıştı. 24 örneğin tümü için yeni gerçek CPU worker denendi; mevcut bellek izleyicisi iki ardışık yüksek toplam swap hareketi gördü ve worker'ı sonlandırdı. Tamamlanmış tahmin veya metrik yoktur. Teknik durdurma kaydı `results/nli_development_review_0bc95b9.json`, önceki yanıtlardan doğrulanmamış 12 iddia seçimi `results/nli_saved_answer_selection_0bc95b9.json` içindedir. İlk smoke kaydı değiştirilmedi.
+
+## NLI checkpoint ve bellek deneyi
+
+30 saniyelik başlangıç örneklemesinde swap-out 0, swap-in 391 × 16 KiB; %39 sistem genelinde boş bellek ve 9.953,06 MiB tarihsel kullanılmış swap vardı. Ollama modeli yüklü değildi. Model üçlü gruplarla CPU batch 1 çalıştı; her tahmin atomik ve fsync ile kaydedildi. Dört grupta 12/24 örnek tamamlandı; sonraki grubun bellek ön kontrolü 3/3 yüksek swap ve 3/3 yüksek swap-out tespit etti ve deneyi durdurdu. Tekrar denenmedi. Eksik veri için genel performans metriği hesaplanmadı. İlk neutral→contradiction 0,976 sonucu nli05 olarak korundu; en az nli06 ve nli07 de yanlış tahminlerdir. RAG 12 iddia/32 kaynak çifti için 0/32, pending.
+
+Dört grubun yükleme süreleri yaklaşık 1,51, 1,32, 1,15 ve 1,25 sn; grup worker tepe RSS 760.020.992–869.941.248 bayt; tamamlanmış gruplarda sistem swap-out farkı 0. Bunlar sistem genelindeki swapı veya sonraki ön kontrolü modele atfetmez. Her grup içinde tek model yüklenerek üç tahmin yapılır; kullanıcı bellek koruması nedeniyle model süresiz tutulmaz.

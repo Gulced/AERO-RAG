@@ -12,7 +12,17 @@ def worker_memory():
 
 def execute(request):
     kind=request['stage']; start=time.perf_counter(); before=worker_memory() if kind not in ('generation','content_guard') else {'rss_peak_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'mps':'not loaded'}
-    if kind=='nli':
+    if kind=='nli_checkpoint':
+        from .verification.nli_verifier import scan
+        from .verification.checkpoint import load_or_create,save
+        from .reranker import memory_snapshot
+        checkpoint=load_or_create(request['checkpoint_path'],request['identity'])
+        def save_item(row,performance):
+            if row['id'] in checkpoint['results']: raise ValueError('Tamamlanan örnek tekrar çalıştırılamaz.')
+            checkpoint['results'][row['id']]={'prediction':row,'performance':performance,'system':memory_snapshot()}
+            checkpoint['status']='in_progress';save(request['checkpoint_path'],checkpoint)
+        result=scan(request['items'],on_item=save_item)
+    elif kind=='nli':
         from .verification.nli_verifier import scan
         result=scan(request['items'])
     elif kind=='content_guard':

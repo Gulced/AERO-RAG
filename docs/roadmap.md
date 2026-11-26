@@ -32,3 +32,7 @@ Kullanıcı resmî 86M sayfasında erişim ve lisans koşullarını değerlendir
 ## Prompt Guard erişimden sonra
 
 Yerel Hugging Face oturumu ile Meta erişimi doğrulandıktan sonra bellek ön kontrolü, yalnız 86M indirme, ayrı CPU worker ile dört örnek ve başarılıysa provisional geliştirme kümesi değerlendirmesi yapılmalıdır. Geçerli sonuçlar eski not_run kayıtları üzerine yazılmadan ayrı dosyalara yazılmalıdır.
+
+## LlamaFirewall ön hazırlığı
+
+Resmî paket ve scanner kodu incelendi; otomatik indirme, uzun girdi kesmesi ve sonuçta ham metin bulunması entegrasyon öncesi çözülmelidir. Ayrı `.venv-security` önerildi fakat ortam ve paket kurulmadı. Erişim sonrası Prompt Guard 86M deneyleri yeniden planlanacak.

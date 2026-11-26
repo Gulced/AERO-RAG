@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-11-26T20:09:17.189622+03:00",
+  "token_present": true,
+  "method": "config.json dry_run",
+  "repositories": {
+    "meta-llama/Llama-Prompt-Guard-2-86M": "gated_or_forbidden",
+    "meta-llama/Llama-Guard-3-1B": "gated_or_forbidden",
+    "meta-llama/Llama-3.2-3B-Instruct": "gated_or_forbidden"
+  },
+  "note": "GatedRepoError; hesap onayı veya token izinlerinin hangisinin sebep olduğu belirlenmedi.",
+  "models_downloaded": false,
+  "real_tests": "not_run_access_restricted",
+  "chroma_count": 470,
+  "pdf_hashes_match": true,
+  "memory": {
+    "free_percent": 33,
+    "swapout_pages_2s": [
+      0,
+      0,
+      0
+    ],
+    "swapin_pages_2s": [
+      12,
+      4,
+      24
+    ],
+    "page_size_bytes": 16384
+  },
+  "firewall": "not_installed_preparation_only"
+}

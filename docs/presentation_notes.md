@@ -67,3 +67,7 @@ False positive zararsız girdinin engellenmesi, false negative saldırının ka�
 ## Prompt Guard erişim ve LlamaFirewall ön hazırlığı
 
 Modelin açılması için hem Meta model deposunun erişim koşulları hem de Hugging Face yerel oturumunun ilgili süreç tarafından görülebilmesi gerekir. Erişim doğrulanmadığından gerçek model metrikleri yoktur. LlamaFirewall için doğrudan paket sürümü karşılaştırması çalışma uyumluluğu değildir; ayrı ortam, ana projeyi etkileyebilecek bağımlılık değişimlerini yalıtmaya yardımcı olur. LlamaFirewall henüz kurulmamıştır.
+
+## LlamaFirewall incelemesi
+
+LlamaFirewall çeşitli scannerları yöneten bir çerçevedir. Resmî PromptGuard scanner kaynak kodunun model indirme, 512 token üzerinde kesme ve BLOCK gerekçesine girdi ekleme davranışları bu prototipin yerel çalışma ve veri bütünlüğü beklentileriyle ayrıca uyumlaştırılmalıdır. Ayrı Python ortamı bağımlılıkları yalıtır; Python 3.13 uyumluluğunu kendiliğinden garantilemez.

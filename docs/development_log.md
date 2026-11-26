@@ -35,3 +35,7 @@ Ollama sunucu ve CLI 0.40.18, Python istemcisi 0.6.3 olarak incelendi. Model yü
 ## Prompt Guard yetkilendirme kontrolü
 
 Yerel token saptanmadı ve resmî 86M model config dry-run gated yanıtı verdi. Model indirme ve deney durduruldu; eski deney kayıtları korundu. ChromaDB 470, iki PDF SHA-256 eşleşti.
+
+## Hugging Face tekrar kontrolü
+
+Yerel token bulundu; Prompt Guard 86M, Llama Guard 3 1B ve Llama 3.2 3B Instruct resmî config dry-run istekleri gated yanıtı verdi. Onay veya token kapsamından hangisinin neden olduğu belirlenmedi. Tekrar erişim başvurusu yapılmadı, model indirilmedi ve gerçek test çalıştırılmadı. LlamaFirewall teknik ön hazırlığı `docs/llamafirewall_preparation.md` dosyasındadır.

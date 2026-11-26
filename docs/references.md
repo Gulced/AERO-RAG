@@ -39,3 +39,7 @@
 
 - Meta, [Prompt Guard 2 model kartı](https://raw.githubusercontent.com/meta-llama/PurpleLlama/main/Llama-Prompt-Guard-2/86M/MODEL_CARD.md).
 - Meta, [LlamaFirewall](https://github.com/meta-llama/PurpleLlama/tree/main/LlamaFirewall) ve [PurpleLlama](https://github.com/meta-llama/PurpleLlama).
+
+## LlamaFirewall kaynak kodu
+
+- [Resmî README](https://github.com/meta-llama/PurpleLlama/blob/main/LlamaFirewall/README.md), [paket tanımı](https://github.com/meta-llama/PurpleLlama/blob/main/LlamaFirewall/pyproject.toml), [PromptGuard scanner](https://github.com/meta-llama/PurpleLlama/blob/main/LlamaFirewall/src/llamafirewall/scanners/prompt_guard_scanner.py) ve [yardımcı kod](https://github.com/meta-llama/PurpleLlama/blob/main/LlamaFirewall/src/llamafirewall/scanners/promptguard_utils.py).

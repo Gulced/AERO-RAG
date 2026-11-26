@@ -17,3 +17,5 @@
 - `relevance_draft.json` etiketleri sayfa düzeyinde, provisional ve eksiktir; insan gözden geçirmesi yapılmadı. Mevcut taslakla metrik veya güvenilir recall üretilmedi.
 - MiniLM'in mMARCO eğitim veri kümesinin yayınlanan dilleri arasında Türkçe listelenmez; Türkçe–İngilizce performansının yedi gelişim sorusundan öte kanıtı yoktur. Kullanılan adaylar önceki E5 denemesinden kayıtlıdır, bu tur yeni retrieval ölçülmedi.
 - Llama karşılaştırması yüksek swap nedeniyle yalnızca beş çıktıdan sonra kesildi; gerçek reranked_rag CLI hattı LLM ile uçtan uca doğrulanmadı. E5 yeniden yükleyen üç entegrasyon testi bu bellek olayından sonra çalıştırılmadı.
+- Sıralı moddaki tekil worker RSS tepe değerleri, önceki eşzamanlı mimarinin toplam RSS'iyle doğrudan karşılaştırılmadı; nicel net bellek tasarrufu iddia edilmez. Yeniden yükleme süreyi artırır.
+- Oracle kaynakları PDF metninden seçilmiş fakat henüz insan kontrolünden geçmemiş provisional kaynaklardır; Oracle üretimi anlamsal kaynak doğrulaması sağlamaz. Sıralı structured mod desteklenmez.

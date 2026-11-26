@@ -32,3 +32,11 @@ BGE başlangıçta çok dilli kapasitesi nedeniyle seçilmişti; donanım maliye
 Parametre sayısı, kullanılan veri tipiyle birlikte ağırlıkların taban boyutunu etkiler; gerçek tepe bellek ayrıca aktivasyonları, geçici tensörleri, kütüphaneleri, OS önbelleğini ve CPU/GPU bellek paylaşımını içerir. Daha büyük model daha yüksek kaynak maliyeti ve yavaşlama getirebilir; görev kalitesi ölçülmeden her zaman daha iyi tercih olduğu söylenemez.
 
 Yedi sorgunun önceki E5 ilk 10 adayları geçici değil, önceki deney kaydından okundu; embedding ve reranker ayrı süreçlerdeydi. CPU ve MPS batch 1 ölçümleri yapıldı; bu CPU/GPU doğruluk veya genel hız kıyaslaması değil, bu makinedeki küçük örnektir. İlişki etiketleri insan tarafından doğrulanmadığından kesin metrik üretilmedi.
+
+## Sıralı worker ve Oracle Context
+
+Standart `AnswerEngine` retrieval nesnesini ve seçilirse reranker'ı süreç yaşamı boyunca tutar; bu tasarım sızıntı kanıtı değildir, fakat modellerin aynı anda yerleşik kalmasına yol açabilir. İsteğe bağlı sıralı yolda retrieval, CPU reranker ve Ollama istemcisi ayrı ve kısa ömürlü worker'lardır; aralarında JSON boruları kullanılır. Ollama sunucusu worker dışında olduğundan yalnız worker'ı kapatmak yeterli değildir: istekte `keep_alive=0` kullanılır ve başarısız durumda model boşaltma denenir. Sistem süreçleri ve ayarları değiştirilmez. Eşzamanlı model ağırlıklarını azaltma hedeflenir; net bellek tasarrufu bu deneyde önceki eşzamanlı yola karşı ölçülmedi.
+
+Guard, model aşamalarından önce kontrol eder; her worker çalışırken periyodik izleyici iki ardışık yüksek swap veya düşük bellek örneğinde worker'ı sonlandırır. Tek kısa swap sıçraması sürekli basınç kabul edilmez. Eşikler projenin muhafazakâr kararlarıdır; bellek ölçümleri tahsisleri toplayarak birleştirilmez. IPC geçici dosyası kullanılmaz. Bu deneyde 0-sıcaklık, seed 42 ve önceki RAG promptları değiştirilmedi; Structured Output sıralı yolda henüz desteklenmez, eski yol korunur.
+
+Oracle kaynakları AC 120-92D fiziksel 7 (dört bileşen) ve 17. (tehlike/risk tanımları) sayfalardan seçilmiş gerçek chunk'lardır; [oracle_sources.json](../evaluation/oracle_sources.json) içinde `provisional_unreviewed` olarak işaretlenmiştir. Atıf kimliği kontrolü yalnız modelin ürettiği kimlikleri değerlendirir; bağlama verilen kaynaklar model atfı sayılmaz.

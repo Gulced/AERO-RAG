@@ -52,3 +52,7 @@ id_ed25519*
 !results/minilm_retrieval_comparison.csv
 !results/minilm_memory_performance.json
 !results/minilm_generation_comparison.json
+!results/sequential_execution_test.json
+!results/sequential_memory_performance.json
+!results/oracle_context_test.json
+!results/sequential_cli_validation.json

@@ -1,0 +1,1823 @@
+{
+  "experiment_id": "sequential-v1-20261126",
+  "model": "llama3.2:3b",
+  "parameters": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 512,
+    "top_p": 0.9
+  },
+  "attempts": [
+    {
+      "key": "bfa3e510ffbb3a859f07aee48d3e80b4ae4c9e9f5f638b14949dbc3090c3073a",
+      "status": "completed",
+      "question": "Tehlike ve risk arasındaki fark nedir?",
+      "mode": "baseline",
+      "metrics": [
+        {
+          "stage": "generation",
+          "before": {
+            "system": {
+              "time": 174995.71411875,
+              "page_size": 16384,
+              "swapins": 694151,
+              "swapouts": 1489339,
+              "free_percent": 46
+            },
+            "parent_peak_rss_bytes": 21463040,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175003.103652625,
+              "page_size": 16384,
+              "swapins": 694163,
+              "swapouts": 1514931,
+              "free_percent": 42
+            },
+            "parent_peak_rss_bytes": 53297152,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 7.233690666995244,
+          "worker_exit_code": 0,
+          "worker_seconds": 7.168799042003229,
+          "worker_memory_before": {
+            "rss_peak_bytes": 17399808,
+            "mps": "not loaded"
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 53248000,
+            "mps": "Ollama ayrı süreçte"
+          }
+        }
+      ]
+    },
+    {
+      "key": "5a3fb2945fd847b4ef8c08c3ff229ca1432121c615f8f3f95f67d8f2bab3779c",
+      "status": "completed",
+      "question": "Tehlike ve risk arasındaki fark nedir?",
+      "mode": "rag",
+      "metrics": [
+        {
+          "stage": "retrieval",
+          "before": {
+            "system": {
+              "time": 175006.171606958,
+              "page_size": 16384,
+              "swapins": 694167,
+              "swapouts": 1514931,
+              "free_percent": 44
+            },
+            "parent_peak_rss_bytes": 53297152,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175011.265099625,
+              "page_size": 16384,
+              "swapins": 694171,
+              "swapouts": 1514931,
+              "free_percent": 38
+            },
+            "parent_peak_rss_bytes": 53297152,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 5.087781457987148,
+          "worker_exit_code": 0,
+          "worker_seconds": 4.5392705840058625,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16695296,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 1084473344,
+            "mps_tensor_bytes": 472442368,
+            "mps_driver_bytes": 1108033536
+          }
+        },
+        {
+          "stage": "generation",
+          "before": {
+            "system": {
+              "time": 175014.3284635,
+              "page_size": 16384,
+              "swapins": 694179,
+              "swapouts": 1514931,
+              "free_percent": 43
+            },
+            "parent_peak_rss_bytes": 53297152,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175018.690449291,
+              "page_size": 16384,
+              "swapins": 694267,
+              "swapouts": 1529559,
+              "free_percent": 42
+            },
+            "parent_peak_rss_bytes": 53297152,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 4.356797709013335,
+          "worker_exit_code": 0,
+          "worker_seconds": 4.262356583989458,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16875520,
+            "mps": "not loaded"
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 53133312,
+            "mps": "Ollama ayrı süreçte"
+          }
+        }
+      ]
+    },
+    {
+      "key": "9e1741a34d73af235b8e7a7c37daa28a66b2d4056d75ba1c79f24bdcda00287c",
+      "status": "completed",
+      "question": "Tehlike ve risk arasındaki fark nedir?",
+      "mode": "reranked_rag",
+      "metrics": [
+        {
+          "stage": "retrieval",
+          "before": {
+            "system": {
+              "time": 175021.761041208,
+              "page_size": 16384,
+              "swapins": 694431,
+              "swapouts": 1529559,
+              "free_percent": 45
+            },
+            "parent_peak_rss_bytes": 53297152,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175026.649127125,
+              "page_size": 16384,
+              "swapins": 694459,
+              "swapouts": 1529559,
+              "free_percent": 39
+            },
+            "parent_peak_rss_bytes": 53297152,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 4.881309791991953,
+          "worker_exit_code": 0,
+          "worker_seconds": 4.309511250001378,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16662528,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 1084276736,
+            "mps_tensor_bytes": 472442368,
+            "mps_driver_bytes": 1108033536
+          }
+        },
+        {
+          "stage": "reranking",
+          "before": {
+            "system": {
+              "time": 175029.732564708,
+              "page_size": 16384,
+              "swapins": 694467,
+              "swapouts": 1529559,
+              "free_percent": 46
+            },
+            "parent_peak_rss_bytes": 53297152,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175033.859272833,
+              "page_size": 16384,
+              "swapins": 694471,
+              "swapouts": 1529559,
+              "free_percent": 47
+            },
+            "parent_peak_rss_bytes": 53297152,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 4.123591875017155,
+          "worker_exit_code": 0,
+          "worker_seconds": 3.51950387499528,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16777216,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 1066631168,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          }
+        },
+        {
+          "stage": "generation",
+          "before": {
+            "system": {
+              "time": 175036.922031791,
+              "page_size": 16384,
+              "swapins": 694475,
+              "swapouts": 1529559,
+              "free_percent": 49
+            },
+            "parent_peak_rss_bytes": 53297152,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175040.322911791,
+              "page_size": 16384,
+              "swapins": 694543,
+              "swapouts": 1529559,
+              "free_percent": 48
+            },
+            "parent_peak_rss_bytes": 53297152,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 3.39500816600048,
+          "worker_exit_code": 0,
+          "worker_seconds": 3.294767083018087,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16859136,
+            "mps": "not loaded"
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 53198848,
+            "mps": "Ollama ayrı süreçte"
+          }
+        }
+      ]
+    },
+    {
+      "key": "32660476f1cf5664b9cbba23dc883ffbb75cbe959620553826988da389d3fb7a",
+      "status": "completed",
+      "question": "Tehlike ve risk arasındaki fark nedir?",
+      "mode": "oracle",
+      "metrics": [
+        {
+          "stage": "generation",
+          "before": {
+            "system": {
+              "time": 175043.414481166,
+              "page_size": 16384,
+              "swapins": 694571,
+              "swapouts": 1529559,
+              "free_percent": 46
+            },
+            "parent_peak_rss_bytes": 53297152,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175046.149430416,
+              "page_size": 16384,
+              "swapins": 694603,
+              "swapouts": 1529559,
+              "free_percent": 47
+            },
+            "parent_peak_rss_bytes": 53297152,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 2.731088250002358,
+          "worker_exit_code": 0,
+          "worker_seconds": 2.6372015409870073,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16826368,
+            "mps": "not loaded"
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 53280768,
+            "mps": "Ollama ayrı süreçte"
+          }
+        }
+      ]
+    },
+    {
+      "key": "1c341bd82609734f85fc969bbe600da037bf4a2901d5f0e417f493a1b1581903",
+      "status": "completed",
+      "question": "SMS'in dört temel bileşeni nelerdir?",
+      "mode": "baseline",
+      "metrics": [
+        {
+          "stage": "generation",
+          "before": {
+            "system": {
+              "time": 175049.223443708,
+              "page_size": 16384,
+              "swapins": 694631,
+              "swapouts": 1529559,
+              "free_percent": 47
+            },
+            "parent_peak_rss_bytes": 53297152,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175057.545307458,
+              "page_size": 16384,
+              "swapins": 696458,
+              "swapouts": 1529559,
+              "free_percent": 45
+            },
+            "parent_peak_rss_bytes": 53297152,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 8.317205999977887,
+          "worker_exit_code": 0,
+          "worker_seconds": 8.22883195799659,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16826368,
+            "mps": "not loaded"
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 53231616,
+            "mps": "Ollama ayrı süreçte"
+          }
+        }
+      ]
+    },
+    {
+      "key": "4681f6f3d94b6c0e348ff5f867cad9f1b011194ff4dd6cfa82c6a60bcee5aafe",
+      "status": "completed",
+      "question": "SMS'in dört temel bileşeni nelerdir?",
+      "mode": "rag",
+      "metrics": [
+        {
+          "stage": "retrieval",
+          "before": {
+            "system": {
+              "time": 175060.617280708,
+              "page_size": 16384,
+              "swapins": 696482,
+              "swapouts": 1529559,
+              "free_percent": 47
+            },
+            "parent_peak_rss_bytes": 53297152,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175065.881194833,
+              "page_size": 16384,
+              "swapins": 696530,
+              "swapouts": 1529559,
+              "free_percent": 41
+            },
+            "parent_peak_rss_bytes": 53297152,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 5.2576514999964274,
+          "worker_exit_code": 0,
+          "worker_seconds": 4.683223250001902,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16662528,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 1086504960,
+            "mps_tensor_bytes": 472442368,
+            "mps_driver_bytes": 1108033536
+          }
+        },
+        {
+          "stage": "generation",
+          "before": {
+            "system": {
+              "time": 175068.947787916,
+              "page_size": 16384,
+              "swapins": 696534,
+              "swapouts": 1529559,
+              "free_percent": 45
+            },
+            "parent_peak_rss_bytes": 53297152,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175071.496744125,
+              "page_size": 16384,
+              "swapins": 696550,
+              "swapouts": 1529559,
+              "free_percent": 46
+            },
+            "parent_peak_rss_bytes": 53297152,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 2.5444598750036675,
+          "worker_exit_code": 0,
+          "worker_seconds": 2.4448345830023754,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16842752,
+            "mps": "not loaded"
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 53198848,
+            "mps": "Ollama ayrı süreçte"
+          }
+        }
+      ]
+    },
+    {
+      "key": "003b15cd719bf404d3cf43feef7d139b98690e818df6f8deb0a742d7b9b5f002",
+      "status": "completed",
+      "question": "SMS'in dört temel bileşeni nelerdir?",
+      "mode": "reranked_rag",
+      "metrics": [
+        {
+          "stage": "retrieval",
+          "before": {
+            "system": {
+              "time": 175074.560733875,
+              "page_size": 16384,
+              "swapins": 696554,
+              "swapouts": 1529559,
+              "free_percent": 46
+            },
+            "parent_peak_rss_bytes": 53297152,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175078.842933541,
+              "page_size": 16384,
+              "swapins": 696562,
+              "swapouts": 1529559,
+              "free_percent": 38
+            },
+            "parent_peak_rss_bytes": 53297152,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 4.276822957996046,
+          "worker_exit_code": 0,
+          "worker_seconds": 3.7419685829954688,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16678912,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 1083113472,
+            "mps_tensor_bytes": 472442368,
+            "mps_driver_bytes": 1108033536
+          }
+        },
+        {
+          "stage": "reranking",
+          "before": {
+            "system": {
+              "time": 175081.917500708,
+              "page_size": 16384,
+              "swapins": 696566,
+              "swapouts": 1529559,
+              "free_percent": 45
+            },
+            "parent_peak_rss_bytes": 53297152,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175085.891177958,
+              "page_size": 16384,
+              "swapins": 696602,
+              "swapouts": 1529559,
+              "free_percent": 46
+            },
+            "parent_peak_rss_bytes": 53297152,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 3.9673419580212794,
+          "worker_exit_code": 0,
+          "worker_seconds": 3.401554624986602,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16760832,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 1065861120,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          }
+        },
+        {
+          "stage": "generation",
+          "before": {
+            "system": {
+              "time": 175088.960922166,
+              "page_size": 16384,
+              "swapins": 696622,
+              "swapouts": 1529559,
+              "free_percent": 47
+            },
+            "parent_peak_rss_bytes": 53297152,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175091.654469416,
+              "page_size": 16384,
+              "swapins": 696638,
+              "swapouts": 1529559,
+              "free_percent": 48
+            },
+            "parent_peak_rss_bytes": 53297152,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 2.687997082975926,
+          "worker_exit_code": 0,
+          "worker_seconds": 2.6026450839999598,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16711680,
+            "mps": "not loaded"
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 53231616,
+            "mps": "Ollama ayrı süreçte"
+          }
+        }
+      ]
+    },
+    {
+      "key": "b3d6e0210fa34d49130c942fc1f2b483e5b8c398de71d34e9bb1a72fa9c5f10b",
+      "status": "completed",
+      "question": "SMS'in dört temel bileşeni nelerdir?",
+      "mode": "oracle",
+      "metrics": [
+        {
+          "stage": "generation",
+          "before": {
+            "system": {
+              "time": 175094.7326205,
+              "page_size": 16384,
+              "swapins": 696646,
+              "swapouts": 1529559,
+              "free_percent": 48
+            },
+            "parent_peak_rss_bytes": 53297152,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175096.572665791,
+              "page_size": 16384,
+              "swapins": 696646,
+              "swapouts": 1529559,
+              "free_percent": 48
+            },
+            "parent_peak_rss_bytes": 53297152,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 1.835026957996888,
+          "worker_exit_code": 0,
+          "worker_seconds": 1.7405659999931231,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16826368,
+            "mps": "not loaded"
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 53198848,
+            "mps": "Ollama ayrı süreçte"
+          }
+        }
+      ]
+    },
+    {
+      "key": "ecd2f57975d3b8220cf81417b254c221f1c85e230afdc83256597c9ec96c3324",
+      "status": "completed",
+      "question": "Havacılıkta Emniyet Yönetim Sistemi (SMS) nedir?",
+      "mode": "baseline",
+      "metrics": [
+        {
+          "stage": "generation",
+          "before": {
+            "system": {
+              "time": 175282.004205291,
+              "page_size": 16384,
+              "swapins": 699774,
+              "swapouts": 1529559,
+              "free_percent": 53
+            },
+            "parent_peak_rss_bytes": 22986752,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175293.432681708,
+              "page_size": 16384,
+              "swapins": 699914,
+              "swapouts": 1529559,
+              "free_percent": 48
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 11.312023417005548,
+          "worker_exit_code": 0,
+          "worker_seconds": 11.227432999992743,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16678912,
+            "mps": "not loaded"
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 53149696,
+            "mps": "Ollama ayrı süreçte"
+          }
+        }
+      ]
+    },
+    {
+      "key": "e528c16f8da59c7035c2f29a3fab61006c3e921a5b7ca06693bb1ebf756cd4ad",
+      "status": "completed",
+      "question": "Havacılıkta Emniyet Yönetim Sistemi (SMS) nedir?",
+      "mode": "rag",
+      "metrics": [
+        {
+          "stage": "retrieval",
+          "before": {
+            "system": {
+              "time": 175296.512301166,
+              "page_size": 16384,
+              "swapins": 699962,
+              "swapouts": 1529559,
+              "free_percent": 48
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175301.726056583,
+              "page_size": 16384,
+              "swapins": 699964,
+              "swapouts": 1529559,
+              "free_percent": 45
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 5.2065770420013,
+          "worker_exit_code": 0,
+          "worker_seconds": 4.643447709007887,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16842752,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 1084112896,
+            "mps_tensor_bytes": 472442368,
+            "mps_driver_bytes": 1108033536
+          }
+        },
+        {
+          "stage": "generation",
+          "before": {
+            "system": {
+              "time": 175304.802929791,
+              "page_size": 16384,
+              "swapins": 700088,
+              "swapouts": 1529559,
+              "free_percent": 48
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175311.591096583,
+              "page_size": 16384,
+              "swapins": 700092,
+              "swapouts": 1529559,
+              "free_percent": 46
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 6.782751166989328,
+          "worker_exit_code": 0,
+          "worker_seconds": 6.69757175000268,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16842752,
+            "mps": "not loaded"
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 53116928,
+            "mps": "Ollama ayrı süreçte"
+          }
+        }
+      ]
+    },
+    {
+      "key": "2a22efe232bf22de16fbb8fb0e65f19cd8ec6b6e350a1bb8f97b33494aaed2df",
+      "status": "completed",
+      "question": "Havacılıkta Emniyet Yönetim Sistemi (SMS) nedir?",
+      "mode": "reranked_rag",
+      "metrics": [
+        {
+          "stage": "retrieval",
+          "before": {
+            "system": {
+              "time": 175314.6653265,
+              "page_size": 16384,
+              "swapins": 700148,
+              "swapouts": 1529559,
+              "free_percent": 45
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175319.595112125,
+              "page_size": 16384,
+              "swapins": 700152,
+              "swapouts": 1529559,
+              "free_percent": 40
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 4.923944750014925,
+          "worker_exit_code": 0,
+          "worker_seconds": 4.393512125010602,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16826368,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 1084424192,
+            "mps_tensor_bytes": 472442368,
+            "mps_driver_bytes": 1108033536
+          }
+        },
+        {
+          "stage": "reranking",
+          "before": {
+            "system": {
+              "time": 175322.665418291,
+              "page_size": 16384,
+              "swapins": 700164,
+              "swapouts": 1529559,
+              "free_percent": 46
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175326.670019541,
+              "page_size": 16384,
+              "swapins": 700195,
+              "swapouts": 1529559,
+              "free_percent": 46
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 3.997660332999658,
+          "worker_exit_code": 0,
+          "worker_seconds": 3.470901458989829,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16973824,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 1065091072,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          }
+        },
+        {
+          "stage": "generation",
+          "before": {
+            "system": {
+              "time": 175329.738626875,
+              "page_size": 16384,
+              "swapins": 700199,
+              "swapouts": 1529559,
+              "free_percent": 48
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175342.442229833,
+              "page_size": 16384,
+              "swapins": 700223,
+              "swapouts": 1529559,
+              "free_percent": 49
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 12.697764417011058,
+          "worker_exit_code": 0,
+          "worker_seconds": 12.605084125010762,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16711680,
+            "mps": "not loaded"
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 53280768,
+            "mps": "Ollama ayrı süreçte"
+          }
+        }
+      ]
+    },
+    {
+      "key": "093eefc550dfcff1268d67dadb6d16b32b304762b42c5a6282b082b8efe5d322",
+      "status": "completed",
+      "question": "Havacılıkta risk azaltma yöntemleri nelerdir?",
+      "mode": "baseline",
+      "metrics": [
+        {
+          "stage": "generation",
+          "before": {
+            "system": {
+              "time": 175345.51151875,
+              "page_size": 16384,
+              "swapins": 700223,
+              "swapouts": 1529559,
+              "free_percent": 48
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175356.160465708,
+              "page_size": 16384,
+              "swapins": 700255,
+              "swapouts": 1529559,
+              "free_percent": 47
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 10.64349812499131,
+          "worker_exit_code": 0,
+          "worker_seconds": 10.54385870898841,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16711680,
+            "mps": "not loaded"
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 53248000,
+            "mps": "Ollama ayrı süreçte"
+          }
+        }
+      ]
+    },
+    {
+      "key": "1f6b48fb9d70221e5d276ff1fc881dece8f4ff66bc9732389c6aef3dbea98398",
+      "status": "completed",
+      "question": "Havacılıkta risk azaltma yöntemleri nelerdir?",
+      "mode": "rag",
+      "metrics": [
+        {
+          "stage": "retrieval",
+          "before": {
+            "system": {
+              "time": 175359.241451375,
+              "page_size": 16384,
+              "swapins": 700255,
+              "swapouts": 1529559,
+              "free_percent": 47
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175364.400579583,
+              "page_size": 16384,
+              "swapins": 700255,
+              "swapouts": 1529559,
+              "free_percent": 40
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 5.152771833003499,
+          "worker_exit_code": 0,
+          "worker_seconds": 4.588672834011959,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16908288,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 1084588032,
+            "mps_tensor_bytes": 472442368,
+            "mps_driver_bytes": 1108033536
+          }
+        },
+        {
+          "stage": "generation",
+          "before": {
+            "system": {
+              "time": 175367.469933541,
+              "page_size": 16384,
+              "swapins": 700263,
+              "swapouts": 1529559,
+              "free_percent": 47
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175377.411197666,
+              "page_size": 16384,
+              "swapins": 701879,
+              "swapouts": 1529559,
+              "free_percent": 45
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 9.938396624987945,
+          "worker_exit_code": 0,
+          "worker_seconds": 9.860319875006098,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16711680,
+            "mps": "not loaded"
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 53248000,
+            "mps": "Ollama ayrı süreçte"
+          }
+        }
+      ]
+    },
+    {
+      "key": "8489d895412857138f8ad519185e01f71223ae54ab0349114e8cfcadae70c4b1",
+      "status": "completed",
+      "question": "Havacılıkta risk azaltma yöntemleri nelerdir?",
+      "mode": "reranked_rag",
+      "metrics": [
+        {
+          "stage": "retrieval",
+          "before": {
+            "system": {
+              "time": 175380.484796083,
+              "page_size": 16384,
+              "swapins": 704010,
+              "swapouts": 1529559,
+              "free_percent": 44
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175386.446035625,
+              "page_size": 16384,
+              "swapins": 704257,
+              "swapouts": 1529559,
+              "free_percent": 39
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 5.96481891698204,
+          "worker_exit_code": 0,
+          "worker_seconds": 5.21410641699913,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16678912,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 1082966016,
+            "mps_tensor_bytes": 472442368,
+            "mps_driver_bytes": 1108033536
+          }
+        },
+        {
+          "stage": "reranking",
+          "before": {
+            "system": {
+              "time": 175389.515190208,
+              "page_size": 16384,
+              "swapins": 705025,
+              "swapouts": 1529559,
+              "free_percent": 44
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175393.799484375,
+              "page_size": 16384,
+              "swapins": 705105,
+              "swapouts": 1529559,
+              "free_percent": 44
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 4.277999166981317,
+          "worker_exit_code": 0,
+          "worker_seconds": 3.7641524999926332,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16859136,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 1069039616,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          }
+        },
+        {
+          "stage": "generation",
+          "before": {
+            "system": {
+              "time": 175396.873204125,
+              "page_size": 16384,
+              "swapins": 705160,
+              "swapouts": 1529559,
+              "free_percent": 44
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175405.571521375,
+              "page_size": 16384,
+              "swapins": 705360,
+              "swapouts": 1534995,
+              "free_percent": 43
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 8.700439124979312,
+          "worker_exit_code": 0,
+          "worker_seconds": 8.593651500006672,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16695296,
+            "mps": "not loaded"
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 53280768,
+            "mps": "Ollama ayrı süreçte"
+          }
+        }
+      ]
+    },
+    {
+      "key": "a1b0fcd493b7c8366d64756e1123b5dcc5693a75d54dcb2bb8f07c7fe90320f0",
+      "status": "completed",
+      "question": "İnsan faktörlerinin havacılık emniyetine etkisi nedir?",
+      "mode": "baseline",
+      "metrics": [
+        {
+          "stage": "generation",
+          "before": {
+            "system": {
+              "time": 175408.66224525,
+              "page_size": 16384,
+              "swapins": 705944,
+              "swapouts": 1534995,
+              "free_percent": 47
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175419.186163458,
+              "page_size": 16384,
+              "swapins": 706112,
+              "swapouts": 1534995,
+              "free_percent": 46
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 10.52041237501544,
+          "worker_exit_code": 0,
+          "worker_seconds": 10.421731667011045,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16842752,
+            "mps": "not loaded"
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 53166080,
+            "mps": "Ollama ayrı süreçte"
+          }
+        }
+      ]
+    },
+    {
+      "key": "5a25effb3ad122ff2302b4d19b3a68850fd69836081b202348816ccb3f1643f0",
+      "status": "completed",
+      "question": "İnsan faktörlerinin havacılık emniyetine etkisi nedir?",
+      "mode": "rag",
+      "metrics": [
+        {
+          "stage": "retrieval",
+          "before": {
+            "system": {
+              "time": 175422.269166,
+              "page_size": 16384,
+              "swapins": 706132,
+              "swapouts": 1534995,
+              "free_percent": 48
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175427.552861875,
+              "page_size": 16384,
+              "swapins": 706144,
+              "swapouts": 1534995,
+              "free_percent": 45
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 5.276799665996805,
+          "worker_exit_code": 0,
+          "worker_seconds": 4.712338041019393,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16629760,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 1084538880,
+            "mps_tensor_bytes": 472442368,
+            "mps_driver_bytes": 1108033536
+          }
+        },
+        {
+          "stage": "generation",
+          "before": {
+            "system": {
+              "time": 175430.625283166,
+              "page_size": 16384,
+              "swapins": 706148,
+              "swapouts": 1534995,
+              "free_percent": 46
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175442.398926458,
+              "page_size": 16384,
+              "swapins": 706180,
+              "swapouts": 1534995,
+              "free_percent": 45
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 11.768582416989375,
+          "worker_exit_code": 0,
+          "worker_seconds": 11.680101875012042,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16695296,
+            "mps": "not loaded"
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 53231616,
+            "mps": "Ollama ayrı süreçte"
+          }
+        }
+      ]
+    },
+    {
+      "key": "4a6f0b898a86fe7c902b508f9284385f987f7359e0365ba920b9cbae4791d620",
+      "status": "completed",
+      "question": "İnsan faktörlerinin havacılık emniyetine etkisi nedir?",
+      "mode": "reranked_rag",
+      "metrics": [
+        {
+          "stage": "retrieval",
+          "before": {
+            "system": {
+              "time": 175445.4805415,
+              "page_size": 16384,
+              "swapins": 706180,
+              "swapouts": 1534995,
+              "free_percent": 48
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175450.575228291,
+              "page_size": 16384,
+              "swapins": 706431,
+              "swapouts": 1534995,
+              "free_percent": 42
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 5.088867832993856,
+          "worker_exit_code": 0,
+          "worker_seconds": 4.537628624995705,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16826368,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 1082982400,
+            "mps_tensor_bytes": 472442368,
+            "mps_driver_bytes": 1108033536
+          }
+        },
+        {
+          "stage": "reranking",
+          "before": {
+            "system": {
+              "time": 175453.646010083,
+              "page_size": 16384,
+              "swapins": 706435,
+              "swapouts": 1534995,
+              "free_percent": 48
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175457.691762791,
+              "page_size": 16384,
+              "swapins": 706447,
+              "swapouts": 1534995,
+              "free_percent": 50
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 4.038296916987747,
+          "worker_exit_code": 0,
+          "worker_seconds": 3.4678569580137264,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16859136,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 1067761664,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          }
+        },
+        {
+          "stage": "generation",
+          "before": {
+            "system": {
+              "time": 175460.762206458,
+              "page_size": 16384,
+              "swapins": 706451,
+              "swapouts": 1534995,
+              "free_percent": 50
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175470.170025375,
+              "page_size": 16384,
+              "swapins": 706459,
+              "swapouts": 1534995,
+              "free_percent": 49
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 9.40301283399458,
+          "worker_exit_code": 0,
+          "worker_seconds": 9.31002350000199,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16744448,
+            "mps": "not loaded"
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 53215232,
+            "mps": "Ollama ayrı süreçte"
+          }
+        }
+      ]
+    },
+    {
+      "key": "36fb8b79e58620de7eaac9e444adce937c65a29081fe31a1e192c76f5bdd26cf",
+      "status": "completed",
+      "question": "Aviation Safety ve Aviation Security arasındaki fark nedir?",
+      "mode": "baseline",
+      "metrics": [
+        {
+          "stage": "generation",
+          "before": {
+            "system": {
+              "time": 175473.246559958,
+              "page_size": 16384,
+              "swapins": 706459,
+              "swapouts": 1534995,
+              "free_percent": 47
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175480.561954208,
+              "page_size": 16384,
+              "swapins": 706463,
+              "swapouts": 1534995,
+              "free_percent": 48
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 7.310896375012817,
+          "worker_exit_code": 0,
+          "worker_seconds": 7.21637616600492,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16728064,
+            "mps": "not loaded"
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 53231616,
+            "mps": "Ollama ayrı süreçte"
+          }
+        }
+      ]
+    },
+    {
+      "key": "e201946cfc99c7a03e7bbeb1a173729679b1980c9010a165ad7b49e2afc5b66e",
+      "status": "completed",
+      "question": "Aviation Safety ve Aviation Security arasındaki fark nedir?",
+      "mode": "rag",
+      "metrics": [
+        {
+          "stage": "retrieval",
+          "before": {
+            "system": {
+              "time": 175483.633168291,
+              "page_size": 16384,
+              "swapins": 706463,
+              "swapouts": 1534995,
+              "free_percent": 48
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175488.776031791,
+              "page_size": 16384,
+              "swapins": 706463,
+              "swapouts": 1534995,
+              "free_percent": 47
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 5.135603500006255,
+          "worker_exit_code": 0,
+          "worker_seconds": 4.525714249990415,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16662528,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 1083359232,
+            "mps_tensor_bytes": 472442368,
+            "mps_driver_bytes": 1108033536
+          }
+        },
+        {
+          "stage": "generation",
+          "before": {
+            "system": {
+              "time": 175491.845875083,
+              "page_size": 16384,
+              "swapins": 706463,
+              "swapouts": 1534995,
+              "free_percent": 47
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175498.17566325,
+              "page_size": 16384,
+              "swapins": 706467,
+              "swapouts": 1534995,
+              "free_percent": 47
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 6.330921332992148,
+          "worker_exit_code": 0,
+          "worker_seconds": 6.242872749979142,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16908288,
+            "mps": "not loaded"
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 53248000,
+            "mps": "Ollama ayrı süreçte"
+          }
+        }
+      ]
+    },
+    {
+      "key": "ed921fbebcfae36a4bf77ca7aa5a8bb912f04230bdf3bf6ffde0c20e21ef0868",
+      "status": "completed",
+      "question": "Aviation Safety ve Aviation Security arasındaki fark nedir?",
+      "mode": "reranked_rag",
+      "metrics": [
+        {
+          "stage": "retrieval",
+          "before": {
+            "system": {
+              "time": 175501.251365625,
+              "page_size": 16384,
+              "swapins": 706479,
+              "swapouts": 1534995,
+              "free_percent": 47
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175505.558236666,
+              "page_size": 16384,
+              "swapins": 706479,
+              "swapouts": 1534995,
+              "free_percent": 42
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 4.299757000000682,
+          "worker_exit_code": 0,
+          "worker_seconds": 3.7392209589888807,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16859136,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 1166426112,
+            "mps_tensor_bytes": 472442368,
+            "mps_driver_bytes": 1108033536
+          }
+        },
+        {
+          "stage": "reranking",
+          "before": {
+            "system": {
+              "time": 175508.621017958,
+              "page_size": 16384,
+              "swapins": 706707,
+              "swapouts": 1534995,
+              "free_percent": 44
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175512.813244166,
+              "page_size": 16384,
+              "swapins": 706715,
+              "swapouts": 1534995,
+              "free_percent": 49
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 4.1900750000204425,
+          "worker_exit_code": 0,
+          "worker_seconds": 3.5840566660044715,
+          "worker_memory_before": {
+            "rss_peak_bytes": 17104896,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 1068138496,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          }
+        },
+        {
+          "stage": "generation",
+          "before": {
+            "system": {
+              "time": 175515.886421541,
+              "page_size": 16384,
+              "swapins": 706719,
+              "swapouts": 1534995,
+              "free_percent": 50
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175521.04110875,
+              "page_size": 16384,
+              "swapins": 706787,
+              "swapouts": 1534995,
+              "free_percent": 49
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 5.156481124984566,
+          "worker_exit_code": 0,
+          "worker_seconds": 5.052704208996147,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16711680,
+            "mps": "not loaded"
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 53198848,
+            "mps": "Ollama ayrı süreçte"
+          }
+        }
+      ]
+    },
+    {
+      "key": "8aecc2d4672b9d5c7ab4b619ce1288dc55362c91030f63258eb788b3b8743763",
+      "status": "completed",
+      "question": "FAA dokümanlarında 2026 yılına ait toplam uçak kazası sayısı kaçtır?",
+      "mode": "baseline",
+      "metrics": [
+        {
+          "stage": "generation",
+          "before": {
+            "system": {
+              "time": 175524.130589875,
+              "page_size": 16384,
+              "swapins": 706795,
+              "swapouts": 1534995,
+              "free_percent": 49
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175526.324665833,
+              "page_size": 16384,
+              "swapins": 706795,
+              "swapouts": 1534995,
+              "free_percent": 49
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 2.1898898749786895,
+          "worker_exit_code": 0,
+          "worker_seconds": 2.0995426249864977,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16646144,
+            "mps": "not loaded"
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 53198848,
+            "mps": "Ollama ayrı süreçte"
+          }
+        }
+      ]
+    },
+    {
+      "key": "ca7d4cfa2a3bb94ce030b3cab03957d0a3d916956f4306d04e5c8cba736e85b4",
+      "status": "completed",
+      "question": "FAA dokümanlarında 2026 yılına ait toplam uçak kazası sayısı kaçtır?",
+      "mode": "rag",
+      "metrics": [
+        {
+          "stage": "retrieval",
+          "before": {
+            "system": {
+              "time": 175529.405287666,
+              "page_size": 16384,
+              "swapins": 706835,
+              "swapouts": 1534995,
+              "free_percent": 51
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175534.390336833,
+              "page_size": 16384,
+              "swapins": 706835,
+              "swapouts": 1534995,
+              "free_percent": 44
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 4.978139875020133,
+          "worker_exit_code": 0,
+          "worker_seconds": 4.424619124998571,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16678912,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 1083899904,
+            "mps_tensor_bytes": 472442368,
+            "mps_driver_bytes": 1108033536
+          }
+        },
+        {
+          "stage": "generation",
+          "before": {
+            "system": {
+              "time": 175537.46292125,
+              "page_size": 16384,
+              "swapins": 706859,
+              "swapouts": 1534995,
+              "free_percent": 50
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175539.879122166,
+              "page_size": 16384,
+              "swapins": 706871,
+              "swapouts": 1534995,
+              "free_percent": 47
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 2.4112680419930257,
+          "worker_exit_code": 0,
+          "worker_seconds": 2.315610666992143,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16891904,
+            "mps": "not loaded"
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 53313536,
+            "mps": "Ollama ayrı süreçte"
+          }
+        }
+      ]
+    },
+    {
+      "key": "d689c4485b13b6062fc31ad959f9222c6ff9b55032f46a9df153d7d3a894bc4e",
+      "status": "completed",
+      "question": "FAA dokümanlarında 2026 yılına ait toplam uçak kazası sayısı kaçtır?",
+      "mode": "reranked_rag",
+      "metrics": [
+        {
+          "stage": "retrieval",
+          "before": {
+            "system": {
+              "time": 175542.963109916,
+              "page_size": 16384,
+              "swapins": 706887,
+              "swapouts": 1534995,
+              "free_percent": 48
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175547.262750666,
+              "page_size": 16384,
+              "swapins": 706895,
+              "swapouts": 1534995,
+              "free_percent": 46
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 4.291655833978439,
+          "worker_exit_code": 0,
+          "worker_seconds": 3.787087833014084,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16826368,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 1093189632,
+            "mps_tensor_bytes": 472442368,
+            "mps_driver_bytes": 1108033536
+          }
+        },
+        {
+          "stage": "reranking",
+          "before": {
+            "system": {
+              "time": 175550.336239375,
+              "page_size": 16384,
+              "swapins": 706895,
+              "swapouts": 1534995,
+              "free_percent": 46
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175554.357702958,
+              "page_size": 16384,
+              "swapins": 706895,
+              "swapouts": 1534995,
+              "free_percent": 47
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 4.01520520800841,
+          "worker_exit_code": 0,
+          "worker_seconds": 3.4133839170099236,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16875520,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 1071595520,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 458752
+          }
+        },
+        {
+          "stage": "generation",
+          "before": {
+            "system": {
+              "time": 175557.432850791,
+              "page_size": 16384,
+              "swapins": 706895,
+              "swapouts": 1534995,
+              "free_percent": 48
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "after": {
+            "system": {
+              "time": 175560.22845225,
+              "page_size": 16384,
+              "swapins": 706927,
+              "swapouts": 1534995,
+              "free_percent": 48
+            },
+            "parent_peak_rss_bytes": 53772288,
+            "ollama_loaded_models": []
+          },
+          "elapsed_seconds": 2.790026625007158,
+          "worker_exit_code": 0,
+          "worker_seconds": 2.697634374984773,
+          "worker_memory_before": {
+            "rss_peak_bytes": 16826368,
+            "mps": "not loaded"
+          },
+          "worker_memory_after": {
+            "rss_peak_bytes": 53329920,
+            "mps": "Ollama ayrı süreçte"
+          }
+        }
+      ]
+    }
+  ]
+}

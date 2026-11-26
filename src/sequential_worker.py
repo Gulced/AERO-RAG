@@ -1,0 +1,33 @@
+"""Kısa ömürlü tek iş yapan worker; JSON stdin/stdout ile veri aktarır."""
+import json,resource,sys,time
+
+def worker_memory():
+    value={'rss_peak_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
+    try:
+        import torch
+        if torch.backends.mps.is_available():
+            value.update(mps_tensor_bytes=torch.mps.current_allocated_memory(),mps_driver_bytes=torch.mps.driver_allocated_memory())
+    except Exception as exc: value['mps_error']=str(exc)
+    return value
+
+def execute(request):
+    kind=request['stage']; start=time.perf_counter(); before=worker_memory() if kind!='generation' else {'rss_peak_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'mps':'not loaded'}
+    if kind=='retrieval':
+        from .retriever import Retriever
+        result=Retriever().search(request['question'],top_k=10)
+    elif kind=='reranking':
+        from .reranker import BGEReranker
+        # The parent continuously watches memory and terminates this worker on sustained pressure.
+        result=BGEReranker(batch_size=1,device='cpu',local_files_only=True,memory_check=lambda:None).rerank(request['question'],request['candidates'])
+    elif kind=='generation':
+        from .llm import OllamaLLM
+        result=OllamaLLM(keep_alive=0).generate(request['messages'])
+    else: raise ValueError('Bilinmeyen worker aşaması')
+    after=worker_memory() if kind!='generation' else {'rss_peak_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'mps':'Ollama ayrı süreçte'}
+    return {'result':result,'worker_seconds':time.perf_counter()-start,'worker_memory_before':before,'worker_memory_after':after}
+
+if __name__=='__main__':
+    try:
+        request=json.load(sys.stdin); print(json.dumps(execute(request),ensure_ascii=False),flush=True)
+    except Exception as exc:
+        print(json.dumps({'error':f'{type(exc).__name__}: {exc}'},ensure_ascii=False),flush=True); sys.exit(1)

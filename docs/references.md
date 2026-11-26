@@ -17,3 +17,5 @@
 - [MiniLM reranker model kartı ve lisans](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1)
 - [MiniLM model mimarisi](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/blob/main/config.json)
 - [mMARCO veri kümesinin desteklenen dilleri](https://huggingface.co/datasets/unicamp-dl/mmarco)
+- [Ollama FAQ — keep_alive ve model belleği](https://docs.ollama.com/faq)
+- [PyTorch MPS arka ucu](https://pytorch.org/docs/stable/notes/mps.html)

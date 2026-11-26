@@ -1,0 +1,213 @@
+{
+  "experiment_id": "sequential-v1-20261126",
+  "model": "llama3.2:3b",
+  "parameters": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 512,
+    "top_p": 0.9
+  },
+  "attempts": [
+    {
+      "key": "32660476f1cf5664b9cbba23dc883ffbb75cbe959620553826988da389d3fb7a",
+      "status": "completed",
+      "question": "Tehlike ve risk arasındaki fark nedir?",
+      "mode": "oracle",
+      "started_at_unix": 1795696331.558163,
+      "result": {
+        "question": "Tehlike ve risk arasındaki fark nedir?",
+        "mode": "oracle",
+        "model": "llama3.2:3b",
+        "answer": "Tehlike ve risk arasındaki fark, tehlike (hazard) ve riskin (risk) arasındaki farkdır. Tehlike, bir koşuta veya nesnein, bir olayın veya uçağın kazası olasılığına göre foreseeably cause veya contribute edebilir. Risk ise, bir tehlikein predicted severity (özellik ve ağırlığı) ve likelihood (olasılık)ının kombinasyonudur.",
+        "retrieved_chunks": [],
+        "selected_chunks": [
+          {
+            "text": ".\n3.2.2.2 Part 5 Requirement.\n§ 5.3, Definitions.\nHazard means a condition or an object that could foreseeably cause or contribute to an incident or\naircraft accident, as defined in 49 CFR 830.2.\nRisk means the composite of predicted severity and likelihood of the potential effect of a hazard.",
+            "document_title": "Safety Management Systems for Aviation Service Providers",
+            "pdf_page": 17,
+            "printed_page": "3-3",
+            "chunk_id": "fd22d81634bc6d8cdb9ef09d7cf65897f488361f03a42a1e81f6899aad623b8d",
+            "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf",
+            "distance": 0.20939069986343384,
+            "similarity": 0.7906093001365662,
+            "metadata": {
+              "document_id": "faa_sms_ac_120_92d",
+              "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf",
+              "has_visual_content": true,
+              "printed_page": "3-3",
+              "token_count": 78,
+              "pdf_page": 17,
+              "chunk_index": 1,
+              "filename": "faa_safety_management_systems.pdf",
+              "document_title": "Safety Management Systems for Aviation Service Providers",
+              "chunk_id": "fd22d81634bc6d8cdb9ef09d7cf65897f488361f03a42a1e81f6899aad623b8d"
+            },
+            "oracle_status": "provisional_unreviewed",
+            "source_id": "S1"
+          }
+        ],
+        "citations": [],
+        "invalid_citations": [],
+        "citation_validation_status": "no_citations",
+        "generation_parameters": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 512,
+          "top_p": 0.9
+        },
+        "generation_latency_ms": 2523.730916000204,
+        "prompt_eval_count": 297,
+        "eval_count": 90,
+        "done_reason": "stop",
+        "context_estimate": {
+          "estimated_prompt_tokens": 647,
+          "prompt_budget": 3584,
+          "method": "karakter/2 + 128; yaklaşık, Llama token sayısı değildir",
+          "exact": false
+        },
+        "total_latency_ms": 5826.418707991252,
+        "metrics": [
+          {
+            "stage": "generation",
+            "before": {
+              "system": {
+                "time": 175043.414481166,
+                "page_size": 16384,
+                "swapins": 694571,
+                "swapouts": 1529559,
+                "free_percent": 46
+              },
+              "parent_peak_rss_bytes": 53297152,
+              "ollama_loaded_models": []
+            },
+            "after": {
+              "system": {
+                "time": 175046.149430416,
+                "page_size": 16384,
+                "swapins": 694603,
+                "swapouts": 1529559,
+                "free_percent": 47
+              },
+              "parent_peak_rss_bytes": 53297152,
+              "ollama_loaded_models": []
+            },
+            "elapsed_seconds": 2.731088250002358,
+            "worker_exit_code": 0,
+            "worker_seconds": 2.6372015409870073,
+            "worker_memory_before": {
+              "rss_peak_bytes": 16826368,
+              "mps": "not loaded"
+            },
+            "worker_memory_after": {
+              "rss_peak_bytes": 53280768,
+              "mps": "Ollama ayrı süreçte"
+            }
+          }
+        ],
+        "notice": "Bağlam kaynakları, model atıflarıyla aynı değildir; kimlik eşleşmesi anlamsal doğruluk garantisi değildir."
+      }
+    },
+    {
+      "key": "b3d6e0210fa34d49130c942fc1f2b483e5b8c398de71d34e9bb1a72fa9c5f10b",
+      "status": "completed",
+      "question": "SMS'in dört temel bileşeni nelerdir?",
+      "mode": "oracle",
+      "started_at_unix": 1795696382.891818,
+      "result": {
+        "question": "SMS'in dört temel bileşeni nelerdir?",
+        "mode": "oracle",
+        "model": "llama3.2:3b",
+        "answer": "SMS'in dört temel bileşeni:\n\n1. Safety Policy\n2. Safety Risk Management (SRM)\n3. Safety Assurance\n4. Safety Promotion",
+        "retrieved_chunks": [],
+        "selected_chunks": [
+          {
+            "text": "CHAPTER 2. SAFETY MANAGEMENT SYSTEM (SMS) FOUNDATIONS\n2.1 SMS Fundamentals.\n2.1.1 What is an SMS? An SMS is a formal, top-down, organization-wide approach to\nmanaging safety risk and assuring the effectiveness of safety risk controls. It includes\nsystematic procedures, practices, and policies for the management of safety risk. An SMS\ndoes not have to be an extensive, expensive, or sophisticated array of techniques to do\nwhat it is supposed to do. Rather, an SMS is built by structuring safety management\naround four components: safety policy, Safety Risk Management (SRM), safety\nassurance, and safety promotion. A brief description of these components is provided\nbelow.\n2.1.2 Safety Policy. Safety policy is where an aviation organization sets objectives, assigns\nresponsibilities, and sets standards for the organization and employees. It is also where\nmanagement conveys its commitment to the safety performance of the organization to its\nemployees. As SRM and safety assurance processes are developed, the aviation\norganization revisits the safety policy to ensure that the commitments in the policy are\nbeing realized and the standards are being upheld.\n2.1.3 Safety Risk Management (SRM). The SRM component provides a decision-making\nprocess for identifying hazards and mitigating risk based on a thorough understanding of\nthe organization’s systems and their operating environment. SRM includes decision\nmaking regarding what level of safety risk is acceptable. The SRM component is the\norganization’s way of fulfilling its commitment to consider risk in their operations and to",
+            "document_title": "Safety Management Systems for Aviation Service Providers",
+            "pdf_page": 7,
+            "printed_page": "2-1",
+            "chunk_id": "c528948c80b04c7e6073f0731b8de0c50f7cf73ea07c55d61d4b895a5c1059ab",
+            "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf",
+            "distance": 0.2085903286933899,
+            "similarity": 0.7914096713066101,
+            "metadata": {
+              "printed_page": "2-1",
+              "filename": "faa_safety_management_systems.pdf",
+              "document_title": "Safety Management Systems for Aviation Service Providers",
+              "chunk_id": "c528948c80b04c7e6073f0731b8de0c50f7cf73ea07c55d61d4b895a5c1059ab",
+              "chunk_index": 0,
+              "pdf_page": 7,
+              "document_id": "faa_sms_ac_120_92d",
+              "has_visual_content": true,
+              "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf",
+              "token_count": 342
+            },
+            "oracle_status": "provisional_unreviewed",
+            "source_id": "S1"
+          }
+        ],
+        "citations": [],
+        "invalid_citations": [],
+        "citation_validation_status": "no_citations",
+        "generation_parameters": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 512,
+          "top_p": 0.9
+        },
+        "generation_latency_ms": 1624.3899580149446,
+        "prompt_eval_count": 550,
+        "eval_count": 32,
+        "done_reason": "stop",
+        "context_estimate": {
+          "estimated_prompt_tokens": 1301,
+          "prompt_budget": 3584,
+          "method": "karakter/2 + 128; yaklaşık, Llama token sayısı değildir",
+          "exact": false
+        },
+        "total_latency_ms": 4916.138334025163,
+        "metrics": [
+          {
+            "stage": "generation",
+            "before": {
+              "system": {
+                "time": 175094.7326205,
+                "page_size": 16384,
+                "swapins": 696646,
+                "swapouts": 1529559,
+                "free_percent": 48
+              },
+              "parent_peak_rss_bytes": 53297152,
+              "ollama_loaded_models": []
+            },
+            "after": {
+              "system": {
+                "time": 175096.572665791,
+                "page_size": 16384,
+                "swapins": 696646,
+                "swapouts": 1529559,
+                "free_percent": 48
+              },
+              "parent_peak_rss_bytes": 53297152,
+              "ollama_loaded_models": []
+            },
+            "elapsed_seconds": 1.835026957996888,
+            "worker_exit_code": 0,
+            "worker_seconds": 1.7405659999931231,
+            "worker_memory_before": {
+              "rss_peak_bytes": 16826368,
+              "mps": "not loaded"
+            },
+            "worker_memory_after": {
+              "rss_peak_bytes": 53198848,
+              "mps": "Ollama ayrı süreçte"
+            }
+          }
+        ],
+        "notice": "Bağlam kaynakları, model atıflarıyla aynı değildir; kimlik eşleşmesi anlamsal doğruluk garantisi değildir."
+      }
+    }
+  ]
+}

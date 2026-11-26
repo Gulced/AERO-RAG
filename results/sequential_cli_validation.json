@@ -1,0 +1,447 @@
+{
+  "question": "Tehlike ve risk arasındaki fark nedir?",
+  "mode": "reranked_rag",
+  "model": "llama3.2:3b",
+  "answer": "Tehlike ve risk arasındaki fark, riskin predicted severity ve likelihoodinin kombinasyonudur. Tehlike, bir incident veya uçağın kazası için foreseeably cause veya contribute edebilir, ancak risk ise bu tehlikenin potansiyel etkisi ve olasılığını içerir.",
+  "retrieved_chunks": [
+    {
+      "text": "C-4, G-1, G-3\nF\nFederal Aviation Administration (FAA)............................................ 1-1, 2-5, 3-3, 3-5, 3-11, 5-5, 8-1, AI-1, C-2, G-2\nWINGS Program ��������������������������������������������������������������������������������������������������������������������������������������������������2-5\nFlight Risk Assessment Tool (FRAT)............................................................ 3-10, 3-11, 3-12, 3-16, 4-3, 4-4, 4-5, 5-4\nH\nhuman\nbehavior ����������������������������������������������������������������������������������������������������������������������������������������������������������������G-2\nerror............................................................................................................................................................... 8-1, G-2\nfactors.................................................................................................................................................... 6-4, G-1, G-2\nhypoxia .................................................................................................................................................................... 3-5\nIMSAFE checklist......................................................................................................................3-5, 3-6, 4-3, 5-1, G-2\nRisk Management Handbook (FAA-H-8083-2A) I-1",
+      "document_title": "Risk Management Handbook",
+      "pdf_page": 77,
+      "printed_page": "",
+      "chunk_id": "d84f16274b660ad916e8bad008051a7cc2002e473120c2f9aa7433356ebd6eb0",
+      "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a",
+      "distance": 0.2077559232711792,
+      "similarity": 0.7922440767288208,
+      "metadata": {
+        "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a",
+        "chunk_index": 2,
+        "document_id": "faa_risk_management_faa_h_8083_2a",
+        "document_title": "Risk Management Handbook",
+        "chunk_id": "d84f16274b660ad916e8bad008051a7cc2002e473120c2f9aa7433356ebd6eb0",
+        "has_visual_content": true,
+        "filename": "faa_risk_management_handbook.pdf",
+        "pdf_page": 77,
+        "printed_page": "",
+        "token_count": 185
+      }
+    },
+    {
+      "text": ".\n3.2.2.2 Part 5 Requirement.\n§ 5.3, Definitions.\nHazard means a condition or an object that could foreseeably cause or contribute to an incident or\naircraft accident, as defined in 49 CFR 830.2.\nRisk means the composite of predicted severity and likelihood of the potential effect of a hazard.",
+      "document_title": "Safety Management Systems for Aviation Service Providers",
+      "pdf_page": 17,
+      "printed_page": "3-3",
+      "chunk_id": "fd22d81634bc6d8cdb9ef09d7cf65897f488361f03a42a1e81f6899aad623b8d",
+      "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf",
+      "distance": 0.20939069986343384,
+      "similarity": 0.7906093001365662,
+      "metadata": {
+        "has_visual_content": true,
+        "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf",
+        "token_count": 78,
+        "chunk_id": "fd22d81634bc6d8cdb9ef09d7cf65897f488361f03a42a1e81f6899aad623b8d",
+        "document_title": "Safety Management Systems for Aviation Service Providers",
+        "filename": "faa_safety_management_systems.pdf",
+        "pdf_page": 17,
+        "printed_page": "3-3",
+        "document_id": "faa_sms_ac_120_92d",
+        "chunk_index": 1
+      }
+    },
+    {
+      "text": "System component failure of the powerplant (SCF-PP). An accident caused by failure of an engine component that may lead\nto complete failure of the engine.\nT\nTEAM (or TEMA). An acronym that represents the four risk mitigation process steps: Transfer, Eliminate, Accept, and Mitigate\n(or Transfer, Eliminate, Mitigate, and Accept).\nTechnically advanced airplane (TAA). An airplane equipped with an electronically advanced avionics system.\nThreat. Hazards present in the environment or that are outside the influence of the flight crew that increase operational complexity\nand may lead to errors.\nThreat and error management (TEM). A risk management methodology designed to anticipate and prevent threats from creating\nerrors, trap errors before they cause undesired aircraft states, and mitigate undesired aircraft states to stop an incident or accident\nfrom occurring.\nTotal risk. The sum of identified and unidentified risks.\nTitle 14 of the Code of Federal Regulations (14 CFR). Includes what was formerly known as the Federal Aviation Regulations\ngoverning the operation of aircraft, airways, and airmen.\nU\nUnacceptable risk. The risk that cannot be tolerated by the managing activity. It is a subset of identified risk that must be\neliminated or controlled.\nUnidentified risk. Risk not yet identified. Some unidentified risks are subsequently identified when a mishap occurs. Some risk\nis never known.\nUndesirable risk. A tolerable risk that must be prepared for and mitigated as best as possible.\nV",
+      "document_title": "Risk Management Handbook",
+      "pdf_page": 76,
+      "printed_page": "",
+      "chunk_id": "03867782833e4d387bd15a0faab76de9711c5acd0aca2ac3d67d8b4e92549a96",
+      "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a",
+      "distance": 0.20939642190933228,
+      "similarity": 0.7906035780906677,
+      "metadata": {
+        "pdf_page": 76,
+        "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a",
+        "token_count": 353,
+        "filename": "faa_risk_management_handbook.pdf",
+        "printed_page": "",
+        "chunk_index": 0,
+        "document_id": "faa_risk_management_faa_h_8083_2a",
+        "document_title": "Risk Management Handbook",
+        "chunk_id": "03867782833e4d387bd15a0faab76de9711c5acd0aca2ac3d67d8b4e92549a96",
+        "has_visual_content": false
+      }
+    },
+    {
+      "text": "Chapter 6: Threat and Error Management\nIntroduction\n12192\nPilots use risk management as described in earlier chapters to analyze the likelihood and potential severity of an incident or\naccident based on identified hazards. The process takes time, thought, and collection of information pertinent to the flight.\nHowever, once a planned operation begins, a pilot may encounter unforeseen hazards or threats. In addition, a pilot may respond\ninappropriately to a given condition, thus making an error. This chapter provides strategies pilots may use once flight begins.\nThreats\n12196\nThreats have the following characteristics:\n12197\n• Threats occur outside the influence of the flight crew; they are not controlled by the pilot.\n12198\n• Threats increase the operational complexity of a flight.\n18359\n• Threats may appear suddenly, and may limit the time available for analysis.\n12199\n• A threat requires effective management to contain risk within acceptable levels.\n12200\nSome common threats include:\n18360\n• Malfunction of aircraft systems, engines, flight controls, or automation.\n18362\n• Various unforecast weather hazards.\n18363\n• Collision hazards, including wildlife on airports and birds in the air.\n18365\n• Unexpected sudden reductions in visibility.\n18366\n• Closures of facilities, runways, or taxiways while en route.\n18367\n• Unreported poor braking action or surface contamination.\n18368\n• Malfunction of a radio navigation aid or service after takeoff.\n18369",
+      "document_title": "Risk Management Handbook",
+      "pdf_page": 44,
+      "printed_page": "6-1",
+      "chunk_id": "975a52c836926ed04abe9ea32d79ca0a7118e05e420ac25ccb94eabc4e0b3e2c",
+      "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a",
+      "distance": 0.20940828323364258,
+      "similarity": 0.7905917167663574,
+      "metadata": {
+        "chunk_index": 0,
+        "chunk_id": "975a52c836926ed04abe9ea32d79ca0a7118e05e420ac25ccb94eabc4e0b3e2c",
+        "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a",
+        "has_visual_content": true,
+        "filename": "faa_risk_management_handbook.pdf",
+        "document_title": "Risk Management Handbook",
+        "document_id": "faa_risk_management_faa_h_8083_2a",
+        "token_count": 342,
+        "pdf_page": 44,
+        "printed_page": "6-1"
+      }
+    },
+    {
+      "text": "the likelihood of errors resulting in an accident? For\nexample, if, in the process of a merger, flight deck procedures from one of the\npartner airlines become the standard across the merged carrier and if the\nchange in procedures has been identified as a hazard, what is it about the new\nprocedures that could lead to errors?\n3.4.4.3.2 This is one reason why the system analysis is an essential foundational step in\nrisk management. If the risk analysis is not based on a thorough understanding\nof the system, process owners may miss important details that could cause the\nsystem to fail. The knowledge gained in the system analysis and subsequent\nrisk analysis will be used to develop a mitigating strategy. Risk controls will\ntarget the conditions the aviation organization thinks have caused or will\ncause an incident or accident and affect the severity or likelihood.\n3.4.4.3.3 Risk analyses in operational contexts are often based on the expertise and\nexpert judgment of the process owners but should also use data from the\naviation organization’s own experience or from others in the industry where\navailable. A review of accident statistics, failure data, error data (e.g., runway\nincursion reports or information from the National Aeronautics and Space",
+      "document_title": "Safety Management Systems for Aviation Service Providers",
+      "pdf_page": 46,
+      "printed_page": "3-32",
+      "chunk_id": "bfe97c4f68150f9af6b8d22495b3c47b6ab84ef3f78721b0f334ea148d1b93de",
+      "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf",
+      "distance": 0.21023446321487427,
+      "similarity": 0.7897655367851257,
+      "metadata": {
+        "chunk_index": 1,
+        "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf",
+        "document_id": "faa_sms_ac_120_92d",
+        "token_count": 265,
+        "pdf_page": 46,
+        "printed_page": "3-32",
+        "chunk_id": "bfe97c4f68150f9af6b8d22495b3c47b6ab84ef3f78721b0f334ea148d1b93de",
+        "has_visual_content": true,
+        "document_title": "Safety Management Systems for Aviation Service Providers",
+        "filename": "faa_safety_management_systems.pdf"
+      }
+    },
+    {
+      "text": "11795\nFigure 3-4. Elkins, WV airport.\n11796\nFigure 3-5. Sectional chart excerpt of Elkins, WV airport.\n11797\nThe mountains and obstructions on both sides of the Elkins airport are a hazard. However, on a day with good visibility, few\nclouds, and light winds, the associated risks are low for most aircraft engaged in visual flight rules (VFR) operations.\n11798\nIf the Elkins airport scenario changes to a night operation, the level of risk associated with the combination of hazards increases,\nand an accident becomes more likely. Pilots exposed to these multiple hazards need to consider the equipment, skill, and\nexperience necessary to operate safely.\nHazards and Associated Risks\n11867\nWhile interaction with a hazard can cause an accident, the level of risk associated with the hazard depends on composite of the\nlikelihood for the type of accident and the expected severity of injury as a result of such an accident. Depending on a particular\nflight mission, each individual risk may be acceptable or unacceptable. In general aviation operations, the tolerance for risk is\nRisk Management Handbook (FAA-H-8083-2A) 3-9",
+      "document_title": "Risk Management Handbook",
+      "pdf_page": 27,
+      "printed_page": "3-9",
+      "chunk_id": "82c4a96d712daf7b0d7dd2a7337acc8fab0a3e40e8f9aafb141e5e1461aed9b0",
+      "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a",
+      "distance": 0.21299046277999878,
+      "similarity": 0.7870095372200012,
+      "metadata": {
+        "document_title": "Risk Management Handbook",
+        "document_id": "faa_risk_management_faa_h_8083_2a",
+        "chunk_id": "82c4a96d712daf7b0d7dd2a7337acc8fab0a3e40e8f9aafb141e5e1461aed9b0",
+        "filename": "faa_risk_management_handbook.pdf",
+        "chunk_index": 0,
+        "printed_page": "3-9",
+        "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a",
+        "token_count": 271,
+        "has_visual_content": true,
+        "pdf_page": 27
+      }
+    },
+    {
+      "text": "Major Enhancements\n• This version of the handbook reorganizes risk management concepts in a sequence that pilots use in real world flying.\n• Chapter 1 explains the difference between risk management exercised by pilots versus a global corporate risk\nmanagement system, defines the role of the FAA and NTSB, and acknowledges limits in which regulatory\ncompliance can influence safety. This leads to the discussion of personal minimums.\n• The discussion of personal minimums moved from chapter 8 to chapter 2 and is now the subject of that chapter. Since\nthe handbook cites personal minimums throughout, the initial presentation of this concept comes earlier.\n• Chapter 2 also briefly discusses the FAA’s WINGS program and has a video link that explains the advantages.\n• Several FAASTeam video links are included throughout the book, which explain and summarize the concepts\npresented.\n• A unified scenario in chapters 3, 4, and 5 shows how to apply risk management concepts before flight begins and\nexplains and demonstrates the use of a flight risk assessment tool (FRAT) in combination with the PAVE checklist.\n• The discussion of identification of hazards, risk analysis, and risk mitigation has been separated into three chapters\n(instead of two) to clarify each step and preserve the difference between hazard and risk.\n• The chapter on hazard identification (chapter 3) discusses pilot attitudes and that discussion continues throughout the\nbook, where relevant.\n• Chapter 6 begins the discussion of risk as pilots encounter it during actual flying, in terms of threat and error",
+      "document_title": "Risk Management Handbook",
+      "pdf_page": 5,
+      "printed_page": "iii",
+      "chunk_id": "60a969a02e78165181b4701efddeae51dc063f6cf861672c3798dab66cf56448",
+      "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a",
+      "distance": 0.21324610710144043,
+      "similarity": 0.7867538928985596,
+      "metadata": {
+        "filename": "faa_risk_management_handbook.pdf",
+        "chunk_index": 0,
+        "token_count": 348,
+        "chunk_id": "60a969a02e78165181b4701efddeae51dc063f6cf861672c3798dab66cf56448",
+        "document_id": "faa_risk_management_faa_h_8083_2a",
+        "document_title": "Risk Management Handbook",
+        "printed_page": "iii",
+        "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a",
+        "pdf_page": 5,
+        "has_visual_content": true
+      }
+    },
+    {
+      "text": "Having the certificates, ratings, endorsements, or other designations required for the operation.\nR\nResidual risk. The remaining risk after system safety efforts have been fully employed. It is not necessarily the same as acceptable\nrisk. Residual risk is the sum of acceptable risk and unidentified risk. This is the total risk passed on to the user.\nRisk. The future impact of a hazard that is not eliminated or controlled.\nRisk assessment. An approach to managing uncertainty. Risk assessment is a quantitative value assigned to a task, action, or\nevent.\nRisk assessment matrix. A tool used to see the relationship between risk likelihood and risk severity to determine an overall level\nof risk, measured as low, medium, serious, or high.\nRisk likelihood. The probability of encountering risk categorized as probable, occasional, remote, or improbable.\nRisk management. The part of the decision-making process which relies on situational awareness, problem recognition, and\ngood judgment to reduce risks associated with each flight.\nRisk mitigation. The process of reducing risk likelihood and severity to lower levels.\nRisk severity. The magnitude of consequences of risk categorized as catastrophic, critical, marginal, or negligible.\nRoot cause. The underlying reason that leads the pilot or aircraft toward the probable cause of an accident.\nS\nSafety management system (SMS). The application of special technical and managerial skills to the systematic, forward-looking\nidentification and control of hazards throughout the life cycle of a project, program, or activity.",
+      "document_title": "Risk Management Handbook",
+      "pdf_page": 75,
+      "printed_page": "G-3",
+      "chunk_id": "5bb0f21e9c4f2a2d059bcd2a4e8b506152a66eeb95ba28fa9338957aecf058f1",
+      "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a",
+      "distance": 0.2134891152381897,
+      "similarity": 0.7865108847618103,
+      "metadata": {
+        "chunk_index": 1,
+        "document_id": "faa_risk_management_faa_h_8083_2a",
+        "has_visual_content": false,
+        "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a",
+        "document_title": "Risk Management Handbook",
+        "filename": "faa_risk_management_handbook.pdf",
+        "chunk_id": "5bb0f21e9c4f2a2d059bcd2a4e8b506152a66eeb95ba28fa9338957aecf058f1",
+        "pdf_page": 75,
+        "printed_page": "G-3",
+        "token_count": 350
+      }
+    },
+    {
+      "text": "3.4.4 Safety Risk Analysis.\n3.4.4.1 References. Sections 5.25(c)(2) and 5.55(a).\n3.4.4.2 Part 5 Requirement.\n§ 5.55(a), Safety risk assessment and control.\nAny person required to have an SMS under this part must:\n(a) Develop and maintain processes to analyze safety risk associated with the hazards identified in\n§ 5.53(c).\n3.4.4.3 Discussion. For each identified hazard, an aviation organization should define\nthe potential for injury and damage that may result from an incident or\naccident related to operating while exposed to the hazard. In order to\ndetermine potential for injury and damage, process owners need to define the\nlikelihood of occurrence of an incident or accident and the severity of the\ninjury or damage that may result from the aircraft incident or accident. It is\nimportant to remember that the likelihood and severity do not refer to the\nhazard but of a potential consequence (accident or incident) related to the\nhazard.\n3.4.4.3.1 The process owner conducting risk analysis also should consider the basis for\nthe estimates of severity and likelihood. What is it about the factors analyzed\nin § 5.53, individually or in combination, that could result in an incident or\naccident? Has the organization recently changed equipment that employees\nmust use, the procedures for using it, the layout of the facility, etc., in ways\nthat could increase the likelihood of errors resulting in an accident? For\nexample, if, in the process of a merger, flight deck procedures from one of the\npartner airlines become the standard across the merged carrier and if the",
+      "document_title": "Safety Management Systems for Aviation Service Providers",
+      "pdf_page": 46,
+      "printed_page": "3-32",
+      "chunk_id": "e7dba6eb2c92ee0e092cdf057570cebfeb676927c8750dd107bc14d19786bada",
+      "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf",
+      "distance": 0.2159678339958191,
+      "similarity": 0.7840321660041809,
+      "metadata": {
+        "token_count": 354,
+        "printed_page": "3-32",
+        "document_title": "Safety Management Systems for Aviation Service Providers",
+        "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf",
+        "pdf_page": 46,
+        "document_id": "faa_sms_ac_120_92d",
+        "chunk_id": "e7dba6eb2c92ee0e092cdf057570cebfeb676927c8750dd107bc14d19786bada",
+        "chunk_index": 0,
+        "has_visual_content": true,
+        "filename": "faa_safety_management_systems.pdf"
+      }
+    },
+    {
+      "text": "Administration’s (NASA) Aviation Safety Reporting System (ASRS)), or\nequipment reliability data may help in determining the likelihood.\n3.4.4.3.4 The type of consequence (e.g., error, failure, accident, or incident) that is\nenvisioned normally drives the estimate of severity. For example, if the hazard\ncould result in controlled flight into terrain (CFIT), the severity of this\noutcome is normally major, if not catastrophic. Conversely, tire failures, while\npotentially leading to a fatal accident, more often lead only to aircraft damage.\n3.4.4.3.5 Aviation organizations should define a process for analyzing risk associated\nwith the hazards identified in the system analysis. This can be accomplished\nutilizing a risk matrix that looks at severity and likelihood. Likelihood and\nseverity do not refer to the hazard but of a potential occurrence (accident or\nincident) related to the hazard. A risk matrix may be qualitative or quantitative\nin nature or contain both types of scales. It is important to ensure that all\nprocess owners are trained in the use of the defined tool to ensure consistent\nresults throughout the aviation organization. The important thing is do not try\nto over engineer the risk matrix or process for analyzing risk. Use what works\nbest for your organization.\n3.4.4.3.6 Organizations should not assume the worst possible outcome, loss of life, or\ndestruction of property possible in an event when determining severity. The\nbest estimate of severity should be based on reasonable expert judgment.",
+      "document_title": "Safety Management Systems for Aviation Service Providers",
+      "pdf_page": 47,
+      "printed_page": "3-33",
+      "chunk_id": "5e476933f5986e338e35a5766618e2f84d017a3d308d8a752a50f84622c4c9d3",
+      "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf",
+      "distance": 0.216499924659729,
+      "similarity": 0.783500075340271,
+      "metadata": {
+        "token_count": 342,
+        "filename": "faa_safety_management_systems.pdf",
+        "document_id": "faa_sms_ac_120_92d",
+        "has_visual_content": true,
+        "chunk_index": 0,
+        "pdf_page": 47,
+        "printed_page": "3-33",
+        "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf",
+        "chunk_id": "5e476933f5986e338e35a5766618e2f84d017a3d308d8a752a50f84622c4c9d3",
+        "document_title": "Safety Management Systems for Aviation Service Providers"
+      }
+    }
+  ],
+  "selected_chunks": [
+    {
+      "text": ".\n3.2.2.2 Part 5 Requirement.\n§ 5.3, Definitions.\nHazard means a condition or an object that could foreseeably cause or contribute to an incident or\naircraft accident, as defined in 49 CFR 830.2.\nRisk means the composite of predicted severity and likelihood of the potential effect of a hazard.",
+      "document_title": "Safety Management Systems for Aviation Service Providers",
+      "pdf_page": 17,
+      "printed_page": "3-3",
+      "chunk_id": "fd22d81634bc6d8cdb9ef09d7cf65897f488361f03a42a1e81f6899aad623b8d",
+      "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf",
+      "distance": 0.20939069986343384,
+      "similarity": 0.7906093001365662,
+      "metadata": {
+        "has_visual_content": true,
+        "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf",
+        "token_count": 78,
+        "chunk_id": "fd22d81634bc6d8cdb9ef09d7cf65897f488361f03a42a1e81f6899aad623b8d",
+        "document_title": "Safety Management Systems for Aviation Service Providers",
+        "filename": "faa_safety_management_systems.pdf",
+        "pdf_page": 17,
+        "printed_page": "3-3",
+        "document_id": "faa_sms_ac_120_92d",
+        "chunk_index": 1
+      },
+      "original_rank": 2,
+      "cosine_similarity": 0.7906093001365662,
+      "reranker_score": -1.6978929042816162,
+      "reranked_rank": 1,
+      "source_id": "S1"
+    },
+    {
+      "text": "Major Enhancements\n• This version of the handbook reorganizes risk management concepts in a sequence that pilots use in real world flying.\n• Chapter 1 explains the difference between risk management exercised by pilots versus a global corporate risk\nmanagement system, defines the role of the FAA and NTSB, and acknowledges limits in which regulatory\ncompliance can influence safety. This leads to the discussion of personal minimums.\n• The discussion of personal minimums moved from chapter 8 to chapter 2 and is now the subject of that chapter. Since\nthe handbook cites personal minimums throughout, the initial presentation of this concept comes earlier.\n• Chapter 2 also briefly discusses the FAA’s WINGS program and has a video link that explains the advantages.\n• Several FAASTeam video links are included throughout the book, which explain and summarize the concepts\npresented.\n• A unified scenario in chapters 3, 4, and 5 shows how to apply risk management concepts before flight begins and\nexplains and demonstrates the use of a flight risk assessment tool (FRAT) in combination with the PAVE checklist.\n• The discussion of identification of hazards, risk analysis, and risk mitigation has been separated into three chapters\n(instead of two) to clarify each step and preserve the difference between hazard and risk.\n• The chapter on hazard identification (chapter 3) discusses pilot attitudes and that discussion continues throughout the\nbook, where relevant.\n• Chapter 6 begins the discussion of risk as pilots encounter it during actual flying, in terms of threat and error",
+      "document_title": "Risk Management Handbook",
+      "pdf_page": 5,
+      "printed_page": "iii",
+      "chunk_id": "60a969a02e78165181b4701efddeae51dc063f6cf861672c3798dab66cf56448",
+      "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a",
+      "distance": 0.21324610710144043,
+      "similarity": 0.7867538928985596,
+      "metadata": {
+        "filename": "faa_risk_management_handbook.pdf",
+        "chunk_index": 0,
+        "token_count": 348,
+        "chunk_id": "60a969a02e78165181b4701efddeae51dc063f6cf861672c3798dab66cf56448",
+        "document_id": "faa_risk_management_faa_h_8083_2a",
+        "document_title": "Risk Management Handbook",
+        "printed_page": "iii",
+        "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a",
+        "pdf_page": 5,
+        "has_visual_content": true
+      },
+      "original_rank": 7,
+      "cosine_similarity": 0.7867538928985596,
+      "reranker_score": -1.7881733179092407,
+      "reranked_rank": 2,
+      "source_id": "S2"
+    },
+    {
+      "text": "Having the certificates, ratings, endorsements, or other designations required for the operation.\nR\nResidual risk. The remaining risk after system safety efforts have been fully employed. It is not necessarily the same as acceptable\nrisk. Residual risk is the sum of acceptable risk and unidentified risk. This is the total risk passed on to the user.\nRisk. The future impact of a hazard that is not eliminated or controlled.\nRisk assessment. An approach to managing uncertainty. Risk assessment is a quantitative value assigned to a task, action, or\nevent.\nRisk assessment matrix. A tool used to see the relationship between risk likelihood and risk severity to determine an overall level\nof risk, measured as low, medium, serious, or high.\nRisk likelihood. The probability of encountering risk categorized as probable, occasional, remote, or improbable.\nRisk management. The part of the decision-making process which relies on situational awareness, problem recognition, and\ngood judgment to reduce risks associated with each flight.\nRisk mitigation. The process of reducing risk likelihood and severity to lower levels.\nRisk severity. The magnitude of consequences of risk categorized as catastrophic, critical, marginal, or negligible.\nRoot cause. The underlying reason that leads the pilot or aircraft toward the probable cause of an accident.\nS\nSafety management system (SMS). The application of special technical and managerial skills to the systematic, forward-looking\nidentification and control of hazards throughout the life cycle of a project, program, or activity.",
+      "document_title": "Risk Management Handbook",
+      "pdf_page": 75,
+      "printed_page": "G-3",
+      "chunk_id": "5bb0f21e9c4f2a2d059bcd2a4e8b506152a66eeb95ba28fa9338957aecf058f1",
+      "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a",
+      "distance": 0.2134891152381897,
+      "similarity": 0.7865108847618103,
+      "metadata": {
+        "chunk_index": 1,
+        "document_id": "faa_risk_management_faa_h_8083_2a",
+        "has_visual_content": false,
+        "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a",
+        "document_title": "Risk Management Handbook",
+        "filename": "faa_risk_management_handbook.pdf",
+        "chunk_id": "5bb0f21e9c4f2a2d059bcd2a4e8b506152a66eeb95ba28fa9338957aecf058f1",
+        "pdf_page": 75,
+        "printed_page": "G-3",
+        "token_count": 350
+      },
+      "original_rank": 8,
+      "cosine_similarity": 0.7865108847618103,
+      "reranker_score": -2.867922782897949,
+      "reranked_rank": 3,
+      "source_id": "S3"
+    }
+  ],
+  "citations": [],
+  "invalid_citations": [],
+  "citation_validation_status": "no_citations",
+  "generation_parameters": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 512,
+    "top_p": 0.9
+  },
+  "generation_latency_ms": 3243.673624994699,
+  "prompt_eval_count": 1016,
+  "eval_count": 59,
+  "done_reason": "stop",
+  "context_estimate": {
+    "estimated_prompt_tokens": 2359,
+    "prompt_budget": 3584,
+    "method": "karakter/2 + 128; yaklaşık, Llama token sayısı değildir",
+    "exact": false
+  },
+  "total_latency_ms": 21305.099334014812,
+  "metrics": [
+    {
+      "stage": "retrieval",
+      "before": {
+        "system": {
+          "time": 175138.245321833,
+          "page_size": 16384,
+          "swapins": 696818,
+          "swapouts": 1529559,
+          "free_percent": 49
+        },
+        "parent_peak_rss_bytes": 54083584,
+        "ollama_loaded_models": []
+      },
+      "after": {
+        "system": {
+          "time": 175143.369829791,
+          "page_size": 16384,
+          "swapins": 696826,
+          "swapouts": 1529559,
+          "free_percent": 42
+        },
+        "parent_peak_rss_bytes": 54673408,
+        "ollama_loaded_models": []
+      },
+      "elapsed_seconds": 5.116063749999739,
+      "worker_exit_code": 0,
+      "worker_seconds": 4.55861116599408,
+      "worker_memory_before": {
+        "rss_peak_bytes": 16744448,
+        "mps_tensor_bytes": 0,
+        "mps_driver_bytes": 458752
+      },
+      "worker_memory_after": {
+        "rss_peak_bytes": 1084293120,
+        "mps_tensor_bytes": 472442368,
+        "mps_driver_bytes": 1108033536
+      }
+    },
+    {
+      "stage": "reranking",
+      "before": {
+        "system": {
+          "time": 175146.436121625,
+          "page_size": 16384,
+          "swapins": 696826,
+          "swapouts": 1529559,
+          "free_percent": 48
+        },
+        "parent_peak_rss_bytes": 54673408,
+        "ollama_loaded_models": []
+      },
+      "after": {
+        "system": {
+          "time": 175149.952471708,
+          "page_size": 16384,
+          "swapins": 696830,
+          "swapouts": 1529559,
+          "free_percent": 49
+        },
+        "parent_peak_rss_bytes": 54673408,
+        "ollama_loaded_models": []
+      },
+      "elapsed_seconds": 3.515158459020313,
+      "worker_exit_code": 0,
+      "worker_seconds": 2.9761974590073805,
+      "worker_memory_before": {
+        "rss_peak_bytes": 16957440,
+        "mps_tensor_bytes": 0,
+        "mps_driver_bytes": 458752
+      },
+      "worker_memory_after": {
+        "rss_peak_bytes": 1066074112,
+        "mps_tensor_bytes": 0,
+        "mps_driver_bytes": 458752
+      }
+    },
+    {
+      "stage": "generation",
+      "before": {
+        "system": {
+          "time": 175153.0237605,
+          "page_size": 16384,
+          "swapins": 696850,
+          "swapouts": 1529559,
+          "free_percent": 50
+        },
+        "parent_peak_rss_bytes": 54673408,
+        "ollama_loaded_models": []
+      },
+      "after": {
+        "system": {
+          "time": 175156.476104458,
+          "page_size": 16384,
+          "swapins": 696982,
+          "swapouts": 1529559,
+          "free_percent": 46
+        },
+        "parent_peak_rss_bytes": 54673408,
+        "ollama_loaded_models": []
+      },
+      "elapsed_seconds": 3.4466029169852845,
+      "worker_exit_code": 0,
+      "worker_seconds": 3.3560027919884305,
+      "worker_memory_before": {
+        "rss_peak_bytes": 16695296,
+        "mps": "not loaded"
+      },
+      "worker_memory_after": {
+        "rss_peak_bytes": 53248000,
+        "mps": "Ollama ayrı süreçte"
+      }
+    }
+  ],
+  "notice": "Bağlam kaynakları, model atıflarıyla aynı değildir; kimlik eşleşmesi anlamsal doğruluk garantisi değildir."
+}

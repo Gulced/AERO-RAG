@@ -43,3 +43,13 @@ Bir sorgu için `rel` insan/uzman tarafından doğrulanmış ilgili parçalar k�
 - **Batch size:** Bir model çağrısında birlikte işlenen örnek sayısıdır. Küçük batch genellikle tepe bellek gereksinimini düşürür ama toplam süreyi artırabilir; bu modelde henüz ölçülmedi.
 - **MPS:** PyTorch'un Apple Metal Performance Shaders üzerinden GPU kullanan aygıt arka ucudur. MPS kullanılabilirliği her model ve işlemin uyumlu olduğunu garanti etmez.
 - **RSS / MPS allocated / driver allocated:** Sırasıyla süreçte yerleşik bellek, PyTorch'un aktif MPS tensör tahsisi ve sürücünün ayırdığı MPS bellek göstergeleridir. Birbirine körlemesine eklenmezler.
+
+## Sıralı çalıştırma ve deney güvenilirliği
+
+- **Sequential Model Execution:** İşlemin embedding/getirim, reranking ve üretim aşamalarının aynı anda değil sırayla yürütülmesidir. Her model aşamasının worker'ı bittiğinde ilgili süreç ve belleği işletim sistemine bırakılır. Modelle birlikte farklı süreçte çalışan Ollama'nın ömrü ayrıca yönetilir.
+- **Process isolation:** Her modelin ayrı işletim sistemi sürecinde çalışması; süreçler arası JSON aktarımıyla metin ve metadata korunur. Süreç kapanışı, Python nesnelerini aynı süreçte silmekten daha kesin bir yaşam döngüsü sınırı sağlar. Hata izolasyonu tam güvenlik veya sıfır bellek kullanımı demek değildir.
+- **Birleşik bellek/RAM:** Apple Silicon CPU ve GPU'nun eriştiği fiziksel bellek havuzudur. **RSS** bir süreçte yerleşik bellek ölçüsü, **MPS allocation** GPU tahsis göstergesi, **swap** diskteki bellek sayfalarıdır. Bunlar paylaşımları ve farklı kapsamları nedeniyle doğrudan toplanmaz.
+- **Oracle Context:** Gerçek retrieval yerine soruyla ilgili olduğu önceden belirlenmiş metinle aynı üretimi denemektir. İnsan kontrolü bekleyen kaynaklar provisional'dır; üretim uygulamasının gerçek kullanıcı modu veya kusursuz ground truth değildir.
+- **Retrieval/generation ayrımı:** İlgili bağlam retrieval'da yok ama Oracle'da yanıt iyiyse retrieval olası dar boğazdır. Doğru bağlamla bile cevap hatalıysa generation sorunu olabilir. Tek örnek nedensel kesinlik veya kapsamlı doğruluk ölçüsü sağlamaz.
+- **Checkpoint/resume:** Her tamamlanan sonucu atomik kaydetme ve yeniden çalıştırmada deney kimliği, soru, model, mod, ayarlar ile biten işleri atlama. Kesintide tamamlanan cevaplar korunur; devam etme otomatik doğruluk kontrolü değildir.
+- **Bellek–süre dengesi:** Model worker'larının ayrı süreçlerde sırayla yüklenmesi eşzamanlı yerleşik model miktarını azaltabilir, fakat her sorguda başlatma ve ağırlık yükleme maliyeti ekler. Toplam sistem kullanımında net azalma ancak karşılaştırılabilir uçtan uca ölçümlerle gösterilebilir.

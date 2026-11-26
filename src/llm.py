@@ -8,9 +8,10 @@ class OllamaConnectionError(RuntimeError): pass
 class ContextLimitError(ValueError): pass
 
 class OllamaLLM:
-    def __init__(self, model=LLM_MODEL, host=OLLAMA_HOST, parameters=None, client=None):
+    def __init__(self, model=LLM_MODEL, host=OLLAMA_HOST, parameters=None, client=None, keep_alive=None):
         self.model=model; self.parameters=dict(GENERATION_PARAMETERS if parameters is None else parameters)
         self.client=client or ollama.Client(host=host)
+        self.keep_alive=keep_alive
     def estimate_context(self,messages):
         # Heuristic, NOT Llama's tokenizer: conservative character estimate plus chat overhead.
         chars=sum(len(x['content']) for x in messages)
@@ -26,6 +27,7 @@ class OllamaLLM:
         try:
             kwargs={'model':self.model,'messages':messages,'options':self.parameters,'stream':False}
             if output_schema is not None: kwargs['format']=output_schema
+            if self.keep_alive is not None: kwargs['keep_alive']=self.keep_alive
             response=self.client.chat(**kwargs)
         except (httpx.ConnectError,httpx.TimeoutException,ConnectionError) as exc:
             raise OllamaConnectionError('Ollama yerel servisine bağlanılamadı; uygulamanın çalıştığını ve 127.0.0.1:11434 adresini kontrol edin.') from exc

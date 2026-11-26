@@ -20,3 +20,9 @@
 ## Küçük reranker — gerçek ön test
 
 MiniLM 117.641.089 parametre; batch 1, CPU/MPS ayrı süreçler. Yedi önceden kaydedilmiş aday listesinde tehlike/risk için AC 17 tanımları 2→1, RMH 77 dizini 1→10. Bu iyi bir örnek; bağımsız insan etiketlemesi olmadan genel kalite iddiası değil. BGE hiç yüklenmedi, çalışamayacağı kanıtlanmadı. 30 saniye boyunca swap-in ve swap-out ayrı ölçüldü; küçük model testleri sonrasında Llama aşamasında sürdürülen yüksek swap nedeniyle kalan yanıtlar durduruldu. Sıcaklık, batch, RSS ve MPS tahsislerinin anlamı teknik sözlüktedir.
+
+## Sıralı yürütme ve Oracle Context
+
+Embedding → süreçten çıkış → MiniLM → süreçten çıkış → Ollama (`keep_alive=0`) sıralaması, aynı anda yerleşik modelleri azaltmak için tasarlandı. Önceki MiniLM örneğinde tehlike/risk için AC 17 tanımları 2→1 ve RMH 77 dizini 1→10 yükseldi. Türkçe mMARCO'nun yayımlanan eğitim dili listesinde yoktur; gözlem kapsamlı kalite ölçüsü değildir.
+
+Oracle, retrieval yerine önceden seçilmiş (insan kontrolü bekleyen) ilgili parçayı Llama'ya verir; son kullanıcı modu değildir. SMS dört bileşen sorusunda standart RAG yanlış liste, reranked ve Oracle aynı dört İngilizce bileşeni verdi. Tehlike/risk sorusunda Oracle'da doğru kaynak verilmesine karşın Türkçe ve anlatım sorunları sürdü. Bunlar küçük gözlemler; atıflar da doğrulanmadı. Checkpoint sayesinde biten sorular tekrar yük/üretim yapmadan atlanabilir.

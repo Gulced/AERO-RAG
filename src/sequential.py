@@ -1,0 +1,81 @@
+"""Modelleri ardışık worker süreçlerinde çalıştırır; bellek baskısını izler."""
+import json,os,resource,subprocess,sys,threading,time
+from .config import ROOT,LLM_MODEL,GENERATION_PARAMETERS
+from .reranker import memory_snapshot,ensure_memory_safe,MemorySafetyError
+from .prompts import baseline_messages,rag_messages,INSUFFICIENT
+from .citations import validate_citations
+
+class WorkerError(RuntimeError): pass
+
+def snapshot():
+    result={'system':memory_snapshot(),'parent_peak_rss_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
+    try:
+        import ollama
+        result['ollama_loaded_models']=[x.model for x in ollama.Client().ps().models]
+    except Exception as exc: result['ollama_error']=str(exc)
+    return result
+
+def run_worker(request,timeout=300):
+    ensure_memory_safe(); before=snapshot(); start=time.perf_counter()
+    proc=subprocess.Popen([sys.executable,'-m','src.sequential_worker'],cwd=ROOT,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+    stopped=threading.Event(); reason=[]
+    def monitor():
+        previous=None; high=low=0
+        while not stopped.wait(2):
+            try:
+                current=memory_snapshot()
+                if previous and current:
+                    dt=max(current['time']-previous['time'],.001)
+                    rate=(max(0,current['swapins']-previous['swapins'])+max(0,current['swapouts']-previous['swapouts']))*current['page_size']/dt
+                    high=high+1 if rate>=4*1024**2 else 0; low=low+1 if current['free_percent']<20 else 0
+                    if high>=2 or low>=2:
+                        reason.append(f'Sürekli bellek baskısı: yüksek swap {high}, düşük bellek {low}'); proc.terminate(); return
+                previous=current
+            except Exception as exc:
+                reason.append('Bellek izlenemedi: '+str(exc)); proc.terminate(); return
+    thread=threading.Thread(target=monitor,daemon=True); thread.start()
+    try:
+        out,err=proc.communicate(json.dumps(request,ensure_ascii=False),timeout=timeout)
+    except subprocess.TimeoutExpired:
+        proc.terminate()
+        try: out,err=proc.communicate(timeout=10)
+        except subprocess.TimeoutExpired: proc.kill(); out,err=proc.communicate()
+        raise WorkerError(f"{request['stage']} worker zaman aşımına uğradı")
+    finally:
+        stopped.set(); thread.join(timeout=5)
+        if proc.poll() is None: proc.terminate(); proc.wait(timeout=10)
+    after=snapshot()
+    metrics={'stage':request['stage'],'before':before,'after':after,'elapsed_seconds':time.perf_counter()-start,'worker_exit_code':proc.returncode}
+    if reason: raise WorkerError(reason[0])
+    try: data=json.loads(out)
+    except json.JSONDecodeError as exc: raise WorkerError(f"{request['stage']} geçersiz çıktı: {err[-500:]}") from exc
+    if proc.returncode or 'error' in data: raise WorkerError(f"{request['stage']} hatası: {data.get('error',err[-500:])}")
+    metrics.update({k:data[k] for k in ('worker_seconds','worker_memory_before','worker_memory_after')})
+    return data['result'],metrics
+
+class SequentialEngine:
+    def answer(self,question,mode,oracle_sources=None):
+        if not question.strip(): raise ValueError('Soru boş olamaz')
+        if mode not in ('baseline','rag','reranked_rag','oracle'): raise ValueError('Geçersiz mod')
+        start=time.perf_counter(); metrics=[]; retrieved=[]; selected=[]
+        if mode in ('rag','reranked_rag'):
+            retrieved,m=run_worker({'stage':'retrieval','question':question}); metrics.append(m)
+            ordered=retrieved
+            if mode=='reranked_rag':
+                ordered,m=run_worker({'stage':'reranking','question':question,'candidates':retrieved}); metrics.append(m)
+            selected=[dict(x,source_id=f'S{i+1}') for i,x in enumerate(ordered[:3])]
+        elif mode=='oracle':
+            if not oracle_sources: raise ValueError('Oracle kaynakları yok')
+            selected=[dict(x,source_id=f'S{i+1}') for i,x in enumerate(oracle_sources[:3])]
+        if mode!='baseline' and not selected:
+            return {'question':question,'mode':mode,'answer':INSUFFICIENT,'model':LLM_MODEL,'selected_chunks':[],'retrieved_chunks':retrieved,'citations':[],'invalid_citations':[],'citation_validation_status':'no_retrieval_results','generation_parameters':dict(GENERATION_PARAMETERS),'metrics':metrics,'total_latency_ms':(time.perf_counter()-start)*1000}
+        messages=baseline_messages(question) if mode=='baseline' else rag_messages(question,selected)
+        try: response,m=run_worker({'stage':'generation','messages':messages}); metrics.append(m)
+        except BaseException:
+            try:
+                import ollama
+                ollama.Client().generate(model=LLM_MODEL,keep_alive=0)
+            except Exception: pass
+            raise
+        cites,invalid,status=([],[],'not_applicable') if mode=='baseline' else validate_citations(response['answer'],selected)
+        return {'question':question,'mode':mode,'model':LLM_MODEL,'answer':response['answer'],'retrieved_chunks':retrieved,'selected_chunks':selected,'citations':cites,'invalid_citations':invalid,'citation_validation_status':status,'generation_parameters':dict(GENERATION_PARAMETERS),'generation_latency_ms':response['latency_ms'],'prompt_eval_count':response['prompt_eval_count'],'eval_count':response['eval_count'],'done_reason':response['done_reason'],'context_estimate':response['context_estimate'],'total_latency_ms':(time.perf_counter()-start)*1000,'metrics':metrics,'notice':'Bağlam kaynakları, model atıflarıyla aynı değildir; kimlik eşleşmesi anlamsal doğruluk garantisi değildir.' if mode!='baseline' else 'Doküman destekli değildir.'}

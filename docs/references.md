@@ -11,3 +11,6 @@
 - [Ollama structured outputs ve JSON Schema](https://docs.ollama.com/capabilities/structured-outputs)
 - [Ollama üretim parametreleri](https://docs.ollama.com/modelfile#parameter)
 - [Pydantic model doğrulama](https://docs.pydantic.dev/latest/concepts/models/)
+- [BAAI BGE reranker v2 M3 model kartı, lisans ve Sentence Transformers örneği](https://huggingface.co/BAAI/bge-reranker-v2-m3)
+- [BGE model dosyaları ve boyutları](https://huggingface.co/BAAI/bge-reranker-v2-m3/tree/main)
+- [Sentence Transformers CrossEncoder referansı](https://sbert.net/docs/package_reference/cross_encoder/model.html)

@@ -1,0 +1,23 @@
+{
+  "status": "not_run_high_swap",
+  "reason": "Kullanıcının ciddi swap kullanımı durumunda durma talimatı; model indirilmedi ve yüklenmedi.",
+  "model": "BAAI/bge-reranker-v2-m3",
+  "license": "Apache-2.0",
+  "model_load_seconds": null,
+  "rerank_seconds": null,
+  "downloaded_model_bytes": null,
+  "remote_safetensors_size_bytes_approx": 2270000000,
+  "parameters": "Resmî model sayfasında yuvarlanmış 0,6 milyar; kesin sayı yerelde ölçülmedi.",
+  "mps_built": true,
+  "mps_available": true,
+  "mps_measurement_note": "Model yüklenmeden Python süreci: current_allocated=0, driver_allocated=458752 bayt; model bellek tüketimi değildir.",
+  "mps_current_allocated_bytes_before": 0,
+  "mps_driver_allocated_bytes_before": 458752,
+  "python_peak_rss_bytes_before": 214007808,
+  "system_swap_used_mib_initial": 11120.62,
+  "system_swap_used_mib_after_ollama_unloaded": 7835.56,
+  "system_memory_free_percent_after_ollama_unloaded": 63,
+  "ollama_models_loaded_after": 0,
+  "batch_size_planned": 2,
+  "note": "Swap sistem genelinde mevcut kullanılan alandır; anlık swap hızı değildir. Python RSS yalnızca bu küçük ölçüm işlemine aittir."
+}

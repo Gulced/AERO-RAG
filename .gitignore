@@ -36,3 +36,11 @@ results/*
 !results/reranker_smoke_test.json
 !results/retrieval_comparison.csv
 !results/reranker_performance.json
+*.bin
+*.ckpt
+*.token
+*.secret
+id_rsa*
+id_ed25519*
+.aws/
+.ssh/

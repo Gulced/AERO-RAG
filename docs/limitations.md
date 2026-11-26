@@ -12,3 +12,6 @@
 - Yapılandırılmış çıkışta da sözdizimi bozuk, kesilmiş veya şemaya aykırı çıktı görüldü. Hatta şemaya uyan bir `text` alanı yalnızca soruyu tekrarlayabilir; `limitations` alanında da desteksiz iddia üretilebilir. Kimliklerin varlığı bu sorunları çözmez.
 - Yapılandırılmış deneyde tekrar ölçümü basit beş sözcüklü dizi tekrarı taramasıdır; kısa ortak teknik ifadeleri de sayabilir, anlamsal tekrarları kaçırabilir. Dil gözlemleri otomatik işaretlerdir, insan değerlendirmesi değildir.
 - B/C/D aynı eski retrieval parçalarıyla test edildi; getirim sonuçları bağımsız olarak yeniden iyileştirilmedi. A önceki çalışmadan gelir, bu yüzden zamanlama eş zamanlı bir ölçüm değildir.
+- BGE modeli sistemdeki yüksek swap nedeniyle indirilmedi veya çalıştırılmadı. Reranker sıralaması, hız, gerçek bellek tüketimi ve reranked RAG cevapları henüz bilinmiyor. Mock sonuçları gerçek model başarısı değildir.
+- İlk 10 adaydan sonra yapılan reranking ilgili belgeyi bulamazsa erişim başarısızlığını çözmez; başka dil, eksik OCR, dizin/görsel ve kesilmiş bağlam sonucu etkileyebilir. Modelin ham skoru olasılık değildir.
+- `relevance_draft.json` etiketleri sayfa düzeyinde, provisional ve eksiktir; insan gözden geçirmesi yapılmadı. Mevcut taslakla metrik veya güvenilir recall üretilmedi.

@@ -1,0 +1,8 @@
+{
+  "status": "not_run_high_swap",
+  "results": [],
+  "model_loaded": false,
+  "reason": "Kullanıcının ciddi swap kullanımı durumunda durma talimatı; model indirilmedi ve yüklenmedi.",
+  "previous_baseline": "results/retrieval_comparison.csv; method A_prior_record",
+  "metrics": null
+}

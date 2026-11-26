@@ -4,12 +4,16 @@ from .llm import OllamaConnectionError,ContextLimitError
 
 def main():
     parser=argparse.ArgumentParser(description='AERO-RAG terminal arayüzü')
-    parser.add_argument('--mode',required=True,choices=['baseline','rag','compare'])
+    parser.add_argument('--mode',required=True,choices=['baseline','rag','reranked_rag','compare'])
+    parser.add_argument('--include-reranker',action='store_true',help='compare modunda üçüncü yöntemi de çalıştır')
     parser.add_argument('--question',required=True)
     parser.add_argument('--structured',action='store_true',help='JSON Schema ile yapılandırılmış deneysel çıktı')
     args=parser.parse_args(); engine=AnswerEngine()
     try:
         modes=['baseline','rag'] if args.mode=='compare' else [args.mode]
+        if args.include_reranker:
+            if args.mode!='compare': raise ValueError('--include-reranker yalnızca compare ile kullanılır')
+            modes.append('reranked_rag')
         results=[engine.answer_structured(args.question,mode) if args.structured else engine.answer(args.question,mode).to_dict() for mode in modes]
         print(json.dumps(results if args.mode=='compare' else results[0],ensure_ascii=False,indent=2))
     except (OllamaConnectionError,ContextLimitError,ValueError,RuntimeError) as exc:

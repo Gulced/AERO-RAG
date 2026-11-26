@@ -16,3 +16,21 @@
 - **repeat_penalty:** Daha önce üretilmiş tokenları yeniden seçmeyi cezalandıran üretim ayarıdır. Tekrarı azaltabilir ama cevabın doğruluğunu garanti etmez.
 - **Yazılım testi / LLM doğruluk testi:** Yazılım testi beklenen biçim, hataların ele alınması ve veri akışını denetler; LLM doğruluk testi ise cevap iddialarını kaynaklara karşı bağımsız ve alan uzmanlığıyla değerlendirir. Biri diğerinin yerine geçmez.
 - **Kaynak kimliği / anlamsal kaynak doğrulama:** İlki verilen S kodunun gönderilen parça listesine ve metadata'ya bağlanıp bağlanmadığını; ikincisi kaynak metninin ilgili iddiayı gerçekten destekleyip desteklemediğini inceler. Bu projede ikincisi otomatik uygulanmıyor.
+
+## Retrieval ve reranking
+
+- **Bi-Encoder:** Sorguyu ve her belge parçasını ayrı ayrı vektörleştirir. Belge vektörleri önceden hesaplanabilir; sorgu anında yakın vektörler hızlıca aranır. Çok dilli E5 bu rolü üstlenir.
+- **Cross-Encoder / reranker:** Sorgu ve aday parçayı birlikte işler, çift için bir sıralama skoru üretir. Daha ayrıntılı eşleşme sağlayabilir; her aday için ek hesaplama gerekir ve ilk aşamada bulunmayan belgeyi geri getiremez.
+- **Cosine similarity / reranker skoru:** Birincisi iki embedding vektörünün açısal benzerliğidir; ikincisi CrossEncoder'ın öğrendiği ham çift skorudur. Ölçekleri farklıdır, doğrudan karşılaştırılamaz ve güven/başarı yüzdesi değildir.
+
+## Etiket gerektiren metrikler
+
+Bir sorgu için `rel` insan/uzman tarafından doğrulanmış ilgili parçalar kümesi olsun; k burada 3 veya 10'dur. Etiketler 0 ilgisiz, 1 kısmen, 2 doğrudan ilgili; ikili metriklerde 1 ve 2 ilgili kabul edilir.
+
+- **Hit Rate@3:** İlk 3'te en az bir ilgili öğe varsa 1, yoksa 0; çok sorguda ortalaması alınır.
+- **Precision@3:** İlk 3'teki ilgili öğe sayısı / 3.
+- **Recall@k:** İlk k'daki ilgili öğe sayısı / tüm ilgili öğe sayısı. Tüm ilgili küme bilinmiyorsa güvenilir tam-küme recall hesaplanamaz.
+- **MRR@10:** İlk 10'daki ilk ilgili öğenin sıra numarasının tersi; yoksa 0. Birden çok sorguda ortalama alınır.
+- **nDCG@10:** `DCG = Σ(2^etiket−1)/log2(sıra+1)` değerinin ideal sıralama DCG'sine oranı. Eksik yargılar ideal sıralamayı sınırlar.
+
+`evaluation/evaluate_retrieval.py` ilk 10 için etiket eksikse metrik hesaplamaz; tam ilgili küme bildirilmediyse recall değerlerini boş bırakır. `evaluation/relevance_draft.json` yalnızca doğrulanabilir başlangıç referanslarıdır; insan kontrolünden geçmemiş ve tam ilgililik kümesi değildir.

@@ -14,6 +14,7 @@ class GenerationResult:
     invalid_citations: list[str] = field(default_factory=list)
     citation_validation_status: str = 'not_applicable'
     retrieval_latency_ms: float = 0.0
+    reranking_latency_ms: float = 0.0
     generation_latency_ms: float = 0.0
     total_latency_ms: float = 0.0
     prompt_eval_count: int | None = None

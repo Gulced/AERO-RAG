@@ -15,3 +15,9 @@ Basılı sayfa numaraları yalnızca sayfa kenarında açıkça ve tekil olarak 
 ## Üretim katmanı
 
 `rag.py`, baseline için retrieval açmadan doğrudan `llm.py` adaptörünü çağırır; RAG için `retriever.py` üzerinden 10 aday getirir, ilk üçünü `prompts.py` ile güvenilmeyen JSON verisi olarak Ollama'ya gönderir. `citations.py` çıktıdaki `[S…]` kimliklerini seçilmiş parçaların metadata kayıtlarıyla eşleştirir; anlamsal doğrulama yapmaz. `schemas.py` ölçümleri ve kaynakları, `cli.py` terminal kullanımını sağlar. `AnswerEngine` adaptör ve retrieval bağımlılıklarını dışarıdan alabilir; gelecekteki yeniden sıralama veya doğrulama katmanları için modülerdir. Kesin Llama token sayımı bulunmadığından bağlam kontrolü yalnızca yaklaşık bir ön kontroldür; [sınırlılıklara](limitations.md) bakın.
+
+## İsteğe bağlı reranking (gerçek model testi bekliyor)
+
+`RankedRetriever`, mevcut retriever'dan ilk 10 adayı bir kez alır; `BGEReranker` aynı adayların soru–parça çiftlerini skorlar ve kararlı şekilde sıralar. İlk üç kaynak mevcut RAG promptuna gider. Orijinal sıra, yeni sıra, cosine benzerliği ve ham reranker skoru saklanır. `compare` eski iki modu korur; `--include-reranker` üçüncüyü ekler. Structured seçeneği iki RAG modunda da aynıdır. Bellek koruması macOS'ta kullanılan swap 4 GiB veya daha fazlaysa, ölçülemiyorsa ya da yükleme sırasında bellek biterse işi durdurur. Bu eşik muhafazakâr bir proje kararıdır; anlık bellek baskısı ölçümü değildir.
+
+Yalnızca mock tabanlı sıralama ve hata testleri çalıştı. BGE ağırlıkları indirilmedi, model hiç yüklenmedi, gerçek RAG karşılaştırması yapılmadı. `results/retrieval_comparison.csv` yalnızca önceki deneyde kaydedilen A sırasını ve B'nin çalışmadığını belirtir.

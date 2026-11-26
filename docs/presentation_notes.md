@@ -8,3 +8,7 @@
 ## Structured Output geliştirme deneyi
 
 İlk serbest metin RAG testinde 0/7 yanıt geçerli kaynak kimliği içeriyordu. Aynı yedi geliştirme sorusunda B (eski prompt + şema) 4/7, C (kısa prompt + şema) ve D (C + tekrar cezası) 2/7 şema geçerli, seçilen kimlikli yanıt üretti. Ancak bu yanıtların bazıları iddia yerine soruyu tekrar etti; sayılar **doğru kaynaklı cevap sayısı değildir**. Bunlar daha önce görülmüş geliştirme sorularıdır, bağımsız test değildir. Doğru cevabı ve iddia–kaynak uyumunu elle değerlendirmek gerekir. Sonraki aşamalarda yeni, bağımsız sorularla değerlendirme planlanabilir.
+
+## Reranker aşaması: beklemede
+
+Önceki gerçek E5 sıralamasında tehlike/risk sorusu için RMH fiziksel 77. sayfa dizini birinci, AC 120-92D fiziksel 17. sayfadaki tanımlar ikinciydi. Henüz BGE ile yeniden sıralanmadı: yüksek swap nedeniyle model yükleme durduruldu. Sonraki sıralama veya bir iyileşme iddiası ölçülmüş değildir. MPS donanım desteği bulundu ancak model çalışması doğrulanmadı.

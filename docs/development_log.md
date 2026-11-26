@@ -27,3 +27,7 @@ Düşük bellek parametreleri, CPU/batch 1 retrieval worker yönlendirmesi ve ar
 ## Context Budget Management araştırması
 
 Ollama sunucu ve CLI 0.40.18, Python istemcisi 0.6.3 olarak incelendi. Model yüklenmeden yerel chat şablonu görüntülendi. Saf bütçe planlayıcısı ve varsayılan kapalı HTTP adaptörü eklendi; sahte sayaç ve HTTP taşıyıcı ile test edildi. Resmî Llama tokenizer erişimi ve şablon eşdeğerliği yok; planlayıcı gerçek düşük bellek üretim yoluna bağlanmadı ve mod kapalı tutuldu. Gerçek model testi yapılmadı.
+
+## Secure AI prototipi
+
+86M çok dilli tabanı nedeniyle aday seçildi. Hugging Face erişimi ve yerel ağırlıklar yok; model yüklenmedi. İsteğe bağlı doğrudan/dolaylı tarama worker entegrasyonu ve fail-closed karar altyapısı eklendi. Gerçek güvenlik deneyi tamamlanmadı; mock testleri gerçek ölçüm değildir.

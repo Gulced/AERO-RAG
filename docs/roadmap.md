@@ -24,3 +24,7 @@ Parametreler ve CPU worker yönlendirmesi mock testlerle hazırlandı. Tam token
 ## Bağlam bütçesi: açık doğrulamalar
 
 Meta erişim/lisans koşullarının kullanıcı tarafından değerlendirilmesi, uygun tokenizer dosyaları ve yerel Ollama şablonunun token eşdeğerliğinin doğrulanması; `truncate=false` ve `shift=false` davranışının kontrollü gerçek sınır testleri; ardından planlayıcı ve HTTP adaptörünün üretim akışına bağlanması gereklidir. Bu eksiklikler normal modu engellemez.
+
+## Prompt Guard doğrulaması
+
+Kullanıcı resmî 86M sayfasında erişim ve lisans koşullarını değerlendirip hesabına erişim alırsa, uygun bellek koşullarında yalnız bu model indirilebilir. Model eşleştirmesi, uzun metin kapsamı ve Türkçe/İngilizce provisional gelişim kümesi üzerinde gerçek değerlendirme ayrı yapılmalıdır. Bağımsız insan etiketli test ve eşik kalibrasyonu gereklidir.

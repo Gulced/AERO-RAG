@@ -34,3 +34,7 @@
 ## Düşük bellek modu sınırı
 
 Düşük bellek seçeneği henüz inference yapmaz. Kesin Llama token sayımı ve sunucunun kesme davranışı doğrulanmadığından, tahmini bayt kontrolü geçilse bile worker başlamadan işlem durdurulur. Bu bilinçli bir eksikliktir; kaynak bütünlüğü doğrulanmadan özellik tamamlanmış sayılmamalıdır. Performans veya bellek tasarrufu ölçülmedi.
+
+## Prompt Guard sınırlamaları
+
+Model erişimi ve gerçek inference doğrulanmadı; Türkçe resmî değerlendirme dilleri arasında değil. Eşikler kalibre edilmemiştir. Parça sınırları ve uyarlanabilir saldırılar tespit kaybına neden olabilir. Sınıflandırma skoru güvenlik garantisi, kaynak doğrulaması veya cevap doğruluğu değildir. Geliştirme kümesi sentetik ve provisional etiketlidir.

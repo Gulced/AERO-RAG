@@ -12,7 +12,10 @@ def worker_memory():
 
 def execute(request):
     kind=request['stage']; start=time.perf_counter(); before=worker_memory() if kind!='generation' else {'rss_peak_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'mps':'not loaded'}
-    if kind=='retrieval':
+    if kind=='security':
+        from .security.worker import execute as security_execute
+        result=security_execute(request)
+    elif kind=='retrieval':
         from .retriever import Retriever
         if request.get('low_memory'):
             from .embeddings import Embedder

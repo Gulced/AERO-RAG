@@ -62,3 +62,7 @@ id_ed25519*
 !results/ui_test_status.json
 
 !results/low_memory_diagnostic_2026-11-26.json
+
+!results/prompt_guard_smoke_test.json
+!results/prompt_guard_evaluation.json
+!results/prompt_guard_performance.json

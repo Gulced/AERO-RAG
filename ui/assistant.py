@@ -75,6 +75,7 @@ def render_result(item):
 def render():
     section_label('YEREL MODEL / KAYNAKLI ARAŞTIRMA');st.title('Yapay Zekâ Asistanı');st.caption('Sorunuzu yazın; yanıt ve kaynak parçalarını birlikte inceleyin.')
     st.info('Yanıtlar yerelde üretilir. Kaynak kimliği doğrulaması, cevap doğruluğunu veya kaynak uyumunu garanti etmez.')
+    st.caption('Prompt Guard kapalıysa araştırma modu korumasızdır; skor cevap doğruluğunu göstermez.')
     st.caption('Düşük Bellek Modunda kesin bağlam kontrolü henüz doğrulanmadı; güvenlik için cevap üretimi kapalıdır.')
     with st.form('question_form'):
         mode_label=st.selectbox('Çalışma modu',list(MODES),index=1)
@@ -84,9 +85,11 @@ def render():
         with a: st.selectbox('Dil modeli',[LLM_MODEL],help='Varsayılan yerel model.')
         with b: structured=st.checkbox('Deneysel Structured Output',help='JSON şemasını kullanır; kaliteyi garanti etmez.')
         st.checkbox('Llama 3.1 8B · bellek riski nedeniyle devre dışı',disabled=True,help='Önceki kısa denemede yüksek swap-out görüldü.')
+        security_enabled=st.checkbox('Prompt Guard 2 ile korumalı mod',help='Model yerelde yoksa sorgu durur; gerçek model henüz doğrulanmadı.')
         low_memory=st.checkbox('Düşük Bellek Modu',help='3B, 2048 context, 256 çıktı tokeni; embedding ve reranker CPU, batch 1. Henüz gerçek modelle doğrulanmadı.')
         submitted=st.form_submit_button('Soruyu çalıştır',type='primary',width='stretch')
     if submitted:
+        st.session_state.pop('security_status',None)
         question=question.strip() or (example if example != EXAMPLES[0] else '')
         if not question: st.error('Lütfen bir soru girin.')
         else:
@@ -94,7 +97,10 @@ def render():
             completed_this_run=0
             try:
                 with query_lock():
-                    engine=SequentialEngine(model=LLM_MODEL,low_memory=True) if low_memory else SequentialEngine(model=LLM_MODEL)
+                    kwargs={'model':LLM_MODEL}
+                    if low_memory: kwargs['low_memory']=True
+                    if security_enabled: kwargs['security_enabled']=True
+                    engine=SequentialEngine(**kwargs)
                     for mode in modes:
                         with st.status(f'{mode}: işlem hazırlanıyor',expanded=True) as status:
                             def progress(event):
@@ -102,6 +108,7 @@ def render():
                             result=engine.answer(question,mode,structured=structured,progress=progress)
                             if completed_this_run==0:
                                 st.session_state['last_question']=question;st.session_state['last_results']=[]
+                            st.session_state['security_status']={'decision':'ALLOW','items':result.get('security_results',[])} if security_enabled else {'decision':'DISABLED'}
                             # Keep display data only; do not retain models, all candidates or telemetry samples.
                             display_result={k:v for k,v in result.items() if k not in ('retrieved_chunks','ollama_loaded_samples','metrics')}
                             st.session_state['last_results'].append(display_result)
@@ -109,7 +116,22 @@ def render():
                             status.update(label=f'{mode}: tamamlandı',state='complete',expanded=False)
                         if result.get('memory_alert'):
                             st.warning('Bellek koruması nedeniyle kalan karşılaştırma adımları durduruldu.');break
-            except Exception as exc: st.error(error_message(exc))
+            except Exception as exc:
+                from src.security.schemas import SecurityStop
+                if isinstance(exc,SecurityStop):
+                    st.session_state['security_status']=exc.result
+                    st.error('Güvenlik kontrolü üretimi durdurdu: '+str(exc))
+                else: st.error(error_message(exc))
+    st.markdown('#### Yapay zekâ güvenliği')
+    st.caption('Prompt Guard etkin: '+('Evet' if security_enabled else 'Hayır · korumasız araştırma modu'))
+    from huggingface_hub import try_to_load_from_cache
+    from src.security.prompt_guard import MODEL as GUARD_MODEL
+    cached=try_to_load_from_cache(GUARD_MODEL,'model.safetensors')
+    st.caption('Model ağırlıkları: '+('Önbellekte görünüyor; çalışma doğrulanmadı' if isinstance(cached,str) else 'Yerelde doğrulanamadı'))
+    if security_enabled and st.session_state.get('security_status'):
+        st.json(st.session_state['security_status'])
+    elif security_enabled: st.info('Kullanıcı sorusu ve kaynaklar henüz taranmadı.')
+    else: st.info('DISABLED · Bu modda soru ve kaynaklar taranmaz.')
     if st.session_state.get('last_results'):
         st.divider();st.caption('SON SORU');st.subheader(st.session_state.get('last_question',''))
         for result in st.session_state['last_results']:

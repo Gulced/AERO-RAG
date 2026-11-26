@@ -56,3 +56,7 @@ Llama 3.1 8B Instruct Temmuz 2024 model ailesinin 8B metin modelidir; Llama 3.2 
 Streamlit, mevcut Python backend'inin ek frontend paketi gerektirmeden etkileşimli araştırma arayüzü olarak kullanılmasını sağlar. Kullanıcı etkileşimlerinde betiğin yeniden çalışması ve oturuma ait `session_state`, bitmiş sonuçların saklanması için dikkate alındı; model nesneleri oturum durumunda tutulmaz. FastAPI gibi bir HTTP API ve ayrı web istemcisi daha bağımsız bir istemci mimarisi sunabilir; ek servis ve arayüz geliştirme maliyeti bu prototipin kapsamına alınmadı. Streamlit yalnızca localhost üzerinde sunulur.
 
 Varsayılan Llama 3.2 3B ve Sequential Model Execution seçildi: retrieval ve reranker ayrı çalışan süreçlerde kullanılır; LLM isteğinde `keep_alive=0` ile belleğin uzun süre tutulması azaltılmaya çalışılır. Bellek ve swap denetimleri korunur; tek seferde bir ağır sorgu için yerel kilit kullanılır. 8B, önceki swap olayı nedeniyle arayüzde devre dışıdır. Structured Output deneysel seçenektir, doğruluk iddiası değildir.
+
+## Prompt Guard seçimi
+
+86M, 22M'nin çok dilli ön eğitimi bulunmaması nedeniyle Türkçe/İngilizce prototip için aday seçildi; Türkçe performansı doğrulanmış değildir. CPU üzerinde ayrı worker ve sıralı yürütme bellek çakışmasını azaltmayı hedefler; 22M daha küçük alternatif olarak araştırılabilir. Fail-closed korumalı mod model yokluğunda yanıtsız kalma pahasına sessiz korumasız devamı önler.

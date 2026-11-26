@@ -1,0 +1,26 @@
+# Prompt Guard 2: araştırma ve prototip
+
+## Modeller ve karar
+
+| Özellik | 22M | 86M |
+|---|---|---|
+| Resmî yaklaşık backbone parametre sayısı | 22 milyon | 86 milyon |
+| Taban | DeBERTa-v3-xsmall | çok dilli mDeBERTa-v3 |
+| Ağırlık dosyası kesin boyutu ve tam parametre sayısı | Erişim kısıtı nedeniyle doğrulanamadı | Erişim kısıtı nedeniyle doğrulanamadı |
+| Pencere | 512 token | 512 token |
+| Sınıflar | BENIGN / MALICIOUS | BENIGN / MALICIOUS |
+| Test edilen diller | İngilizce, Fransızca, Almanca, Hintçe, İtalyanca, Portekizce, İspanyolca, Tayca | Aynı diller |
+
+Meta, küçük modelin çok dilli ön eğitimi olmadığını ve çok dilli performans farkını belirtir. Türkçe resmî değerlendirme dilleri arasında değildir; Türkçede ikisinin güvenilirliği doğrulanmamıştır. Çok dilli tabanı nedeniyle 86M aday seçilmiştir; Meta'nın çok dilli benchmark sonucu Türkçeye veya AERO-RAG'a genellenemez. Model kartında kesin sayı yerine yaklaşık backbone büyüklükleri yer alır; dosya boyutları erişim sağlanmadan uydurulmamıştır. [Resmî model kartı](https://raw.githubusercontent.com/meta-llama/PurpleLlama/main/Llama-Prompt-Guard-2/86M/MODEL_CARD.md).
+
+Llama 4 Community License ve kabul edilebilir kullanım koşulları uygulanır. Model sayfası Hugging Face oturumu, Meta koşullarının incelenmesi/kabulü ve erişim formu gerektirir. Gerekli kişisel bilgileri ve lisansı kullanıcı ilgili [resmî model sayfasında](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M) kendisi değerlendirir; token paylaşılmamalıdır. Yerelde Hugging Face oturum belirteci ve model config önbelleği tespit edilmedi. Erişim kontrolü için uzak sunucuya proje içeriği gönderilmedi. Mevcut paketler Transformers 5.24.1, torch 2.15.0, huggingface_hub 2.4.0; gerçek ağırlıkla uyumluluk sınanmadı.
+
+Model iki sınıflı logit üretir; worker, yapılandırmadaki resmî `id2label` eşleştirmesini okur ve BENIGN/MALICIOUS dışında durur. Softmax MALICIOUS skoru sistemin güvenliği veya cevabın doğruluğu değildir. Meta kartında evrensel önerilen karar eşiği doğrulanmadı. Uygulamadaki 0.5 inceleme ve 0.8 engelleme eşikleri geçici ve yapılandırılabilir mühendislik tercihleridir; kalibrasyon yapılmamıştır.
+
+## İş akışı ve sınırlar
+
+İsteğe bağlı korumalı modda soru retrieval öncesi, seçilen kaynaklar üretim öncesi ayrı kısa ömürlü worker ile taranır. 512 token aşan metinler token düzeyinde tüm içeriği kapsayan pencerelerde değerlendirilir, en yüksek MALICIOUS skoru kullanılır. Pencere sınırına bölünmüş saldırılar kaçabilir; sınıflandırıcı güvenlik garantisi vermez. Worker ağırlıkları yalnız yerel önbellekten okur, CPU kullanır, ana süreçte model saklamaz. Mevcut bellek denetimi korunur. Başka Ollama modeli bellekteyse yükleme yapılmaz.
+
+ALLOW, BLOCK, REVIEW, ERROR, UNAVAILABLE ve DISABLED uygulama kararlarıdır; model sınıfları değildir. Korumalı modda yalnız ALLOW devam edebilir; hata veya eksik tarama güvenli sayılmaz. Araştırma modunda özellik açıkça kapalıdır ve korumasız olduğu belirtilir. Model şu anda indirilmiş veya gerçek taramayla doğrulanmış değildir. Geliştirme veri kümesi sentetiktir ve etiketleri provisional; bağımsız nihai test değildir.
+
+[PurpleLlama](https://github.com/meta-llama/PurpleLlama) araç ailesidir. [LlamaFirewall](https://github.com/meta-llama/PurpleLlama/tree/main/LlamaFirewall), çeşitli risklere yönelik tarayıcıları kullanan daha geniş bir güvenlik çerçevesidir; bu projede kurulu değildir. Prompt Guard cevapların doğruluğunu veya halüsinasyonu doğrulamaz.

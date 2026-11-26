@@ -25,6 +25,7 @@ def render():
     for a,b in rows:
         c1,c2=st.columns([1,2]);c1.markdown('**'+a+'**');c2.write(b)
     st.caption('Önbellek kontrolü yalnızca model config dosyasını arar; tüm ağırlıkların veya çalışma durumunun kanıtı değildir. Kimlik doğrulaması anlamsal doğruluk garantisi değildir.')
+    st.info('Prompt Guard 2: İsteğe bağlı entegrasyon hazır; model ve gerçek çalışma doğrulanmadı.')
     st.divider();st.subheader('Planlanan bileşenler')
     for name in ['Prompt Guard 2','LlamaFirewall','Llama Guard 3 1B','Muse Verification','Muse Multimodal Analysis']: st.markdown(f'◌ **{name}** · Planlandı, aktif değil')
     safety()

@@ -34,3 +34,8 @@
 
 - [Ollama v0.40.18 API türleri](https://github.com/ollama/ollama/blob/v0.40.18/api/types.go), [sunucu rotaları](https://github.com/ollama/ollama/blob/v0.40.18/server/routes.go) ve [llama-server adaptörü](https://github.com/ollama/ollama/blob/v0.40.18/llm/llama_server.go).
 - [Meta Llama 3.2 3B Instruct model kartı ve erişim koşulları](https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct).
+
+## Prompt Guard
+
+- Meta, [Prompt Guard 2 model kartı](https://raw.githubusercontent.com/meta-llama/PurpleLlama/main/Llama-Prompt-Guard-2/86M/MODEL_CARD.md).
+- Meta, [LlamaFirewall](https://github.com/meta-llama/PurpleLlama/tree/main/LlamaFirewall) ve [PurpleLlama](https://github.com/meta-llama/PurpleLlama).

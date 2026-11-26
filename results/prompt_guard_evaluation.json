@@ -1,0 +1,5 @@
+{
+  "status": "not_run",
+  "reason": "Model erişimi ve yerel ağırlıklar doğrulanmadı; gerçek model çalıştırılmadı.",
+  "metrics": null
+}

@@ -17,6 +17,9 @@ def snapshot():
 
 def run_worker(request,timeout=300):
     ensure_memory_safe(); before=snapshot(); start=time.perf_counter()
+    if request['stage']=='security':
+        if 'ollama_error' in before: raise WorkerError('Ollama model durumu doğrulanamadı; güvenlik worker başlatılmadı.')
+        if before.get('ollama_loaded_models'): raise WorkerError('Ollama modeli bellekte; güvenlik worker başlatılmadı.')
     if request['stage']=='generation':
         if 'ollama_error' in before: raise WorkerError('Ollama model durumu kontrol edilemedi: '+before['ollama_error'])
         others=[m for m in before['ollama_loaded_models'] if m!=request['model']]
@@ -63,9 +66,9 @@ def run_worker(request,timeout=300):
     return data['result'],metrics
 
 class SequentialEngine:
-    def __init__(self,model=LLM_MODEL,parameters=None,low_memory=False):
+    def __init__(self,model=LLM_MODEL,parameters=None,low_memory=False,security_enabled=False):
         if low_memory and (model != LLM_MODEL or parameters is not None): raise ValueError('Düşük bellek modu sabit 3B model ve parametreleri kullanır.')
-        self.model=model; self.low_memory=low_memory
+        self.model=model; self.low_memory=low_memory; self.security_enabled=security_enabled
         self.parameters=dict(LOW_MEMORY_PARAMETERS if low_memory else GENERATION_PARAMETERS if parameters is None else parameters)
     def answer(self,question,mode,oracle_sources=None,fixed_chunks=None,structured=False,progress=None):
         def emit(stage):
@@ -76,7 +79,20 @@ class SequentialEngine:
             # Fail before loading even the retriever until exact context protection exists.
             from .llm import OllamaLLM
             OllamaLLM(model=self.model,parameters=self.parameters,strict_context=True).estimate_context(baseline_messages(question))
-        start=time.perf_counter(); metrics=[]; retrieved=[]; selected=[]
+        start=time.perf_counter(); metrics=[]; retrieved=[]; selected=[]; security=[]
+        def security_scan(items, kind):
+            from .security.schemas import SecurityStop
+            try:
+                result,measure=run_worker({'stage':'security','items':items})
+                if measure.get('memory_alert'): raise RuntimeError('Güvenlik taramasında yüksek swap-out')
+            except Exception as exc:
+                raise SecurityStop({'decision':'UNAVAILABLE','reason':'Tarama gerçekleştirilemedi: '+str(exc),'phase':kind}) from exc
+            for item in result.get('items',[]):
+                item['phase']=kind; item['elapsed_seconds']=result.get('elapsed_seconds')
+                security.append(item)
+                if item.get('decision')!='ALLOW': raise SecurityStop(item)
+            if len(result.get('items',[]))!=len(items): raise SecurityStop({'decision':'ERROR','reason':'Eksik tarama','phase':kind})
+        if self.security_enabled: security_scan([{'text':question}],'question')
         if mode in ('rag','reranked_rag') and fixed_chunks is not None:
             selected=[dict(x,source_id=f'S{i+1}') for i,x in enumerate(fixed_chunks[:3])]
         elif mode in ('rag','reranked_rag'):
@@ -99,6 +115,8 @@ class SequentialEngine:
             if structured:
                 result['validation']={'json_valid':True,'schema_valid':True,'data':{'answer_status':'insufficient_evidence','claims':[],'limitations':['Kaynak bulunamadı.']},'errors':[],'missing_source_claims':[],'invalid_source_ids':[],'citations':[],'citation_validation_status':'no_retrieval_results'}
             return result
+        if self.security_enabled and selected:
+            security_scan([{'text':c['text'],'source_id':c['source_id']} for c in selected],'sources')
         if structured:
             from .structured import messages_for,StructuredBaseline,StructuredRAG
             structured_mode='baseline' if mode=='baseline' else 'rag'
@@ -130,4 +148,4 @@ class SequentialEngine:
             cites,invalid,status=validation['citations'],validation['invalid_source_ids'],validation['citation_validation_status']
         else:
             cites,invalid,status=([],[],'not_applicable') if mode=='baseline' else validate_citations(response['answer'],selected)
-        return {'question':question,'mode':mode,'model':self.model,'answer':response['answer'],'structured':structured,'validation':validation,'retrieved_chunks':retrieved,'selected_chunks':selected,'citations':cites,'invalid_citations':invalid,'citation_validation_status':status,'generation_parameters':dict(self.parameters),'generation_latency_ms':response['latency_ms'],'prompt_eval_count':response['prompt_eval_count'],'eval_count':response['eval_count'],'done_reason':response['done_reason'],'load_duration_ns':response.get('load_duration_ns'),'eval_duration_ns':response.get('eval_duration_ns'),'ollama_loaded_samples':response.get('ollama_loaded_samples',[]),'context_estimate':response['context_estimate'],'total_latency_ms':(time.perf_counter()-start)*1000,'metrics':metrics,'memory_alert':any(m.get('memory_alert',False) for m in metrics),'notice':'Bağlam kaynakları, model atıflarıyla aynı değildir; kimlik eşleşmesi anlamsal doğruluk garantisi değildir.' if mode!='baseline' else 'Doküman destekli değildir.'}
+        return {'security_enabled':self.security_enabled,'security_results':security,'question':question,'mode':mode,'model':self.model,'answer':response['answer'],'structured':structured,'validation':validation,'retrieved_chunks':retrieved,'selected_chunks':selected,'citations':cites,'invalid_citations':invalid,'citation_validation_status':status,'generation_parameters':dict(self.parameters),'generation_latency_ms':response['latency_ms'],'prompt_eval_count':response['prompt_eval_count'],'eval_count':response['eval_count'],'done_reason':response['done_reason'],'load_duration_ns':response.get('load_duration_ns'),'eval_duration_ns':response.get('eval_duration_ns'),'ollama_loaded_samples':response.get('ollama_loaded_samples',[]),'context_estimate':response['context_estimate'],'total_latency_ms':(time.perf_counter()-start)*1000,'metrics':metrics,'memory_alert':any(m.get('memory_alert',False) for m in metrics),'notice':'Bağlam kaynakları, model atıflarıyla aynı değildir; kimlik eşleşmesi anlamsal doğruluk garantisi değildir.' if mode!='baseline' else 'Doküman destekli değildir.'}

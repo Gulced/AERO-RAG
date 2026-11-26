@@ -57,3 +57,7 @@ Bu entegrasyonlar kurulu değildir. Sınırlar: açık etkinleştirme, ayrı son
 `src/ollama_context_api.py`, doğrulanmış yetenek verilmediğinde hiçbir istek göndermeyen ve `truncate=false`, `shift=false`, `keep_alive=0` göndermek için tasarlanmış HTTP adaptörüdür. Sunucu davranışı gerçek modelle doğrulanmadığından adaptör uygulamanın üretim yolunda kullanılmaz. 0.40.18 sunucu ve CLI, Python ollama 0.6.3 ölçüldü. Sürüm etiketli Ollama kodu alanları ve sunucu yollarını tanımlar; istemcinin `chat` imzasında bu alanlar yoktur. Alanların HTTP 200 ile kabul edilmesi tek başına uygulandığının kanıtı değildir.
 
 Yerel `ollama show llama3.2:3b --modelfile` ile Go chat şablonu görüldü. Meta Llama 3.2 tokenizer dosyaları yerel Hugging Face önbelleğinde bulunmadı; resmî model deposu erişim/lisans koşulu ister. Tokenizer/şablon uyumu ve özel tokenlerin Ollama ile eşdeğerliği doğrulanmalıdır; E5 tokenizer kullanılmamalıdır.
+
+## Prompt Guard prototipi
+
+`SequentialEngine(security_enabled=True)`, retrieval öncesinde soruyu ve üretim öncesinde seçili kaynakları ayrı `security` worker aracılığıyla kontrol eder. Yalnız ALLOW devam edebilir. Bellek koruması ve yerel model kontrolü vardır; mevcut model ağırlıkları yoksa UNAVAILABLE döner. Varsayılan araştırma modu DISABLED'dır. Gerçek model sınaması henüz yapılmamıştır; ayrıntılar [prompt_guard.md](prompt_guard.md) içindedir.

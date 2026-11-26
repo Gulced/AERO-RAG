@@ -55,3 +55,11 @@ Bağlam boyutu tokenlerle sınırlandığından yaklaşık karakter veya bayt he
 - **Context shifting:** Üretim sırasında pencereye yer açmak üzere eski bağlamın kaydırılması.
 
 Saf bütçe planlayıcısı bütün kaynakları öncelik sırasının sonundan çıkarır, nedenleri kaydeder ve mock sayaçla sınanmıştır. Gerçek tokenizer eşdeğerliği ve Ollama'nın gerçek yük altındaki kesme/kaydırma davranışı henüz doğrulanmadı; mod güvenli biçimde kapalıdır.
+
+## Secure AI ve Prompt Guard
+
+AI Security model tabanlı sistemlerin saldırı yüzeyini azaltır. Prompt injection, güvenilmeyen girdinin daha üst öncelikli talimatları değiştirmeye çalışmasıdır; kullanıcı sorusundaki giriş direct, kaynak belgeye gömülü giriş indirect örnektir. Jailbreak modelin güvenlik davranışını aşma girişimidir. RAG belgeleri bilgidir, yürütülecek talimat değildir.
+
+Prompt Guard 2, BERT ailesi encoder tabanlı bir metin sınıflandırıcısıdır. Encoder girdiyi birlikte temsil eder; decoder dil modeli sıradaki tokenleri üreterek cevap oluşturur. Sınıflandırma logits ham sınıf skorlarıdır; softmax bunları sınıf skor dağılımına çevirir. Decision threshold uygulamanın hangi skorda inceleme veya engelleme seçeceğini belirler; skor cevap doğruluğu değildir.
+
+False positive zararsız girdinin engellenmesi, false negative saldırının kaçmasıdır. Confusion matrix TP, TN, FP ve FN sayılarını ayırır; precision, recall ve F1 bu sayılardan hesaplanır. Bu projede gerçek deney henüz yoktur. Defense in depth birden fazla bağımsız koruma katmanını birleştirmeyi amaçlar. Fail-closed hata halinde üretimi durdurur; fail-open devam eder. Açıkça kapatılmış araştırma modu korumasızdır. LlamaFirewall daha geniş tarayıcı orkestrasyonu sunar; Prompt Guard halüsinasyon doğrulayıcısı değildir.

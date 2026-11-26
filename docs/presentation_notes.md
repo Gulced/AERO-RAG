@@ -91,3 +91,7 @@ Kaynak kimliğinin geçerli olması iddianın desteklendiği anlamına gelmez. N
 ## NLI gerçek ilk deneme
 
 Natural Language Inference, premise (kaynak öncül) ve hypothesis (atomik iddia) arasındaki entailment, contradiction veya neutral ilişkisini sınıflandırır; semantic grounding iddiayı kanıta bağlama işlemidir. MNLI İngilizce, XNLI çok dilli NLI değerlendirmeleridir; cross-lingual inference kaynak ile iddianın farklı dillerde olmasıdır. Reranker ilgililik sıralar, NLI anlam ilişkisini tahmin eder; ikisi de halüsinasyonu kesin saptamaz. Yerel daha küçük NLI, Muse API maliyetini ve büyük yerel model ihtiyacını azaltma amacıyla seçildi. Üç örnekli testte neutral yüksek skorla yanlış contradiction çıktı; Türkçe güvenilirlik henüz ölçülmedi.
+
+## Model güveni ve değerlendirme
+
+Model confidence sınıf skorudur; probability calibration bu skorların gerçek veri üzerindeki gözlenen sıklıklarla uyumunu ölçer. Cross-lingual NLI farklı dillerde kaynak ve iddia karşılaştırır; semantic entailment kaynağın iddiayı desteklemesi demektir. Contradiction çelişki, insufficient evidence ise eldeki kaynağın karar için yetersiz olmasıdır. Yüksek skor yanlışlığı dışlamaz: ilk Türkçe neutral örneği 0,976 skorla yanlış contradiction tahmin edildi. Yanlışlar değerlendirmede korunur ve hata analizi için önemlidir; model kararı insan doğrulaması değildir. Yeni 24 örnekli deneme sınıflandırma nedeniyle değil aktif swap güvenliği nedeniyle tamamlanmadı.

@@ -31,3 +31,10 @@ def test_nli_ui_manual_claim_without_model(monkeypatch):
     next(x for x in app.button if x.label=='Yerel NLI ile denetle').click().run()
     assert not app.exception and any('INSUFFICIENT_EVIDENCE' in str(x.value) for x in app.markdown)
     assert any('Yalnız bağlam kaynağı' in x.value for x in app.caption)
+
+def test_multiclass_metrics_and_undefined_precision():
+    from evaluation.nli_review import scores
+    r=scores(['entailment','neutral','contradiction'],['entailment','contradiction','contradiction'])
+    assert r['confusion_matrix']['neutral']['contradiction']==1
+    assert r['per_class']['neutral']['precision'] is None and r['per_class']['neutral']['recall']==0
+    assert r['accuracy']==pytest.approx(2/3)

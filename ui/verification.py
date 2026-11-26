@@ -36,7 +36,8 @@ def render_nli_panel(question,item,index):
     from src.verification.nli_verifier import MODEL,validate_claim
     sources=item.get('selected_chunks',[])
     with st.expander('Yerel NLI ile iddia denetimi · isteğe bağlı'):
-        st.caption(f'Model: {MODEL} · skor sınıflandırma skorudur, doğruluk yüzdesi değildir. Atıfsız cevap atıflı hâle gelmez.')
+        st.caption(f'Model: {MODEL} · sonuçlar yalnız model tahminidir; skor kalibre edilmiş doğruluk olasılığı değildir. Atıfsız cevap atıflı hâle gelmez.')
+        st.caption('Entailment: model destek tespit etti · Contradiction: model olası çelişki tespit etti · Neutral: model desteği yetersiz buldu. Kaynakta bilgi bulunmaması iddianın yanlış olduğu anlamına gelmez.')
         if not sources: st.info('Kaynak parçası bulunmadı; doğrulama yapılamaz.');return
         validation=item.get('validation') or {};parsed=validation.get('data') or {}
         claims=[c.get('text','') for c in parsed.get('claims',[]) if isinstance(c,dict) and c.get('text')] if isinstance(parsed,dict) else []
@@ -69,4 +70,4 @@ def render_nli_panel(question,item,index):
                 st.caption(f"Kaynak {c['source_id']} · Fiziksel PDF: {c['pdf_page']} · Basılı: {c.get('printed_page') or 'belirlenmedi'} · {'Model atfı' if c['source_id'] in cited else 'Yalnız bağlam kaynağı'}")
                 st.write(f"NLI: {r['nli_label']} · skor: {r['score']:.4f} · karar: {r['decision']} · süre: {r['elapsed_seconds']:.2f} sn")
             st.info(summarize_sources(row['results'])['reason'])
-            st.warning('Çapraz dil ve çoklu kaynak çelişkileri için insan incelemesi gerekir; bu sonuç bilimsel doğruluk garantisi değildir.')
+            st.warning('Çelişkili, belirsiz veya yüksek riskli sonuçları insan incelemesine yönlendirin. NLI tahmini bağımsız insan doğrulaması veya doğruluk garantisi değildir; cevap değiştirilmez.')

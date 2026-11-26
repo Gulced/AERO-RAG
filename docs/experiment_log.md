@@ -332,3 +332,7 @@ Model tek başına, CPU batch 1 ve mevcut bellek korumasıyla denendi. Dört ör
 ## NLI smoke
 
 Üç Türkçe iddia–İngilizce FAA kaynağından entailment ve contradiction beklendiği gibi, neutral ise 0,976 skorla yanlış contradiction çıktı. 24 örnekli provisional gelişim ve geçmiş RAG/Oracle değerlendirmeleri koşullu başarı sağlanmadığından not_run. Yerel model ve performans kayıtları `results/nli_*.json` içindedir.
+
+## NLI değerlendirme devamı
+
+Önceki neutral yanlışının deney durdurma nedeni olarak kullanılması yanlıştı. 24 örneğin tümü için yeni gerçek CPU worker denendi; mevcut bellek izleyicisi iki ardışık yüksek toplam swap hareketi gördü ve worker'ı sonlandırdı. Tamamlanmış tahmin veya metrik yoktur. Teknik durdurma kaydı `results/nli_development_review_0bc95b9.json`, önceki yanıtlardan doğrulanmamış 12 iddia seçimi `results/nli_saved_answer_selection_0bc95b9.json` içindedir. İlk smoke kaydı değiştirilmedi.

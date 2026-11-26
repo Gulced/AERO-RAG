@@ -52,3 +52,7 @@ Manuel dış değerlendirme altyapısı vardır; otomatik doğrulayıcı yoktur.
 ## Yerel NLI doğrulaması
 
 Neutral yanlış sınıflandırmasının nedenleri ve atomik iddia–kaynak yönü insan tarafından incelenmeli; ardından onaylı, bağımsız etiketli çapraz dil kümesiyle değerlendirilmelidir. Önceki RAG/Oracle iddialarının güvenilir karşılaştırması ve eşik kalibrasyonu bekliyor.
+
+## NLI deneyinin yeniden çalıştırılması
+
+Yanlış sınıflandırmalar çalışma durdurma koşulu değildir. Gerçek 24 örnekli deneme bellek korumasında durduruldu; uygun bellek koşullarında tekrar değerlendirme ve ayrı hazırlanmış önceki RAG/Oracle iddialarının NLI analizi bekliyor.

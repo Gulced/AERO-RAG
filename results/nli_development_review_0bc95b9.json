@@ -1,0 +1,5 @@
+{
+  "status": "stopped_or_failed",
+  "reason": "Sürekli bellek baskısı: yüksek swap 2, düşük bellek 0",
+  "recorded_at": "2026-11-26T20:56:04.457801+03:00"
+}

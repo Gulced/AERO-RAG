@@ -69,3 +69,7 @@ Korumalı modda soru ve seçilmiş kaynaklar ayrı .venv-security sürecinde JSO
 ## Prompt Guard ve LlamaFirewall gerçek köprüsü
 
 Korumalı modda Regex ve HiddenASCII sonuçları ayrı kaydedilir. Ardından ayrı CPU worker gerçek Prompt Guard sonucunu üretir; LlamaFirewall `aero_guard_result` custom scanner sonucu doğrular ve kararları eşler. Kullanıcı/kaynak aşamasında BLOCK veya REVIEW üretimi durdurur; hata veya uyuşmazlık ERROR ile durur. Güvenlik scannerları yalnız ALLOW ise sonraki aşama başlar. Model yalnız bir worker tarafından yüklenir. Dört gerçek inference kaydı custom scanner üzerinden doğrulandı; tam canlı RAG sorgusu bu aşamada sınanmadı.
+
+## Llama Guard içerik denetimi
+
+İsteğe bağlı sıralı içerik kontrolü kullanıcı saldırı taramasını izler, üretim sonrası atıf kontrolünden önce asistan cevabını denetler. Ayrı worker, yalnız yerel API, keep_alive=0, bellek koruması ve hata durumunda durma uygulanır. [Ayrıntılar](llama_guard.md).

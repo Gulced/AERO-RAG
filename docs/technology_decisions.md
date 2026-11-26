@@ -64,3 +64,7 @@ Varsayılan Llama 3.2 3B ve Sequential Model Execution seçildi: retrieval ve re
 ## Prompt Guard gerçek model seçimi
 
 Çok dilli taban nedeniyle seçilen 86M backbone, embeddinglerle 278.810.882 parametredir; yerel CPU ve ayrı worker kullanılır. Meta onayıyla model indirildi, 22M indirilmedi. İkili logit sırası Meta resmî yardımcı koduna dayanır. Eşikler provisional ve Türkçe yanlış negatifler nedeniyle güvenlik garantisi yoktur.
+
+## Llama Guard seçimi
+
+Yerel Ollama 1B Q8_0 seçimi mevcut sıralı API ile ayrı tam hassasiyetli ağırlık indirmeden uyum sağlar. Ayrı guard kontrolü isteğe bağlıdır; Prompt Guard saldırı kontrolünün yerine geçmez. Türkçe resmi destek listesinde değildir ve küçük testte yanlış negatif gözlendi.

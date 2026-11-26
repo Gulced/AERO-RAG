@@ -79,3 +79,7 @@ Framework scannerları rol ve politika çerçevesinde yönetir; Prompt Guard tek
 ## Gerçek Prompt Guard testi
 
 86M backbone, embedding dahil 278.810.882 toplam parametreyle aynı değildir. CPU modelin 1.115.268.200 bayt ağırlığı vardır. Dört örnek ve 20 sentetik provisional örnek üzerinde çalıştı; Türkçe 5 saldırıdan 2'si kaçtı, İngilizce 5 saldırı da saptandı. Bu bir nihai test değildir. 0,5 REVIEW, 0,8 BLOCK eşikleri geçicidir; REVIEW üretimi durdurur. Regex ve HiddenASCII yerel kurallar; Prompt Guard sınıflandırıcıdır. Gizli Unicode, görünmeyen karakterlerle saklanan girdilerdir. Çok katmanlı koruma hataları azaltmaya çalışır fakat mutlak güvenlik sağlamaz.
+
+## Llama Guard 3
+
+Content moderation kullanıcı veya asistan içeriğinin politika kategorilerini değerlendirmektir. Prompt Guard encoder saldırı niyeti, Guard decoder içerik kategorisi sınıflandırır; ikisi kaynak doğrulaması değildir. Q8_0 düşük hassasiyetli ağırlıktır. 1B etiketine karşı yerel araç 1.5B, Meta kartı budanmış model için 1.123M bildirir; kesin eşleştirme yapılmadı. Türkçe resmi destek listesinde yoktur ve örneklerden biri kaçırıldı. Sıralı worker bellek çakışmasını azaltır.

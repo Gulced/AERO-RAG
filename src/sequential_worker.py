@@ -11,8 +11,11 @@ def worker_memory():
     return value
 
 def execute(request):
-    kind=request['stage']; start=time.perf_counter(); before=worker_memory() if kind!='generation' else {'rss_peak_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'mps':'not loaded'}
-    if kind=='security':
+    kind=request['stage']; start=time.perf_counter(); before=worker_memory() if kind not in ('generation','content_guard') else {'rss_peak_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'mps':'not loaded'}
+    if kind=='content_guard':
+        from .security.llama_guard import classify
+        result=classify(request['question'],request.get('answer'))
+    elif kind=='security':
         from .security.worker import execute as security_execute
         result=security_execute(request)
     elif kind=='retrieval':
@@ -44,7 +47,7 @@ def execute(request):
         finally: stop.set();thread.join(timeout=3)
         result['ollama_loaded_samples']=samples
     else: raise ValueError('Bilinmeyen worker aşaması')
-    after=worker_memory() if kind!='generation' else {'rss_peak_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'mps':'Ollama ayrı süreçte'}
+    after=worker_memory() if kind not in ('generation','content_guard') else {'rss_peak_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'mps':'Ollama ayrı süreçte'}
     return {'result':result,'worker_seconds':time.perf_counter()-start,'worker_memory_before':before,'worker_memory_after':after}
 
 if __name__=='__main__':

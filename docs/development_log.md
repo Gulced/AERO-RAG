@@ -43,3 +43,7 @@ Yerel token bulundu; Prompt Guard 86M, Llama Guard 3 1B ve Llama 3.2 3B Instruct
 ## LlamaFirewall aşaması
 
 1.0.3 ayrı Python 3.13 ARM64 ortamına kuruldu, pip check başarılı; gerçek yerel Regex/HiddenASCII taramaları ve 43 hafif test geçti. Prompt Guard modeli çalıştırılmadı.
+
+## Llama Guard 3 1B
+
+Ollama Q8_0 kuruldu, beş gerçek smoke ve 10 provisional örnek değerlendirildi. 52 model yüklemeyen seçili test başarılı. Türkçe çıktı örneğinde yanlış negatif görüldü. Model son çağrılar sonrası boşaltıldı; ilk çağrıda sistem swap-out 706.871.296 bayttı.

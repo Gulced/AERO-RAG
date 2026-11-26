@@ -86,6 +86,7 @@ def render():
         with b: structured=st.checkbox('Deneysel Structured Output',help='JSON şemasını kullanır; kaliteyi garanti etmez.')
         st.checkbox('Llama 3.1 8B · bellek riski nedeniyle devre dışı',disabled=True,help='Önceki kısa denemede yüksek swap-out görüldü.')
         security_enabled=st.checkbox('Prompt Guard 2 ile korumalı mod',help='Model yerelde yoksa sorgu durur; küçük gerçek CPU testi yapılmıştır.')
+        content_guard_enabled=st.checkbox('Llama Guard ile girdi ve çıktı denetimi',help='İçerik güvenliğini denetler; doğruluğu veya kaynak uyumunu kanıtlamaz.')
         low_memory=st.checkbox('Düşük Bellek Modu',help='3B, 2048 context, 256 çıktı tokeni; embedding ve reranker CPU, batch 1. Henüz gerçek modelle doğrulanmadı.')
         submitted=st.form_submit_button('Soruyu çalıştır',type='primary',width='stretch')
     if submitted:
@@ -100,6 +101,7 @@ def render():
                     kwargs={'model':LLM_MODEL}
                     if low_memory: kwargs['low_memory']=True
                     if security_enabled: kwargs['security_enabled']=True
+                    if content_guard_enabled: kwargs['content_guard_enabled']=True
                     engine=SequentialEngine(**kwargs)
                     for mode in modes:
                         with st.status(f'{mode}: işlem hazırlanıyor',expanded=True) as status:
@@ -108,7 +110,7 @@ def render():
                             result=engine.answer(question,mode,structured=structured,progress=progress)
                             if completed_this_run==0:
                                 st.session_state['last_question']=question;st.session_state['last_results']=[]
-                            st.session_state['security_status']={'decision':'ALLOW','items':result.get('security_results',[])} if security_enabled else {'decision':'DISABLED'}
+                            st.session_state['security_status']={'decision':'ALLOW','items':result.get('security_results',[])} if (security_enabled or content_guard_enabled) else {'decision':'DISABLED'}
                             # Keep display data only; do not retain models, all candidates or telemetry samples.
                             display_result={k:v for k,v in result.items() if k not in ('retrieved_chunks','ollama_loaded_samples','metrics')}
                             st.session_state['last_results'].append(display_result)
@@ -126,14 +128,19 @@ def render():
     from src.security.firewall_adapter import PYTHON as FIREWALL_PYTHON
     st.caption('LlamaFirewall: '+('ayrı ortam mevcut · kurulum ve gerçek yerel test kaydı: 1.0.3' if FIREWALL_PYTHON.exists() else 'güvenlik ortamı bulunamadı')+' · korumalı modda soru ve kaynak taraması')
     st.caption('Prompt Guard 2: isteğe bağlı · dört örnekli gerçek CPU testi ve provisional geliştirme deneyi kaydedildi')
+    st.caption('RegexScanner: '+('Etkin' if security_enabled else 'DISABLED'))
+    st.caption('HiddenASCIIScanner: '+('Etkin' if security_enabled else 'DISABLED'))
+    st.caption('Prompt Guard 2: '+('Etkin' if security_enabled else 'DISABLED'))
+    st.caption('Llama Guard 3 1B girdi ve çıktı: '+('Etkin' if content_guard_enabled else 'DISABLED')+' · safe sonucu doğruluk garantisi değildir')
+    st.caption('Citation Validator: kaynak kimliği kontrolü; anlamsal doğruluk değildir.')
     st.caption('Prompt Guard etkin: '+('Evet' if security_enabled else 'Hayır · korumasız araştırma modu'))
     from huggingface_hub import try_to_load_from_cache
     from src.security.prompt_guard import MODEL as GUARD_MODEL, REVISION as GUARD_REVISION
     cached=try_to_load_from_cache(GUARD_MODEL,'model.safetensors',revision=GUARD_REVISION)
     st.caption('Model ağırlıkları: '+('Önbellekte görünüyor; çalışma doğrulanmadı' if isinstance(cached,str) else 'Yerelde doğrulanamadı'))
-    if security_enabled and st.session_state.get('security_status'):
+    if (security_enabled or content_guard_enabled) and st.session_state.get('security_status'):
         st.json(st.session_state['security_status'])
-    elif security_enabled: st.info('Kullanıcı sorusu ve kaynaklar henüz taranmadı.')
+    elif security_enabled or content_guard_enabled: st.info('Kullanıcı sorusu ve kaynaklar henüz taranmadı.')
     else: st.info('DISABLED · Bu modda soru ve kaynaklar taranmaz.')
     if st.session_state.get('last_results'):
         st.divider();st.caption('SON SORU');st.subheader(st.session_state.get('last_question',''))

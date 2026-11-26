@@ -11,4 +11,4 @@ class Decision(str,Enum):
 class SecurityStop(RuntimeError):
     def __init__(self, result):
         self.result=result
-        super().__init__(f"Prompt Guard {result['decision']}: {result.get('reason','')}")
+        super().__init__(f"Güvenlik denetimi {result['decision']}: {result.get('reason','')}")

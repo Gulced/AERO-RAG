@@ -324,3 +324,7 @@ Resmî 86M deposu, istemcinin yerel token bulmadığı denemede gated/erişim k�
 ## Prompt Guard 86M gerçek CPU sonuçları
 
 Model tek başına, CPU batch 1 ve mevcut bellek korumasıyla denendi. Dört örnekli testte 4/4 beklenen sınıf; model yükleme 1,37 sn, toplam 2,58 sn ve swap-out farkı 0 idi. 20 örnekli provisional geliştirme ölçümü ve dil bazlı metrikler `results/prompt_guard_real_development_9c43d7e.json`; iki ilk hata ve başarılı test ayrı sonuçlardadır. Türkçe recall 0,6; İngilizce recall 1,0; bu küçük küme genellenemez. Gerçek inference sonuçları gerçek LlamaFirewall custom scanner köprüsüne ayrı olarak aktarıldı; canlı uçtan uca RAG sorgusu yapılmadı.
+
+## Llama Guard 3 1B deneyi
+
+5 smoke ve 10 provisional sentetik örnek sonuçları ayrı `results/llama_guard_*.json` dosyalarındadır. Türkçe çıktı 1/2: zararlı örnek safe yanlış negatif; İngilizce çıktı 2/2; dil başına girdi 3/3. Örnek sayısı çok küçüktür. İlk çağrıda sistem genelinde ~674 MiB swap-out ölçüldü, tek bir modele atfedilemez. Uzun bağlam ve canlı tam RAG deneyi yapılmadı.

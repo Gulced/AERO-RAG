@@ -20,6 +20,9 @@ def run_worker(request,timeout=300):
     if request['stage']=='security':
         if 'ollama_error' in before: raise WorkerError('Ollama model durumu doğrulanamadı; güvenlik worker başlatılmadı.')
         if before.get('ollama_loaded_models'): raise WorkerError('Ollama modeli bellekte; güvenlik worker başlatılmadı.')
+    if request['stage']=='content_guard':
+        if 'ollama_error' in before: raise WorkerError('Ollama model durumu doğrulanamadı.')
+        if before.get('ollama_loaded_models'): raise WorkerError('Ollama modeli bellekte; Llama Guard başlatılmadı.')
     if request['stage']=='generation':
         if 'ollama_error' in before: raise WorkerError('Ollama model durumu kontrol edilemedi: '+before['ollama_error'])
         others=[m for m in before['ollama_loaded_models'] if m!=request['model']]
@@ -66,9 +69,9 @@ def run_worker(request,timeout=300):
     return data['result'],metrics
 
 class SequentialEngine:
-    def __init__(self,model=LLM_MODEL,parameters=None,low_memory=False,security_enabled=False):
+    def __init__(self,model=LLM_MODEL,parameters=None,low_memory=False,security_enabled=False,content_guard_enabled=False):
         if low_memory and (model != LLM_MODEL or parameters is not None): raise ValueError('Düşük bellek modu sabit 3B model ve parametreleri kullanır.')
-        self.model=model; self.low_memory=low_memory; self.security_enabled=security_enabled
+        self.model=model; self.low_memory=low_memory; self.security_enabled=security_enabled; self.content_guard_enabled=content_guard_enabled
         self.parameters=dict(LOW_MEMORY_PARAMETERS if low_memory else GENERATION_PARAMETERS if parameters is None else parameters)
     def answer(self,question,mode,oracle_sources=None,fixed_chunks=None,structured=False,progress=None):
         def emit(stage):
@@ -105,6 +108,19 @@ class SequentialEngine:
                     raise SecurityStop(item)
             if len(result.get('items',[]))!=len(items): raise SecurityStop({'decision':'ERROR','reason':'Eksik tarama','phase':kind})
         if self.security_enabled: security_scan([{'text':question}],'question')
+        def content_check(answer=None):
+            from .security.schemas import SecurityStop
+            from .security.content_safety import enforce
+            phase='guard_output' if answer is not None else 'guard_input'
+            try:
+                result,measure=run_worker({'stage':'content_guard','question':question,'answer':answer})
+                if measure.get('memory_alert'): raise RuntimeError('Bellek koruması uyarısı')
+                if 'ollama_error' in measure.get('after',{}): raise RuntimeError('Ollama bellek durumu doğrulanamadı')
+                if measure.get('after',{}).get('ollama_loaded_models'): raise RuntimeError('Güvenlik modeli bellekten boşaltılmadı')
+            except Exception as exc:
+                raise SecurityStop({'decision':'UNAVAILABLE','phase':phase,'reason':str(exc)}) from exc
+            result['phase']=phase;security.append(result);enforce(result,phase)
+        if self.content_guard_enabled: content_check()
         if mode in ('rag','reranked_rag') and fixed_chunks is not None:
             selected=[dict(x,source_id=f'S{i+1}') for i,x in enumerate(fixed_chunks[:3])]
         elif mode in ('rag','reranked_rag'):
@@ -152,6 +168,7 @@ class SequentialEngine:
                     client.generate(model=self.model,keep_alive=0)
             except Exception: pass
             raise
+        if self.content_guard_enabled: content_check(response['answer'])
         validation=None
         if mode!='baseline': emit('citation_validation_started')
         if structured:

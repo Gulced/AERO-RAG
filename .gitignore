@@ -84,3 +84,8 @@ id_ed25519*
 !results/prompt_guard_real_development_9c43d7e.json
 !results/prompt_guard_firewall_bridge_9c43d7e.json
 !results/prompt_guard_firewall_bridge_components.json
+
+!results/llama_guard_installation.json
+!results/llama_guard_smoke_test.json
+!results/llama_guard_evaluation.json
+!results/llama_guard_performance.json

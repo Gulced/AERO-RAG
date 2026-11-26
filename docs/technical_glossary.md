@@ -74,3 +74,7 @@ Bir sorgu için `rel` insan/uzman tarafından doğrulanmış ilgili parçalar k�
 ## Güvenlik testleri
 
 Backbone parametre sayısı yalnız ana mimariyi ifade edebilir; toplam sayı embedding ve sınıflandırıcı katmanlarını da kapsar. False negative saldırının kaçırılması, false positive zararsız girdinin durdurulmasıdır. REVIEW geçici eşiğe göre insan incelemesini gerektirir ve bu uygulamada üretimi durdurur. Unicode tag karakterleri gizli metin taşımada kullanılabilir; belirli tag aralığının tespiti tüm gizli karakterleri kapsamaz.
+
+## İçerik güvenliği
+
+Content moderation politika kapsamındaki içeriğin incelenmesidir; input moderation kullanıcı, output moderation asistan mesajına uygulanır. Quantization daha düşük hassasiyetle model ağırlığını temsil etmektir. Decoder tabanlı guard safe/unsafe üreterek karar verir; encoder Prompt Guard sınıf skoru üretir. Safe bilgi doğruluğu değildir.

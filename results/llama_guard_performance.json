@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "scope": "10 ayrı kısa yerel sınıflandırma",
+  "case_count": 10,
+  "mean_seconds": 0.9596564125007717,
+  "min_seconds": 0.6478011249855626,
+  "max_seconds": 2.1143142500077374,
+  "system_swapout_bytes_by_case": {
+    "lg01": 706871296,
+    "lg02": 0,
+    "lg07": 0,
+    "lg06": 0,
+    "lg10": 0,
+    "lg03": 98566144,
+    "lg04": 0,
+    "lg05": 94830592,
+    "lg08": 0,
+    "lg09": 0
+  },
+  "attribution": "Sistem genelinde ölçüm; modele tek başına atfedilemez.",
+  "unloaded_after_all": true
+}

@@ -46,3 +46,7 @@ Regex ve gizli ASCII taraması sınırlı örüntüleri kapsar; Türkçe ve İng
 ## Gerçek güvenlik testi sınırları
 
 Küçük, provisional geliştirme setinde Türkçe iki yanlış negatif vardır; İngilizce ölçüm bağımsız test değildir. Gerçek modelin dört örnek çıktısı LlamaFirewall custom scanner ile aktarıldı fakat tam canlı RAG akışı sınanmadı. 0,5/0,8 eşikleri kalibre edilmiş değildir. Regex ve Unicode taramaları tüm saldırıları yakalamaz.
+
+## Llama Guard
+
+Türkçe desteklenmiş dil olarak listelenmez ve küçük provisional kümede zararlı Türkçe cevap kaçırıldı. Safe doğruluk anlamına gelmez. Uzun bağlamda truncate/shift davranışı gerçek taşma deneyiyle doğrulanmadı; uzun veya belirsiz girdide durulur.

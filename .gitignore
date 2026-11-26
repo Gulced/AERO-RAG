@@ -44,3 +44,7 @@ id_rsa*
 id_ed25519*
 .aws/
 .ssh/
+!results/reranker_staged_real.json
+!results/reranker_real_comparison.csv
+!results/reranker_real_comparison.json
+!results/reranker_real_performance.json

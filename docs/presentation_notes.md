@@ -12,3 +12,7 @@
 ## Reranker aşaması: beklemede
 
 Önceki gerçek E5 sıralamasında tehlike/risk sorusu için RMH fiziksel 77. sayfa dizini birinci, AC 120-92D fiziksel 17. sayfadaki tanımlar ikinciydi. Henüz BGE ile yeniden sıralanmadı: yüksek swap nedeniyle model yükleme durduruldu. Sonraki sıralama veya bir iyileşme iddiası ölçülmüş değildir. MPS donanım desteği bulundu ancak model çalışması doğrulanmadı.
+
+## Bellek kontrolü — 26.11.2026
+
+16 GiB birleşik RAM; kullanılmış swap tek başına güncel yük değildir. İlk kısa `vm_stat` serisinde swap-out sıfırdı, fakat ayrı bir saniyelik model ön kontrolü 12,21 MiB/sn swap hareketi gördü ve muhafazakâr eşikte durdu. Model henüz denenmedi; ölçülmüş hız veya BGE kaynak sıralaması yok. MPS Apple GPU arka ucudur; batch 1 planlandı. Ayrıntı ve alternatif adaylar [bellek notunda](reranker_memory_2026-11-26.md).

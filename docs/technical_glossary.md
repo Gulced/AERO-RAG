@@ -34,3 +34,12 @@ Bir sorgu için `rel` insan/uzman tarafından doğrulanmış ilgili parçalar k�
 - **nDCG@10:** `DCG = Σ(2^etiket−1)/log2(sıra+1)` değerinin ideal sıralama DCG'sine oranı. Eksik yargılar ideal sıralamayı sınırlar.
 
 `evaluation/evaluate_retrieval.py` ilk 10 için etiket eksikse metrik hesaplamaz; tam ilgili küme bildirilmediyse recall değerlerini boş bırakır. `evaluation/relevance_draft.json` yalnızca doğrulanabilir başlangıç referanslarıdır; insan kontrolünden geçmemiş ve tam ilgililik kümesi değildir.
+
+## Bellek ve donanım terimleri
+
+- **Birleşik bellek:** Apple Silicon'da CPU ve GPU'nun eriştiği ortak fiziksel bellek; farklı süreç ve modeller kapasiteyi paylaşır.
+- **Swap:** Sistem, bazı bellek sayfalarını diskte tutabilir. Kullanılan toplam swap geçmiş birikim de içerebilir; tek başına anlık yoğun hareket veya anlık basınç ölçüsü değildir.
+- **Swap-in / swap-out:** Sırasıyla diskten geri alınan / diske çıkarılan sayfa hareketleri. `vm_stat` örnekler arası farkları ve sayfa boyutu hızı değerlendirmeye yardımcı olur; tek kısa örnek sürekliliği kanıtlamaz.
+- **Batch size:** Bir model çağrısında birlikte işlenen örnek sayısıdır. Küçük batch genellikle tepe bellek gereksinimini düşürür ama toplam süreyi artırabilir; bu modelde henüz ölçülmedi.
+- **MPS:** PyTorch'un Apple Metal Performance Shaders üzerinden GPU kullanan aygıt arka ucudur. MPS kullanılabilirliği her model ve işlemin uyumlu olduğunu garanti etmez.
+- **RSS / MPS allocated / driver allocated:** Sırasıyla süreçte yerleşik bellek, PyTorch'un aktif MPS tensör tahsisi ve sürücünün ayırdığı MPS bellek göstergeleridir. Birbirine körlemesine eklenmezler.

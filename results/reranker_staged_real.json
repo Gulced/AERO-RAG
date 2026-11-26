@@ -1,0 +1,56 @@
+{
+  "status": "stopped_memory_pressure_before_download",
+  "model": "BAAI/bge-reranker-v2-m3",
+  "batch_size_planned": 1,
+  "stages": [],
+  "reason": "Ön kontrol 1 saniyelik aralıkta yaklaşık 12.21 MiB/s toplam swap giriş/çıkış hareketi ölçtü; 4 MiB/s muhafazakâr durdurma eşiği aşıldı.",
+  "download_started": false,
+  "model_loaded": false,
+  "performance_measured": false,
+  "observations": {
+    "physical_ram_bytes": 17179869184,
+    "initial_swap_used_mib": 7412.12,
+    "initial_memory_pressure_free_percent": 44,
+    "periodic_vm_stat_2s": {
+      "swapins_pages": [
+        0,
+        0,
+        0,
+        24,
+        8
+      ],
+      "swapouts_pages": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "page_size_bytes": 16384
+    },
+    "preflight_stop": {
+      "system_free_percent": 50,
+      "swap_in_plus_out_mib_s_approx": 12.21,
+      "threshold_mib_s": 4.0,
+      "sample_seconds_nominal": 1
+    },
+    "post_stop_top_physmem_used": "15G",
+    "post_stop_top_physmem_unused": "95M",
+    "post_stop_compressor": "5029M",
+    "post_stop_memory_pressure_free_percent": 50,
+    "post_stop_swap_used_mib": 7372.06,
+    "post_stop_vm_stat_two_2s_samples_swapins_pages": [
+      68,
+      16
+    ],
+    "post_stop_vm_stat_two_2s_samples_swapouts_pages": [
+      0,
+      0
+    ]
+  },
+  "notes": [
+    "Kaydedilen swap hızı tek kısa örneğe aittir, sürekli yüksek hız kanıtı değildir.",
+    "top unused ve memory_pressure yüzdesi farklı kavramlardır; biri doğrudan diğerine çevrilmez.",
+    "Model hiç yüklenmediği için bu sonuç BGE modelinin donanımda çalışamayacağını kanıtlamaz."
+  ]
+}

@@ -6,9 +6,9 @@ import subprocess
 import time
 
 MODEL_NAME='BAAI/bge-reranker-v2-m3'
-DEFAULT_BATCH_SIZE=2
-# Conservative stop threshold; this is used swap, not a measure of active swap rate.
-MAX_SWAP_USED_BYTES=4 * 1024**3
+DEFAULT_BATCH_SIZE=1
+MIN_FREE_PERCENT=20
+MAX_ACTIVE_SWAP_BYTES_PER_SECOND=4 * 1024**2
 
 class MemorySafetyError(RuntimeError): pass
 class RerankerLoadError(RuntimeError): pass
@@ -23,10 +23,28 @@ def macos_swap_used():
     if not m: raise MemorySafetyError('Swap çıktısı okunamadı; model yüklemesi durduruldu.')
     return int(float(m.group(1))*{'K':1024,'M':1024**2,'G':1024**3}[m.group(2).upper()])
 
+def memory_snapshot():
+    if platform.system()!='Darwin': return None
+    try:
+        vm=subprocess.run(['vm_stat'],capture_output=True,text=True,check=True).stdout
+        pressure=subprocess.run(['memory_pressure'],capture_output=True,text=True,check=True).stdout
+        page_size=int(re.search(r'page size of (\d+) bytes',vm).group(1))
+        ins=int(re.search(r'^Swapins:\s*(\d+)',vm,re.M).group(1))
+        outs=int(re.search(r'^Swapouts:\s*(\d+)',vm,re.M).group(1))
+        free=int(re.search(r'System-wide memory free percentage:\s*(\d+)%',pressure).group(1))
+        return {'time':time.monotonic(),'page_size':page_size,'swapins':ins,'swapouts':outs,'free_percent':free}
+    except (OSError,subprocess.CalledProcessError,AttributeError,ValueError) as exc:
+        raise MemorySafetyError('Güncel bellek baskısı veya swap hareketi okunamadı; işlem durduruldu.') from exc
+
 def ensure_memory_safe():
-    used=macos_swap_used()
-    if used is not None and used >= MAX_SWAP_USED_BYTES:
-        raise MemorySafetyError(f'Swap kullanımı {used/1024**3:.2f} GiB; model yüklemesi durduruldu (eşik {MAX_SWAP_USED_BYTES/1024**3:.0f} GiB).')
+    before=memory_snapshot()
+    if before is None: return
+    time.sleep(1)
+    after=memory_snapshot()
+    elapsed=max(after['time']-before['time'],0.001)
+    rate=max(0,after['swapins']-before['swapins']+after['swapouts']-before['swapouts'])*after['page_size']/elapsed
+    if after['free_percent']<MIN_FREE_PERCENT or rate>=MAX_ACTIVE_SWAP_BYTES_PER_SECOND:
+        raise MemorySafetyError(f"Aktif bellek koşulları yetersiz: boş gösterge %{after['free_percent']}, swap hareketi {rate/1024**2:.2f} MiB/sn; işlem durduruldu.")
 
 class BGEReranker:
     def __init__(self, batch_size=DEFAULT_BATCH_SIZE, loader=None, device=None, memory_check=ensure_memory_safe, local_files_only=False):

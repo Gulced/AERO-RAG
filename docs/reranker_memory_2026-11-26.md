@@ -1,0 +1,18 @@
+# BGE öncesi bellek kontrolü — 26.11.2026
+
+BGE henüz indirilmedi veya çalıştırılmadı. Mevcut swap miktarından tek başına karar vermemek için macOS `vm_stat`, `memory_pressure`, `top` ve `ollama ps` kullanıldı. Donanım 16 GiB RAM bildirdi. Ollama'da yüklü model yoktu; hiçbir uygulama kapatılmadı ve sistem ayarları değiştirilmedi.
+
+İlk ölçümde 7412,12 MiB swap kullanımı ve `memory_pressure` çıktısında %44 sistem geneli boş bellek göstergesi vardı. `vm_stat` 2 saniyelik beş ardışık ölçümde swap-in sayıları sırasıyla 0, 0, 0, 24 ve 8 sayfa, swap-out değerleri hep 0 idi (sayfa 16 KiB). Bu kısa dönemde geçmiş swap hacmi yüksek olsa da yeni swap-out gözlenmedi. Kontrol mantığı bu nedenle tek başına swap hacmine dayalı eski 4 GiB kuralından çıkarıldı.
+
+Başlatılmadan hemen önce bir saniyelik ön kontrol, %50 göstergeye rağmen toplam swap giriş/çıkış hızını yaklaşık **12,21 MiB/sn** ölçtü. Projenin muhafazakâr **4 MiB/sn** sınırı aşıldığı için kullanıcı talimatı gereği işçi ve indirme başlamadan durdu. Bu tek kısa örnek, sürekli yüksek hız veya BGE'nin bu cihazda çalışamayacağı anlamına gelmez. Sonraki iki adet 2 saniyelik `vm_stat` ölçümünde swap-in 68 ve 16 sayfa, swap-out 0 idi; swap kullanımı 7372,06 MiB ölçüldü.
+
+Durdurma sonrası `top`, `PhysMem: 15G used, 95M unused`, ayrıca 5029M compressor bildirdi; `memory_pressure` sistem geneli boş bellek göstergesi %50 idi. `top` kullanılmamış fiziksel sayfaları gösterirken `memory_pressure` geri kazanılabilir bellek ve sistem durumunu farklı şekilde özetler; sayılar doğrudan eşdeğer değildir. Mutlak kullanılabilir bellek bayt cinsinden kesin ölçülmedi. İlk süreç listesinde WebKit içerik süreçleri yaklaşık 1041 ve 661 MiB RSS, Codex Renderer yaklaşık 557 MiB RSS, başka bir WebKit süreci yaklaşık 264 MiB ve ChatGPT ana süreci yaklaşık 258 MiB idi. RSS süreçlerin yerleşik bellek tahminidir; paylaşılan sayfalar nedeniyle toplanarak sistem kullanımı olarak sunulamaz.
+
+`evaluation/staged_reranker.py`, uygun koşullarda yalnızca resmî ağırlıkları indirir, yükleme öncesi/sonrası ölçer ve 1, 3, 10 adayda batch 1 ile sınar. Ön kontrol ve dış izleyici, boş bellek göstergesi %20 altına indiğinde veya bir saniyelik swap-in + swap-out 4 MiB/sn veya üzerindeyse durdurur; bu değerler proje için seçilmiş muhafazakâr eşiklerdir, Apple'ın sistem baskısı sınıflandırması değildir. Ölçüm yapılamazsa güvenlik için durur. Sürekli takip, yeniden denemeler arasında değişken OS davranışını bütünüyle kontrol edemez. OOM'da CPU'ya devam etmek yerine durur; MPS uyumsuzluğunda CPU fallback öngörülmüştür. `results/reranker_staged_real.json` bu ön kontrol ve durdurma ölçümlerini saklar.
+
+## Daha küçük adaylar — indirilmedi
+
+- [Syntriq Lupe Multilingual Reranker Small](https://huggingface.co/syntriq/lupe-multilingual-reranker-small): kartında 141M parametre, [563 MB safetensors](https://huggingface.co/syntriq/lupe-multilingual-reranker-small/tree/main), Apache-2.0; eğitim dili listesinde Türkçe ve İngilizce var. Kart, Türkçenin ayrı değerlendirilmediğini söylüyor. Türkçe sorgu–İngilizce pasaj ve havacılık başarısı bu projede bilinmiyor; ayrıca mevcut paketler ve MPS uyumu doğrulanmadı.
+- [Cross-Encoder mMARCO mMiniLMv2](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1): model kartında yaklaşık 0,1B parametre ve Apache-2.0; [safetensors 471 MB](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/tree/main). Çok dilli eğitim belirtildi, fakat Türkçe–İngilizce çapraz dil başarısı bu kaynaklarla doğrulanmadı. İndirilmesi ve test edilmesi ayrıca kullanıcı onayı gerektirir.
+
+Bu alternatifler varsayılan BGE yerine kullanılmış değildir ve performans üstünlüğü iddia edilmemektedir.

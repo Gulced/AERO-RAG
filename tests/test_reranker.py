@@ -43,9 +43,12 @@ def test_load_failure_and_memory_guard():
 
 def test_real_swap_guard_decision(monkeypatch):
     import src.reranker as module
-    monkeypatch.setattr(module,'macos_swap_used',lambda:5*1024**3)
+    monkeypatch.setattr(module.time,'sleep',lambda _:None)
+    snapshots=iter([{'time':1,'page_size':16384,'swapins':0,'swapouts':0,'free_percent':50}, {'time':2,'page_size':16384,'swapins':0,'swapouts':300,'free_percent':50}])
+    monkeypatch.setattr(module,'memory_snapshot',lambda:next(snapshots))
     with pytest.raises(MemorySafetyError): module.ensure_memory_safe()
-    monkeypatch.setattr(module,'macos_swap_used',lambda:1024**3)
+    snapshots=iter([{'time':1,'page_size':16384,'swapins':0,'swapouts':0,'free_percent':50}, {'time':2,'page_size':16384,'swapins':0,'swapouts':0,'free_percent':50}])
+    monkeypatch.setattr(module,'memory_snapshot',lambda:next(snapshots))
     module.ensure_memory_safe()
 
 def test_swap_rises_during_rerank_stops_without_cpu_fallback():

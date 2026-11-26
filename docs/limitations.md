@@ -30,3 +30,7 @@
 - Geçmiş deneyler sınırlı sayıdadır, insan tarafından doğrulanmış kapsamlı bir altın standart ve doğruluk yüzdesi yoktur. Başarısız ve yarıda kalan ölçümler sonuç sayılmaz.
 - Oturum sonuçları kalıcı sohbet arşivi değildir. Yükleme bileşeni belgeleri indekse eklemez. Kimlik doğrulama veya çok kullanıcılı dağıtım tasarlanmamıştır; sunucu localhost içindir.
 - Görsel PDF içerikleri OCR veya multimodal analizden geçmez. Prompt Guard 2, LlamaFirewall, Llama Guard 3 1B ve Muse bileşenleri planlıdır; kurulu veya aktif kabul edilmez.
+
+## Düşük bellek modu sınırı
+
+Düşük bellek seçeneği henüz inference yapmaz. Kesin Llama token sayımı ve sunucunun kesme davranışı doğrulanmadığından, tahmini bayt kontrolü geçilse bile worker başlamadan işlem durdurulur. Bu bilinçli bir eksikliktir; kaynak bütünlüğü doğrulanmadan özellik tamamlanmış sayılmamalıdır. Performans veya bellek tasarrufu ölçülmedi.

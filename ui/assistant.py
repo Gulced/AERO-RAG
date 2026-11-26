@@ -75,6 +75,7 @@ def render_result(item):
 def render():
     section_label('YEREL MODEL / KAYNAKLI ARAŞTIRMA');st.title('Yapay Zekâ Asistanı');st.caption('Sorunuzu yazın; yanıt ve kaynak parçalarını birlikte inceleyin.')
     st.info('Yanıtlar yerelde üretilir. Kaynak kimliği doğrulaması, cevap doğruluğunu veya kaynak uyumunu garanti etmez.')
+    st.caption('Düşük Bellek Modunda kesin bağlam kontrolü henüz doğrulanmadı; güvenlik için cevap üretimi kapalıdır.')
     with st.form('question_form'):
         mode_label=st.selectbox('Çalışma modu',list(MODES),index=1)
         example=st.selectbox('Örnek sorular (metin alanı boşsa kullanılır)',EXAMPLES)
@@ -83,6 +84,7 @@ def render():
         with a: st.selectbox('Dil modeli',[LLM_MODEL],help='Varsayılan yerel model.')
         with b: structured=st.checkbox('Deneysel Structured Output',help='JSON şemasını kullanır; kaliteyi garanti etmez.')
         st.checkbox('Llama 3.1 8B · bellek riski nedeniyle devre dışı',disabled=True,help='Önceki kısa denemede yüksek swap-out görüldü.')
+        low_memory=st.checkbox('Düşük Bellek Modu',help='3B, 2048 context, 256 çıktı tokeni; embedding ve reranker CPU, batch 1. Henüz gerçek modelle doğrulanmadı.')
         submitted=st.form_submit_button('Soruyu çalıştır',type='primary',width='stretch')
     if submitted:
         question=question.strip() or (example if example != EXAMPLES[0] else '')
@@ -92,7 +94,7 @@ def render():
             completed_this_run=0
             try:
                 with query_lock():
-                    engine=SequentialEngine(model=LLM_MODEL)
+                    engine=SequentialEngine(model=LLM_MODEL,low_memory=True) if low_memory else SequentialEngine(model=LLM_MODEL)
                     for mode in modes:
                         with st.status(f'{mode}: işlem hazırlanıyor',expanded=True) as status:
                             def progress(event):

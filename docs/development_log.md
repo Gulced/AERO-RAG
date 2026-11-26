@@ -19,3 +19,7 @@ Gerçek localhost sunucusu açıldı ve tarayıcıda incelendi. 3B standart RAG 
 ## Düşük bellek ön teşhisi (26.11.2026)
 
 Aktif swap-out artışı nedeniyle ağır deneyler durduruldu. Düşük Bellek Modu henüz uygulanmadı; normal akış ve bellek koruması değiştirilmedi. Sonraki çalışmada güvenilir bağlam sınırı denetimi ve gerçek yük altında doğrulama ayrıca tamamlanmalıdır.
+
+## Düşük bellek kod hazırlığı
+
+Düşük bellek parametreleri, CPU/batch 1 retrieval worker yönlendirmesi ve arayüz seçeneği eklendi. Model ağırlığı yüklenmedi; yalnız mock ve birim testleri çalıştırıldı. Bağlamın sessiz kesilmeyeceğini sağlayan doğrulanmış tam token ve sunucu kontrolü bulunmadığından mod şu anda worker başlatmadan güvenli hata üretir; gerçek model testi tamamlanmamıştır. Normal mod ve bellek koruması korunur.

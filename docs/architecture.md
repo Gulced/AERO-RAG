@@ -33,3 +33,19 @@ Model seçimi `--model` ile Ollama adaptörüne aktarılır. Sıralı structured
 `app.py` beş bölümlü gezinmeyi sağlar; `ui/` görüntüleme, asistan, deney ve durum bileşenlerini ayırır. Asistan `src.sequential.SequentialEngine` üzerinden mevcut retrieval/reranker/Ollama iş akışını çağırır. Aşama bildirimleri gerçek backend olaylarından gelir. Sonuçlar session state içinde yalnız görüntüleme verisi olarak saklanır; model önbelleklemesi yapılmaz. Bir yerel dosya kilidi eşzamanlı ağır sorguları engeller. Retrieval mevcut Chroma koleksiyonunu açar; ekleme yapmaz. Chroma istemcisinin kendi çalışma dosyaları olabileceğinden bu, işletim sistemi seviyesinde değişmezlik garantisi değildir.
 
 LLM kaynak kimlikleri doğrulanan atıflar ve modele gönderilen bağlam kaynakları ayrı sunulur. Fiziksel ve basılı sayfalar ayrı alanlardır. Sıralama skorları olasılık veya doğruluk yüzdesi değildir. Structured Output isteğe bağlıdır ve doğruluk garantisi yoktur.
+
+## Düşük Bellek Modu ve isteğe bağlı entegrasyon noktaları
+
+Arayüz seçeneği `SequentialEngine(low_memory=True)` üzerinden 3B, 2048 bağlam ve 256 çıktı tokeni parametrelerini seçer. Retrieval worker için CPU ve batch 1 aktarılır; reranker zaten CPU ve batch 1 kullanır. Üretim worker `keep_alive=0` kullanır; mevcut süreçler arası sorgu kilidi ve modelden önce/çalışma sırasında bellek koruması korunur. Normal yapılandırma değişmez.
+
+Kesin Llama token sayımı ve sunucunun bağlamı sessizce kırpmadığını güvenilir şekilde denetleme bu ortamda doğrulanmadı. UTF-8 bayt sayısı artı güvenlik payı yalnızca ihtiyatlı bir ön tahmindir, kesin sınır kanıtı değildir. Bu nedenle düşük bellek modu model taşıyan worker başlatılmadan açık hata ile durur. Kaynak seçimi veya metin kesme uygulanmaz. İşlevsel üretim, bu koşul güvenilir biçimde çözülüp test edildikten sonra açılmalıdır.
+
+### Sonraki modüller: tasarım önerisi, aktif değil
+
+- Prompt Guard 2: kullanıcı sorusundan sonra, retrieval öncesi giriş değerlendirme adaptörü.
+- LlamaFirewall: kullanıcı girdisi, güvenilmeyen kaynak metni ve üretim sınırlarını denetleyen isteğe bağlı orkestrasyon katmanı; gerçek yetenekleri entegrasyon öncesi doğrulanmalı.
+- Llama Guard 3 1B: üretim öncesi veya sonrası ayrı güvenlik değerlendirme worker'ı.
+- Muse Verification: cevap ve kaynak kimliği kontrolünden sonra, iddia–kaynak ilişkisini değerlendiren ayrı adaptör.
+- Muse Multimodal Analysis: PDF çıkarma/indeksleme hattında görsel içeriğe yönelik ayrı, isteğe bağlı ön işleme adaptörü.
+
+Bu entegrasyonlar kurulu değildir. Sınırlar: açık etkinleştirme, ayrı sonuç ve hata alanları, bellek denetimli sıralı worker, zaman aşımı ve devre dışı/erişilemez durumunda temel RAG akışına dönme hedeflenir. Devre dışı veya başarısız güvenlik kontrolü güvenli/doğrulanmış sonucu olarak gösterilmemelidir. Bu bir tasarımdır; koruma güvencesi değildir.

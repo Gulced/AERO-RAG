@@ -16,3 +16,7 @@ Prompt Guard 2, LlamaFirewall, Llama Guard 3 1B, Muse cevap doğrulama ve Muse m
 ## Düşük bellek modu: beklemede
 
 30 saniyelik ön ölçümde aktif swap-out artışı görüldüğünden istenen düşük bellek modu ve gerçek karşılaştırmaları bu oturumda tamamlanmadı. Bellek hareketi durulduğunda kullanıcı talimatlarıyla devam edilmelidir.
+
+## Düşük bellek modu: kod hazır, üretim engelli
+
+Parametreler ve CPU worker yönlendirmesi mock testlerle hazırlandı. Tam token sayımı ve sunucuda kesmeyi önleme doğrulandıktan sonra uygun bellek koşullarında baseline, RAG ve reranked RAG gerçek deneyleri sırayla yapılmalıdır. Yeni güvenlik ve Muse entegrasyonları mimari önerisi aşamasındadır.

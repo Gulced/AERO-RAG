@@ -19,5 +19,6 @@ BGE_RERANKER_MODEL = 'BAAI/bge-reranker-v2-m3'
 OLLAMA_HOST = 'http://127.0.0.1:11434'
 LLM_MODEL = 'llama3.2:3b'
 GENERATION_PARAMETERS = {'temperature': 0, 'seed': 42, 'num_ctx': 4096, 'num_predict': 512, 'top_p': 0.9}
+LOW_MEMORY_PARAMETERS = {**GENERATION_PARAMETERS, 'num_ctx': 2048, 'num_predict': 256}
 RETRIEVAL_TOP_K = 10
 CONTEXT_CHUNKS = 3

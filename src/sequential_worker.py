@@ -14,7 +14,11 @@ def execute(request):
     kind=request['stage']; start=time.perf_counter(); before=worker_memory() if kind!='generation' else {'rss_peak_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'mps':'not loaded'}
     if kind=='retrieval':
         from .retriever import Retriever
-        result=Retriever().search(request['question'],top_k=10)
+        if request.get('low_memory'):
+            from .embeddings import Embedder
+            result=Retriever(embedder=Embedder(device='cpu',batch_size=1)).search(request['question'],top_k=10)
+        else:
+            result=Retriever().search(request['question'],top_k=10)
     elif kind=='reranking':
         from .reranker import BGEReranker
         # The parent continuously watches memory and terminates this worker on sustained pressure.
@@ -33,7 +37,7 @@ def execute(request):
                             samples.append(m.model_dump(mode='json'))
                 except Exception: pass
         thread=threading.Thread(target=monitor_model,daemon=True);thread.start()
-        try: result=OllamaLLM(model=request['model'],parameters=request.get('parameters'),keep_alive=0).generate(request['messages'],output_schema=request.get('output_schema'))
+        try: result=OllamaLLM(model=request['model'],parameters=request.get('parameters'),keep_alive=0,strict_context=request.get('low_memory',False)).generate(request['messages'],output_schema=request.get('output_schema'))
         finally: stop.set();thread.join(timeout=3)
         result['ollama_loaded_samples']=samples
     else: raise ValueError('Bilinmeyen worker aşaması')

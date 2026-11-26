@@ -5,8 +5,10 @@ from sentence_transformers import SentenceTransformer
 from .config import MODEL, BATCH_SIZE, EMBEDDING_DIM
 
 class Embedder:
-    def __init__(self, model_name=MODEL):
-        self.device='mps' if torch.backends.mps.is_available() else 'cpu'
+    def __init__(self, model_name=MODEL, device=None, batch_size=BATCH_SIZE):
+        if device not in (None, 'cpu', 'mps') or batch_size < 1: raise ValueError('Geçersiz embedding yapılandırması')
+        self.batch_size=batch_size
+        self.device=device or ('mps' if torch.backends.mps.is_available() else 'cpu')
         try:
             self.model=SentenceTransformer(model_name, device=self.device, trust_remote_code=False, local_files_only=True)
         except (RuntimeError, NotImplementedError) as exc:
@@ -25,12 +27,12 @@ class Embedder:
             if len(self.tokenizer(text, add_special_tokens=True, truncation=False)['input_ids']) > self.max_length:
                 raise ValueError('Embedding girişi model token sınırını aşıyor')
         try:
-            vec=self.model.encode(inputs, batch_size=BATCH_SIZE, normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False)
+            vec=self.model.encode(inputs, batch_size=self.batch_size, normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False)
         except (RuntimeError, NotImplementedError) as exc:
             if self.device != 'mps': raise
             print(f'MPS embedding hatası; CPU kullanılıyor: {exc}')
             self.device='cpu'; self.model.to('cpu')
-            vec=self.model.encode(inputs, batch_size=BATCH_SIZE, normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False)
+            vec=self.model.encode(inputs, batch_size=self.batch_size, normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False)
         vec=np.asarray(vec)
         if vec.shape != (len(texts), EMBEDDING_DIM) or not np.isfinite(vec).all() or not np.allclose(np.linalg.norm(vec,axis=1),1,atol=1e-4):
             raise ValueError('Geçersiz embedding boyutu veya değerleri')

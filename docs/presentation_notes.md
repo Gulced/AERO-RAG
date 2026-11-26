@@ -38,3 +38,9 @@ Streamlit'te arayüz Python betiğiyle kurulur; kullanıcı etkileşimleri beti�
 Sorgu akışı: soru → sıralı retrieval → isteğe bağlı reranker → Ollama üretimi → kimlik kontrolü → cevap ve ayrı kaynak panelleri. Sistem genelinde aktif swap-out yüksekse süreç durur. MPS Apple GPU hızlandırma yoludur; batch size tek seferde işlenen örnek sayısıdır, küçük batch bellek talebini azaltabilir ancak hız garantisi vermez. Swap geçmişte kullanılmış olabilir; hareket ve güncel baskı birlikte yorumlanmalıdır. Son gerçek 3B denemesi retrieval sonrasında koruma tarafından durdurulmuştur.
 
 Aviation Safety emniyet yönetimi ve kazaların önlenmesiyle ilgilidir; Aviation Security kasıtlı tehditlere karşı korumayla ilgilidir. Akademik prototip gerçek uçuş veya emniyet kararı için kullanılmaz.
+
+## Düşük Bellek Modu: kod hazırlığı
+
+Düşük bellek modu 3B model, 2048 context window, 256 çıktı tokeni, CPU embedding ve CPU reranker ile batch 1 hedefler. Sequential yürütme aşamaları ayrı worker süreçlerine ayırır; `keep_alive=0` Ollama'ya istek sonunda modeli bellekte tutmama talebi iletir. Daha küçük context, KV cache ve işlenen bağlam için bellek gereksinimini azaltabilir; daha az kaynak ve kısa cevap, kaliteyi olumsuz etkileyebilir. CPU/GPU seçimi bellek ve performans dengesi için yapılır; gerçek kazanç ölçülmeden iddia edilmez.
+
+Bağlam boyutu tokenlerle sınırlandığından yaklaşık karakter veya bayt hesabı kesin token sayımı değildir. Kaynakları sessiz kesmemek için bu mod şu anda worker başlamadan durur; gerçek modelde doğrulanmamıştır. Güvenlik ve Muse modülleri ileride ayrı isteğe bağlı adaptörler olarak planlanır; şu anda koruma sağladıkları iddia edilmez.

@@ -1,6 +1,6 @@
 """Modelleri ardışık worker süreçlerinde çalıştırır; bellek baskısını izler."""
 import json,os,resource,subprocess,sys,threading,time
-from .config import ROOT,LLM_MODEL,GENERATION_PARAMETERS
+from .config import ROOT,LLM_MODEL,GENERATION_PARAMETERS,LOW_MEMORY_PARAMETERS
 from .reranker import memory_snapshot,ensure_memory_safe,MemorySafetyError
 from .prompts import baseline_messages,rag_messages,INSUFFICIENT
 from .citations import validate_citations
@@ -63,18 +63,25 @@ def run_worker(request,timeout=300):
     return data['result'],metrics
 
 class SequentialEngine:
-    def __init__(self,model=LLM_MODEL,parameters=None): self.model=model; self.parameters=dict(GENERATION_PARAMETERS if parameters is None else parameters)
+    def __init__(self,model=LLM_MODEL,parameters=None,low_memory=False):
+        if low_memory and (model != LLM_MODEL or parameters is not None): raise ValueError('Düşük bellek modu sabit 3B model ve parametreleri kullanır.')
+        self.model=model; self.low_memory=low_memory
+        self.parameters=dict(LOW_MEMORY_PARAMETERS if low_memory else GENERATION_PARAMETERS if parameters is None else parameters)
     def answer(self,question,mode,oracle_sources=None,fixed_chunks=None,structured=False,progress=None):
         def emit(stage):
             if progress: progress(stage)
         if not question.strip(): raise ValueError('Soru boş olamaz')
         if mode not in ('baseline','rag','reranked_rag','oracle'): raise ValueError('Geçersiz mod')
+        if self.low_memory:
+            # Fail before loading even the retriever until exact context protection exists.
+            from .llm import OllamaLLM
+            OllamaLLM(model=self.model,parameters=self.parameters,strict_context=True).estimate_context(baseline_messages(question))
         start=time.perf_counter(); metrics=[]; retrieved=[]; selected=[]
         if mode in ('rag','reranked_rag') and fixed_chunks is not None:
             selected=[dict(x,source_id=f'S{i+1}') for i,x in enumerate(fixed_chunks[:3])]
         elif mode in ('rag','reranked_rag'):
             emit('retrieval_started')
-            retrieved,m=run_worker({'stage':'retrieval','question':question}); metrics.append(m)
+            retrieved,m=run_worker({'stage':'retrieval','question':question,'low_memory':self.low_memory}); metrics.append(m)
             emit('retrieval_completed')
             if m.get('memory_alert'): raise WorkerError('Retrieval aşamasında sistem genelinde yüksek swap-out; sonraki aşama durduruldu.')
             ordered=retrieved
@@ -100,14 +107,19 @@ class SequentialEngine:
         else:
             messages=baseline_messages(question) if mode=='baseline' else rag_messages(question,selected)
             schema=None
+        if self.low_memory:
+            from .llm import OllamaLLM
+            OllamaLLM(model=self.model,parameters=self.parameters,strict_context=True).estimate_context(messages)
         try:
             emit('generation_started')
-            response,m=run_worker({'stage':'generation','messages':messages,'model':self.model,'parameters':self.parameters,'output_schema':schema}); metrics.append(m)
+            response,m=run_worker({'stage':'generation','messages':messages,'model':self.model,'parameters':self.parameters,'output_schema':schema,'low_memory':self.low_memory}); metrics.append(m)
             emit('generation_completed')
         except BaseException:
             try:
                 import ollama
-                ollama.Client(timeout=15).generate(model=self.model,keep_alive=0)
+                client=ollama.Client(timeout=15)
+                if any(x.model == self.model for x in client.ps().models):
+                    client.generate(model=self.model,keep_alive=0)
             except Exception: pass
             raise
         validation=None

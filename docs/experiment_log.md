@@ -312,3 +312,7 @@ Aşama başı/sonu sayaçları örneğin ilk baseline generation aşamasında 25
 Gerçek Streamlit uygulamasında “Tehlike ve risk arasındaki fark nedir?” sorusu, standart RAG ve varsayılan Llama 3.2 3B ile başlatıldı. Kaynak araması tamamlandı; retrieval sonrasında sistem genelindeki yüksek swap-out nedeniyle koruma sonraki aşamayı durdurdu. LLM cevabı ve uçtan uca süre oluşmadı; gerçek üretim testi tamamlanmadı. Bu olay yalnızca modele atfedilemez. Önceki deney dosyaları değiştirilmedi; otomatik test özeti ayrı `results/ui_test_status.json` dosyasındadır.
 
 Arayüz, daha önce kaydedilmiş deneylerden süre ve sıralamaları gösterir; BGE'nin çalıştırılmadığı ve MiniLM karşılaştırmasının bellek baskısıyla kesildiği belirtilir. Ölçülen şema uygunluğu doğruluk oranı değildir.
+
+## Düşük bellek ön teşhisi (26.11.2026)
+
+30 saniyelik `vm_stat` örneklemesinde bir beş saniyelik aralıkta 18.304 sayfa (286 MiB) sistem genelinde swap-out gözlendi. Diğer aralıklarda swap-out sıfırdı. Aktif hareket nedeniyle kullanıcı talimatındaki durma koşulu uygulandı; yeni model deneyi veya tarayıcıdan üretim yapılmadı. Ölçümler `results/low_memory_diagnostic_2026-11-26.json` içindedir. Bu gözlem sızıntıyı veya belirli bir sürecin sorumlu olduğunu kanıtlamaz.

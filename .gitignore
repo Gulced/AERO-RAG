@@ -60,3 +60,5 @@ id_ed25519*
 !results/llama_model_performance.json
 !results/llama_structured_comparison.json
 !results/ui_test_status.json
+
+!results/low_memory_diagnostic_2026-11-26.json

@@ -15,3 +15,7 @@
 Önceki yarım çalışma incelenerek beş bölümlü arayüz tamamlandı; var olan backend, sequential worker ve bellek koruması kullanıldı. Görüntüleme için indeks sayımı salt okuma SQLite bağlantısından yapılır; retrieval mevcut koleksiyonu açar ve oluşturmaz. Kaynak atıfları ile bağlam ayrı gösterilir, fiziksel ve basılı sayfalar ayrılır. Karşılaştırmada biten cevaplar sonraki adımlar hata verse de oturumda korunur. Aynı anda ağır sorguları engelleyen süreçler arası kilit eklendi. Örnek sorular boş metin alanında seçilen soru olarak işlenir.
 
 Gerçek localhost sunucusu açıldı ve tarayıcıda incelendi. 3B standart RAG sorgusunda retrieval tamamlandı; sistem genelinde yüksek swap-out algılandığı için güvenlik mekanizması üretimden önce durdurdu. Bu, uçtan uca tamamlanmış model cevabı değildir. Gerçek ekran görüntüsü `docs/screenshots/genel-bakis.png` içinde yer alır.
+
+## Düşük bellek ön teşhisi (26.11.2026)
+
+Aktif swap-out artışı nedeniyle ağır deneyler durduruldu. Düşük Bellek Modu henüz uygulanmadı; normal akış ve bellek koruması değiştirilmedi. Sonraki çalışmada güvenilir bağlam sınırı denetimi ve gerçek yük altında doğrulama ayrıca tamamlanmalıdır.

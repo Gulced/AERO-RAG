@@ -12,3 +12,7 @@ Gelecekteki bu bileşenler henüz kurulmamış veya entegre edilmemiştir. İsim
 Beş bölümlü yerel Streamlit arayüzü ve mevcut backend bağlantısı eklendi. Gerçek arayüzden standart RAG denemesi retrieval sonrası swap-out korumasında durdu; uygun bellek koşullarında uçtan uca 3B yanıtının yeniden sınanması açık iştir. Eksik deneyler tamamlanmış sayılmaz.
 
 Prompt Guard 2, LlamaFirewall, Llama Guard 3 1B, Muse cevap doğrulama ve Muse multimodal PDF analizi gelecekte değerlendirilmek üzere listelenmiştir; mevcut uygulamada kurulu veya çalışır özellik olarak sunulmaz. İnsan tarafından doğrulanmış değerlendirme kümesi, kaynak-iddia desteği ve güvenli belge indeksleme ayrıca geliştirilmelidir.
+
+## Düşük bellek modu: beklemede
+
+30 saniyelik ön ölçümde aktif swap-out artışı görüldüğünden istenen düşük bellek modu ve gerçek karşılaştırmaları bu oturumda tamamlanmadı. Bellek hareketi durulduğunda kullanıcı talimatlarıyla devam edilmelidir.

@@ -96,7 +96,13 @@ class SequentialEngine:
             for item in result.get('items',[]):
                 item['phase']=kind; item['elapsed_seconds']=result.get('elapsed_seconds')
                 security.append(item)
-                if item.get('decision')!='ALLOW': raise SecurityStop(item)
+                checked=scan_local({'decision':item.get('decision'),'malicious_score':item.get('malicious_score')},'model_result')
+                checked['phase']=kind;checked['source_id']=item.get('source_id');security.append(checked)
+                if checked.get('decision') != item.get('decision'):
+                    raise SecurityStop({'decision':'ERROR','reason':'Model ve framework kararı uyuşmuyor','phase':kind})
+                if checked.get('decision')!='ALLOW':
+                    item['decision']=checked.get('decision','ERROR')
+                    raise SecurityStop(item)
             if len(result.get('items',[]))!=len(items): raise SecurityStop({'decision':'ERROR','reason':'Eksik tarama','phase':kind})
         if self.security_enabled: security_scan([{'text':question}],'question')
         if mode in ('rag','reranked_rag') and fixed_chunks is not None:

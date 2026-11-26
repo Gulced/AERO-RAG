@@ -65,3 +65,7 @@ Yerel `ollama show llama3.2:3b --modelfile` ile Go chat şablonu görüldü. Met
 ## LlamaFirewall yerel katmanı
 
 Korumalı modda soru ve seçilmiş kaynaklar ayrı .venv-security sürecinde JSON üzerinden resmî Regex ve HiddenASCII scannerlarına gider; ardından mevcut Prompt Guard worker çalışır. Rol ve scanner sonucu fail-closed denetlenir. Detaylar [llamafirewall.md](llamafirewall.md) içindedir.
+
+## Prompt Guard ve LlamaFirewall gerçek köprüsü
+
+Korumalı modda Regex ve HiddenASCII sonuçları ayrı kaydedilir. Ardından ayrı CPU worker gerçek Prompt Guard sonucunu üretir; LlamaFirewall `aero_guard_result` custom scanner sonucu doğrular ve kararları eşler. Kullanıcı/kaynak aşamasında BLOCK veya REVIEW üretimi durdurur; hata veya uyuşmazlık ERROR ile durur. Güvenlik scannerları yalnız ALLOW ise sonraki aşama başlar. Model yalnız bir worker tarafından yüklenir. Dört gerçek inference kaydı custom scanner üzerinden doğrulandı; tam canlı RAG sorgusu bu aşamada sınanmadı.

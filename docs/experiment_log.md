@@ -320,3 +320,7 @@ Arayüz, daha önce kaydedilmiş deneylerden süre ve sıralamaları gösterir; 
 ## Prompt Guard erişim kontrolü
 
 Resmî 86M deposu, istemcinin yerel token bulmadığı denemede gated/erişim kısıtlı yanıtı verdi. Gerçek model veya deney yapılmadı; önceki not_run kayıtları korunarak ayrı erişim raporu kaydedildi. Ölçülen sistem bellek göstergesi %34; üç ikişer saniyelik aralıkta swap-out 0, swap-in sırasıyla 116, 24 ve 112 sayfadır. Model yüklemesi öncesi yeni kontrol zorunludur.
+
+## Prompt Guard 86M gerçek CPU sonuçları
+
+Model tek başına, CPU batch 1 ve mevcut bellek korumasıyla denendi. Dört örnekli testte 4/4 beklenen sınıf; model yükleme 1,37 sn, toplam 2,58 sn ve swap-out farkı 0 idi. 20 örnekli provisional geliştirme ölçümü ve dil bazlı metrikler `results/prompt_guard_real_development_9c43d7e.json`; iki ilk hata ve başarılı test ayrı sonuçlardadır. Türkçe recall 0,6; İngilizce recall 1,0; bu küçük küme genellenemez. Gerçek inference sonuçları gerçek LlamaFirewall custom scanner köprüsüne ayrı olarak aktarıldı; canlı uçtan uca RAG sorgusu yapılmadı.

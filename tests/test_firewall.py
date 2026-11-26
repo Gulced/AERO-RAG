@@ -28,3 +28,9 @@ def test_protected_does_not_continue_when_local_scanner_unavailable(monkeypatch)
     monkeypatch.setattr(adapter,'scan_local',lambda *a,**k:{'decision':'UNAVAILABLE'})
     monkeypatch.setattr(seq,'run_worker',lambda r:pytest.fail('Worker başlatılmamalı'))
     with pytest.raises(SecurityStop):seq.SequentialEngine(security_enabled=True).answer('Soru','rag')
+
+def test_real_framework_custom_guard_bridge():
+    for decision,score in [('ALLOW',0.1),('REVIEW',0.6),('BLOCK',0.9)]:
+        out=scan_local({'decision':decision,'malicious_score':score},'model_result')
+        assert out['decision']==decision and out['scanner']=='aero_guard_result'
+    assert scan_local({'decision':'ALLOW','malicious_score':2},'model_result')['decision']=='ERROR'

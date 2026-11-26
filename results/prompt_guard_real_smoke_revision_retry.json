@@ -1,0 +1,5 @@
+{
+  "status": "stopped_or_failed",
+  "reason": "security hatası: AttributeError: DebertaV2Tokenizer has no attribute prepare_for_model",
+  "recorded_at": "2026-11-26T20:21:25.796418+03:00"
+}

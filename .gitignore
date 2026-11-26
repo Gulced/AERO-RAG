@@ -76,3 +76,11 @@ id_ed25519*
 !results/llamafirewall_installation.json
 !results/llamafirewall_smoke_test.json
 !results/llamafirewall_evaluation.json
+
+!results/meta_model_access_9c43d7e.json
+!results/prompt_guard_real_smoke_9c43d7e.json
+!results/prompt_guard_real_smoke_revision_retry.json
+!results/prompt_guard_real_smoke_tokenizer_retry.json
+!results/prompt_guard_real_development_9c43d7e.json
+!results/prompt_guard_firewall_bridge_9c43d7e.json
+!results/prompt_guard_firewall_bridge_components.json

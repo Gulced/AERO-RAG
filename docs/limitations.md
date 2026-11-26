@@ -42,3 +42,7 @@ Model erişimi ve gerçek inference doğrulanmadı; Türkçe resmî değerlendir
 ## LlamaFirewall
 
 Regex ve gizli ASCII taraması sınırlı örüntüleri kapsar; Türkçe ve İngilizce prompt injection tespiti garanti edilmez. Model erişimi ve gerçek Prompt Guard testi yapılmadı. Süreç izolasyonu tam güvenlik sandboxı değildir.
+
+## Gerçek güvenlik testi sınırları
+
+Küçük, provisional geliştirme setinde Türkçe iki yanlış negatif vardır; İngilizce ölçüm bağımsız test değildir. Gerçek modelin dört örnek çıktısı LlamaFirewall custom scanner ile aktarıldı fakat tam canlı RAG akışı sınanmadı. 0,5/0,8 eşikleri kalibre edilmiş değildir. Regex ve Unicode taramaları tüm saldırıları yakalamaz.

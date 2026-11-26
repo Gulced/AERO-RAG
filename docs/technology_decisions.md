@@ -60,3 +60,7 @@ Varsayılan Llama 3.2 3B ve Sequential Model Execution seçildi: retrieval ve re
 ## Prompt Guard seçimi
 
 86M, 22M'nin çok dilli ön eğitimi bulunmaması nedeniyle Türkçe/İngilizce prototip için aday seçildi; Türkçe performansı doğrulanmış değildir. CPU üzerinde ayrı worker ve sıralı yürütme bellek çakışmasını azaltmayı hedefler; 22M daha küçük alternatif olarak araştırılabilir. Fail-closed korumalı mod model yokluğunda yanıtsız kalma pahasına sessiz korumasız devamı önler.
+
+## Prompt Guard gerçek model seçimi
+
+Çok dilli taban nedeniyle seçilen 86M backbone, embeddinglerle 278.810.882 parametredir; yerel CPU ve ayrı worker kullanılır. Meta onayıyla model indirildi, 22M indirilmedi. İkili logit sırası Meta resmî yardımcı koduna dayanır. Eşikler provisional ve Türkçe yanlış negatifler nedeniyle güvenlik garantisi yoktur.

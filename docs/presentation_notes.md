@@ -75,3 +75,7 @@ LlamaFirewall çeşitli scannerları yöneten bir çerçevedir. Resmî PromptGua
 ## LlamaFirewall sunumu
 
 Framework scannerları rol ve politika çerçevesinde yönetir; Prompt Guard tek bir ML scannerdır. Regex örüntü tespit eder, yüksek kapsamlı saldırı garantisi sunmaz. Direct saldırı kullanıcı girdisinden, indirect saldırı güvenilmeyen kaynaktan gelir. Fail-closed hata halinde üretimi durdurur. Ortam ve süreç yalıtımı sırasıyla bağımlılıkları ve çalışma yaşam döngüsünü ayırır; tam güvenlik sınırı değildir. Ham kullanıcı metni güvenlik loguna yazılmamalıdır. Gerçek model testi henüz yoktur.
+
+## Gerçek Prompt Guard testi
+
+86M backbone, embedding dahil 278.810.882 toplam parametreyle aynı değildir. CPU modelin 1.115.268.200 bayt ağırlığı vardır. Dört örnek ve 20 sentetik provisional örnek üzerinde çalıştı; Türkçe 5 saldırıdan 2'si kaçtı, İngilizce 5 saldırı da saptandı. Bu bir nihai test değildir. 0,5 REVIEW, 0,8 BLOCK eşikleri geçicidir; REVIEW üretimi durdurur. Regex ve HiddenASCII yerel kurallar; Prompt Guard sınıflandırıcıdır. Gizli Unicode, görünmeyen karakterlerle saklanan girdilerdir. Çok katmanlı koruma hataları azaltmaya çalışır fakat mutlak güvenlik sağlamaz.

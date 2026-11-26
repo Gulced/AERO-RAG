@@ -64,7 +64,7 @@ def test_experiments_and_missing(monkeypatch):
 def test_planned_system_features():
     app=app_on('Sistem ve Mimari')
     content=' '.join(str(x.value) for x in app.markdown)
-    assert all(x in content for x in ['Prompt Guard 2','LlamaFirewall','Llama Guard 3 1B','Muse Verification','Muse Multimodal Analysis','Planlandı, aktif değil'])
+    assert all(x in content for x in ['LlamaFirewall','Llama Guard 3 1B','Muse Verification','Muse Multimodal Analysis','Planlandı, aktif değil'])
 
 def test_query_lock_excludes_concurrent_work():
     with assistant.query_lock():

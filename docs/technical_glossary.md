@@ -70,3 +70,7 @@ Bir sorgu için `rel` insan/uzman tarafından doğrulanmış ilgili parçalar k�
 - **Swap ve swap-out:** Bellek sayfalarının disk alanına taşınması ve bu taşıma hareketi. Geçmiş hacim tek başına anlık baskıyı göstermez; aktif hareket ve sistem koşulları birlikte değerlendirilir.
 - **MPS:** Apple Metal üzerinden PyTorch işlemleri için kullanılan hızlandırma arayüzü; her işlem ve model için destek veya performans garantisi değildir.
 - **Bağlam kaynağı / model atfı:** Modele gönderilen parça ile modelin cevabında gerçekten belirttiği kaynak kimliği ayrı kavramlardır. Kimlik eşleşmesi anlamsal doğruluğu kanıtlamaz.
+
+## Güvenlik testleri
+
+Backbone parametre sayısı yalnız ana mimariyi ifade edebilir; toplam sayı embedding ve sınıflandırıcı katmanlarını da kapsar. False negative saldırının kaçırılması, false positive zararsız girdinin durdurulmasıdır. REVIEW geçici eşiğe göre insan incelemesini gerektirir ve bu uygulamada üretimi durdurur. Unicode tag karakterleri gizli metin taşımada kullanılabilir; belirli tag aralığının tespiti tüm gizli karakterleri kapsamaz.

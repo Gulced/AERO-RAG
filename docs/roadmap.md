@@ -40,3 +40,7 @@ Resmî paket ve scanner kodu incelendi; otomatik indirme, uzun girdi kesmesi ve 
 ## LlamaFirewall doğrulama
 
 Model gerektirmeyen gerçek tarama ve ayrı ortam kurulumu tamamlandı. Prompt Guard erişimi ve gerçek CPU inference, Türkçe değerlendirme ve eşik kalibrasyonu bekliyor.
+
+## Meta model erişimi ve sonraki adımlar
+
+Üç depo config erişimi doğrulandı. Guard 3 1B ağırlığı indirilmedi; gelecekte lisans ve CPU/MPS, bellek, model boyutu ve tek model politikası ayrı kontrol edilerek küçük smoke planlanmalı. Llama 3.2 tokenizer dosyaları revision sabit indirilmiştir, Ollama chat template/token sayımı eşdeğerliği henüz doğrulanmadı; düşük bellek modu kapalıdır. Prompt Guard Türkçe yanlış negatifler için bağımsız insan etiketli test ve eşik kalibrasyonu gereklidir.

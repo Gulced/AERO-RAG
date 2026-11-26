@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-11-26T20:25:26.306325+03:00",
+  "repositories": {
+    "meta-llama/Llama-Prompt-Guard-2-86M": {
+      "access": "granted",
+      "revision": "a8ded8e697ce7c355e395a0df51f94adb4a2fd27",
+      "weights_downloaded": true,
+      "weights_size_bytes": 1115268200,
+      "parameters_total": 278810882
+    },
+    "meta-llama/Llama-Guard-3-1B": {
+      "access": "granted",
+      "revision": "acf7aafa60f0410f8f42b1fa35e077d705892029",
+      "weights_downloaded": false
+    },
+    "meta-llama/Llama-3.2-3B-Instruct": {
+      "access": "granted",
+      "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+      "weights_downloaded": false,
+      "tokenizer_downloaded": true
+    }
+  },
+  "model_inference": "completed_cpu",
+  "full_rag_live_test": "not_run",
+  "tokenizer_llama_chat_template_equivalence": "not_verified",
+  "chroma_count": 470,
+  "pdf_hashes_match": true
+}

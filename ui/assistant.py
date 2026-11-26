@@ -85,7 +85,7 @@ def render():
         with a: st.selectbox('Dil modeli',[LLM_MODEL],help='Varsayılan yerel model.')
         with b: structured=st.checkbox('Deneysel Structured Output',help='JSON şemasını kullanır; kaliteyi garanti etmez.')
         st.checkbox('Llama 3.1 8B · bellek riski nedeniyle devre dışı',disabled=True,help='Önceki kısa denemede yüksek swap-out görüldü.')
-        security_enabled=st.checkbox('Prompt Guard 2 ile korumalı mod',help='Model yerelde yoksa sorgu durur; gerçek model henüz doğrulanmadı.')
+        security_enabled=st.checkbox('Prompt Guard 2 ile korumalı mod',help='Model yerelde yoksa sorgu durur; küçük gerçek CPU testi yapılmıştır.')
         low_memory=st.checkbox('Düşük Bellek Modu',help='3B, 2048 context, 256 çıktı tokeni; embedding ve reranker CPU, batch 1. Henüz gerçek modelle doğrulanmadı.')
         submitted=st.form_submit_button('Soruyu çalıştır',type='primary',width='stretch')
     if submitted:
@@ -125,11 +125,11 @@ def render():
     st.markdown('#### Yapay zekâ güvenliği')
     from src.security.firewall_adapter import PYTHON as FIREWALL_PYTHON
     st.caption('LlamaFirewall: '+('ayrı ortam mevcut · kurulum ve gerçek yerel test kaydı: 1.0.3' if FIREWALL_PYTHON.exists() else 'güvenlik ortamı bulunamadı')+' · korumalı modda soru ve kaynak taraması')
-    st.caption('Prompt Guard 2: isteğe bağlı · model erişimi bekliyor · gerçek model testi yapılmadı')
+    st.caption('Prompt Guard 2: isteğe bağlı · dört örnekli gerçek CPU testi ve provisional geliştirme deneyi kaydedildi')
     st.caption('Prompt Guard etkin: '+('Evet' if security_enabled else 'Hayır · korumasız araştırma modu'))
     from huggingface_hub import try_to_load_from_cache
-    from src.security.prompt_guard import MODEL as GUARD_MODEL
-    cached=try_to_load_from_cache(GUARD_MODEL,'model.safetensors')
+    from src.security.prompt_guard import MODEL as GUARD_MODEL, REVISION as GUARD_REVISION
+    cached=try_to_load_from_cache(GUARD_MODEL,'model.safetensors',revision=GUARD_REVISION)
     st.caption('Model ağırlıkları: '+('Önbellekte görünüyor; çalışma doğrulanmadı' if isinstance(cached,str) else 'Yerelde doğrulanamadı'))
     if security_enabled and st.session_state.get('security_status'):
         st.json(st.session_state['security_status'])

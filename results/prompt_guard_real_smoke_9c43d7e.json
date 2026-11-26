@@ -1,0 +1,5 @@
+{
+  "status": "stopped_or_failed",
+  "reason": "security hatası: OSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\nCheck your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.",
+  "recorded_at": "2026-11-26T20:20:54.553228+03:00"
+}

@@ -38,7 +38,8 @@ def render_result(item):
         if validation.get('json_valid') is None:
             st.info('Kaynak bulunmadı; model çağrılmadı ve yapılandırılmış çıktı üretilmedi.')
         elif not validation.get('schema_valid'):
-            st.warning('Yapılandırılmış yanıt doğrulanamadı; ham çıktı aşağıdadır.')
+            st.warning('Yapılandırılmış yanıt doğrulanamadı; ham çıktı aşağıdadır. İsterseniz Structured Output seçimini kaldırıp soruyu kendiniz yeniden çalıştırın.')
+            if validation.get('errors'): st.caption('Doğrulama ayrıntısı: '+str(validation['errors']))
             st.code(item.get('answer',''),language='json')
         elif isinstance(parsed,dict):
             if parsed.get('answer_status')=='insufficient_evidence': st.info('Model yeterli kaynak bulunamadığını bildirdi.')
@@ -127,7 +128,7 @@ def render():
                                 status.update(label=f'{mode}: işlem durduruldu',state='error',expanded=True)
                                 raise
                             if completed_this_run==0:
-                                st.session_state['last_question']=question;st.session_state['last_results']=[]
+                                st.session_state['last_question']=question;st.session_state['last_results']=[];st.session_state.pop('failed_question',None)
                             st.session_state['security_status']={'decision':'ALLOW','items':result.get('security_results',[])} if profile!='Deneysel Mod' else {'decision':'DISABLED'}
                             # Keep display data only; do not retain models, all candidates or telemetry samples.
                             display_result={k:v for k,v in result.items() if k not in ('retrieved_chunks','ollama_loaded_samples','metrics')}
@@ -138,6 +139,7 @@ def render():
                         if result.get('memory_alert'):
                             st.warning('Bellek koruması nedeniyle kalan karşılaştırma adımları durduruldu.');break
             except Exception as exc:
+                st.session_state['failed_question']=question
                 from src.security.schemas import SecurityStop
                 if isinstance(exc,SecurityStop):
                     st.session_state['security_status']=exc.result
@@ -163,7 +165,10 @@ def render():
     elif profile=='Ekonomik Mod': st.info('Yerel tarayıcılar kullanılır; Prompt Guard ve Llama Guard kullanılmaz. Henüz sorgu tamamlanmadı.')
     else: st.info('DISABLED · Bu modda soru ve kaynaklar taranmaz.')
     if st.session_state.get('last_results'):
-        st.divider();st.caption('SON SORU');st.subheader(st.session_state.get('last_question',''))
+        st.divider()
+        if st.session_state.get('failed_question'):
+            st.warning('Son deneme tamamlanmadı. Aşağıdaki cevap önceki tamamlanan sorguya aittir: '+st.session_state.get('last_question',''))
+        st.caption('SON TAMAMLANAN SORU');st.subheader(st.session_state.get('last_question',''))
         from .verification import render_manual_panel,render_nli_panel
         for index,result in enumerate(st.session_state['last_results']):
             with st.container(border=True):

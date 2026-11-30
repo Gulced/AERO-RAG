@@ -134,3 +134,14 @@ def test_retrieval_candidates_and_semantic_status_are_distinct(monkeypatch):
     assert any('Retrieval adayları' in e.label for e in app.expander)
     assert any('anlamsal' in x.value.lower() and 'doğrulanmamıştır' in x.value for x in app.caption)
     assert 'text' not in app.session_state['last_results'][0]['retrieval_candidates'][0]
+
+def test_failed_new_question_identifies_previous_answer(monkeypatch):
+    class Fake:
+        def __init__(self,**kw): pass
+        def answer(self,*a,**kw): raise RuntimeError('Sürekli bellek baskısı')
+    monkeypatch.setattr(assistant,'SequentialEngine',Fake)
+    app=app_on('Yapay Zekâ Asistanı')
+    app.session_state['last_question']='Önceki soru'
+    app.session_state['last_results']=[{'mode':'baseline','answer':'Önceki yanıt'}]
+    app.text_area[0].set_value('Yeni soru');app.button[0].click().run()
+    assert any('önceki tamamlanan sorguya' in x.value.lower() and 'Önceki soru' in x.value for x in app.warning)

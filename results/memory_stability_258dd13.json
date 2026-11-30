@@ -1,0 +1,22 @@
+{
+  "recorded_date": "2026-11-30",
+  "status": "not_run_active_swap",
+  "boot_observation": "2026-11-22 15:00:34 local, uptime approximately 8 days; reboot since the prior stage is not established",
+  "physical_ram_bytes": 17179869184,
+  "memory_pressure_free_percent": 36,
+  "swap_used_mib_reported": 9837.62,
+  "compressor_pages": 442608,
+  "page_size_bytes": 16384,
+  "sample_interval_seconds": 5,
+  "swapin_page_deltas": [335, 109, 8740, 188],
+  "swapout_page_deltas": [0, 8832, 9016, 0],
+  "measurement_scope": "System-wide; process-level attribution or leak diagnosis not established.",
+  "process_rss_kib_observed": {"webkit_content_1": 712288, "webkit_content_2": 607040, "codex_renderer": 494160, "streamlit": 14848, "ollama_server": 7632},
+  "ollama_loaded_models": [],
+  "project_worker_observed": false,
+  "previous_stops": [{"file":"system_validation_rag_b9f61c9.json","stage":"retrieval worker monitor","reason":"two high total swap intervals"},{"file":"prompt_quality_239ca32.json","stage":"preflight before turkish generation","reason":"2/3 high total swap; swap-in 2/3"},{"file":"prompt_resume_0589f36.json","stage":"preflight before turkish generation","reason":"2/3 high total swap; swap-in 2/3"}],
+  "not_run": ["direct_llama", "economy_rag", "turkish_prompt", "structured", "streamlit_real_query", "second_query"],
+  "reason": "Two of four five-second samples had swap-out over 4 MiB/s; avoid starting model inference under active pressure.",
+  "tests": {"selection":"pytest -q --ignore=tests/test_pipeline.py", "passed":100, "warnings":5},
+  "data_checks": {"chromadb_embeddings":470,"pdf_hashes_match_sources":true}
+}

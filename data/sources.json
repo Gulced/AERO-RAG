@@ -1,0 +1,30 @@
+[
+  {
+    "document_id": "faa_sms_ac_120_92d",
+    "title": "Safety Management Systems for Aviation Service Providers",
+    "organization": "Federal Aviation Administration (FAA)",
+    "document_number": "AC 120-92D",
+    "publication_year": 2024,
+    "language": "en",
+    "filename": "faa_safety_management_systems.pdf",
+    "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf",
+    "download_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf",
+    "downloaded_at": "2026-11-26T11:06:22.812847+00:00",
+    "page_count": 148,
+    "sha256": "83d0134fadfb925cb3573139ba8d74668fd9f0adeb69efc63e03020f7ee73935"
+  },
+  {
+    "document_id": "faa_risk_management_faa_h_8083_2a",
+    "title": "Risk Management Handbook",
+    "organization": "Federal Aviation Administration (FAA)",
+    "document_number": "FAA-H-8083-2A",
+    "publication_year": 2022,
+    "language": "en",
+    "filename": "faa_risk_management_handbook.pdf",
+    "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a",
+    "download_url": "https://www.faa.gov/sites/faa.gov/files/2022-06/risk_management_handbook_2A.pdf",
+    "downloaded_at": "2026-11-26T11:06:25.870502+00:00",
+    "page_count": 80,
+    "sha256": "519443a598eedd34c1824ad2ea482f393af0b80e52649e33c0e24a351e4c78bf"
+  }
+]

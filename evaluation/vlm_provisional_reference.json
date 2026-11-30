@@ -1,0 +1,29 @@
+{
+  "status": "provisional_not_human_validated",
+  "method": "Kayıtlı FAA sayfa görüntülerinin bu oturumda görsel incelenmesi; görsel model çalıştırılmadı.",
+  "pages": [
+    {
+      "pdf_page": 116,
+      "printed_page": "E-2",
+      "title": "Figure E-1. Accountable Executive Decision Process",
+      "visual_observations": [
+        "Akış şeması Start ile başlar ve kuruluşun tek kişi işletmesi olup olmadığını sorgular.",
+        "Ortaklık ve yönetim kurulu yapısı sonraki karar noktalarıdır; evet/hayır okları farklı adaylara yönelir.",
+        "Aday seçimleri Figure E-2 sorularıyla doğrulama adımına yönlendirilir.",
+        "Akışın genel amacı sorumlu yöneticinin belirlenmesidir."
+      ],
+      "human_verified": false
+    },
+    {
+      "pdf_page": 117,
+      "printed_page": "E-3",
+      "title": "Figure E-2. Verifying the Accountable Executive",
+      "visual_observations": [
+        "Akış şeması kişinin adla belirlenmesiyle başlar.",
+        "Nihai operasyon yetkisi, mali kaynaklar, insan kaynakları ve emniyet performansı için nihai sorumluluk ayrı karar noktalarıdır.",
+        "Hayır okları başka aday seçimine, evet dizisi sorumlu yönetici sonucuna yönelir."
+      ],
+      "human_verified": false
+    }
+  ]
+}

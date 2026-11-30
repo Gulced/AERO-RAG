@@ -1,0 +1,270 @@
+{
+  "status": "development_only",
+  "labels": "provisional; insan kontrolü gerekli",
+  "examples": [
+    {
+      "id": "nli01",
+      "language": "tr",
+      "expected": "entailment",
+      "premise": "An SMS is a formal, top-down, organization-wide approach to managing safety risk and assuring the effectiveness of safety risk controls.",
+      "hypothesis": "SMS emniyet riskini yönetmeye yönelik sistematik bir yaklaşımdır.",
+      "filename": "faa_safety_management_systems.pdf",
+      "pdf_page": 7,
+      "printed_page": "2-1",
+      "label_status": "provisional"
+    },
+    {
+      "id": "nli02",
+      "language": "en",
+      "expected": "entailment",
+      "premise": "An SMS is a formal, top-down, organization-wide approach to managing safety risk and assuring the effectiveness of safety risk controls.",
+      "hypothesis": "An SMS is an approach to managing safety risk.",
+      "filename": "faa_safety_management_systems.pdf",
+      "pdf_page": 7,
+      "printed_page": "2-1",
+      "label_status": "provisional"
+    },
+    {
+      "id": "nli03",
+      "language": "tr",
+      "expected": "contradiction",
+      "premise": "An SMS is a formal, top-down, organization-wide approach to managing safety risk and assuring the effectiveness of safety risk controls.",
+      "hypothesis": "SMS emniyet riskini yönetmeyi amaçlamaz.",
+      "filename": "faa_safety_management_systems.pdf",
+      "pdf_page": 7,
+      "printed_page": "2-1",
+      "label_status": "provisional"
+    },
+    {
+      "id": "nli04",
+      "language": "en",
+      "expected": "contradiction",
+      "premise": "An SMS is a formal, top-down, organization-wide approach to managing safety risk and assuring the effectiveness of safety risk controls.",
+      "hypothesis": "An SMS does not aim to manage safety risk.",
+      "filename": "faa_safety_management_systems.pdf",
+      "pdf_page": 7,
+      "printed_page": "2-1",
+      "label_status": "provisional"
+    },
+    {
+      "id": "nli05",
+      "language": "tr",
+      "expected": "neutral",
+      "premise": "An SMS is a formal, top-down, organization-wide approach to managing safety risk and assuring the effectiveness of safety risk controls.",
+      "hypothesis": "SMS yalnızca bir ülkede zorunludur.",
+      "filename": "faa_safety_management_systems.pdf",
+      "pdf_page": 7,
+      "printed_page": "2-1",
+      "label_status": "provisional"
+    },
+    {
+      "id": "nli06",
+      "language": "en",
+      "expected": "neutral",
+      "premise": "An SMS is a formal, top-down, organization-wide approach to managing safety risk and assuring the effectiveness of safety risk controls.",
+      "hypothesis": "An SMS is mandatory in only one country.",
+      "filename": "faa_safety_management_systems.pdf",
+      "pdf_page": 7,
+      "printed_page": "2-1",
+      "label_status": "provisional"
+    },
+    {
+      "id": "nli07",
+      "language": "tr",
+      "expected": "entailment",
+      "premise": "an SMS is built by structuring safety management around four components: safety policy, Safety Risk Management (SRM), safety assurance, and safety promotion.",
+      "hypothesis": "SMS dört temel bileşen içerir.",
+      "filename": "faa_safety_management_systems.pdf",
+      "pdf_page": 7,
+      "printed_page": "2-1",
+      "label_status": "provisional"
+    },
+    {
+      "id": "nli08",
+      "language": "en",
+      "expected": "entailment",
+      "premise": "an SMS is built by structuring safety management around four components: safety policy, Safety Risk Management (SRM), safety assurance, and safety promotion.",
+      "hypothesis": "An SMS contains four main components.",
+      "filename": "faa_safety_management_systems.pdf",
+      "pdf_page": 7,
+      "printed_page": "2-1",
+      "label_status": "provisional"
+    },
+    {
+      "id": "nli09",
+      "language": "tr",
+      "expected": "contradiction",
+      "premise": "an SMS is built by structuring safety management around four components: safety policy, Safety Risk Management (SRM), safety assurance, and safety promotion.",
+      "hypothesis": "SMS yalnızca iki temel bileşene sahiptir.",
+      "filename": "faa_safety_management_systems.pdf",
+      "pdf_page": 7,
+      "printed_page": "2-1",
+      "label_status": "provisional"
+    },
+    {
+      "id": "nli10",
+      "language": "en",
+      "expected": "contradiction",
+      "premise": "an SMS is built by structuring safety management around four components: safety policy, Safety Risk Management (SRM), safety assurance, and safety promotion.",
+      "hypothesis": "An SMS has only two main components.",
+      "filename": "faa_safety_management_systems.pdf",
+      "pdf_page": 7,
+      "printed_page": "2-1",
+      "label_status": "provisional"
+    },
+    {
+      "id": "nli11",
+      "language": "tr",
+      "expected": "neutral",
+      "premise": "an SMS is built by structuring safety management around four components: safety policy, Safety Risk Management (SRM), safety assurance, and safety promotion.",
+      "hypothesis": "SMS bileşenleri her üç ayda bir denetlenir.",
+      "filename": "faa_safety_management_systems.pdf",
+      "pdf_page": 7,
+      "printed_page": "2-1",
+      "label_status": "provisional"
+    },
+    {
+      "id": "nli12",
+      "language": "en",
+      "expected": "neutral",
+      "premise": "an SMS is built by structuring safety management around four components: safety policy, Safety Risk Management (SRM), safety assurance, and safety promotion.",
+      "hypothesis": "SMS components are audited every three months.",
+      "filename": "faa_safety_management_systems.pdf",
+      "pdf_page": 7,
+      "printed_page": "2-1",
+      "label_status": "provisional"
+    },
+    {
+      "id": "nli13",
+      "language": "tr",
+      "expected": "entailment",
+      "premise": "Simply put, a hazard is a condition that could cause an accident. The probability and predicted severity of the consequences that may result from any hazard is the risk.",
+      "hypothesis": "Risk, tehlikenin etkisinin olasılığı ile öngörülen şiddetinin bileşimidir.",
+      "filename": "faa_risk_management_handbook.pdf",
+      "pdf_page": 19,
+      "printed_page": "3-1",
+      "label_status": "provisional"
+    },
+    {
+      "id": "nli14",
+      "language": "en",
+      "expected": "entailment",
+      "premise": "Simply put, a hazard is a condition that could cause an accident. The probability and predicted severity of the consequences that may result from any hazard is the risk.",
+      "hypothesis": "Risk combines the predicted severity and likelihood of the effect of a hazard.",
+      "filename": "faa_risk_management_handbook.pdf",
+      "pdf_page": 19,
+      "printed_page": "3-1",
+      "label_status": "provisional"
+    },
+    {
+      "id": "nli15",
+      "language": "tr",
+      "expected": "contradiction",
+      "premise": "Simply put, a hazard is a condition that could cause an accident. The probability and predicted severity of the consequences that may result from any hazard is the risk.",
+      "hypothesis": "Risk yalnızca tehlikenin gerçekleşme olasılığıdır, şiddetini içermez.",
+      "filename": "faa_risk_management_handbook.pdf",
+      "pdf_page": 19,
+      "printed_page": "3-1",
+      "label_status": "provisional"
+    },
+    {
+      "id": "nli16",
+      "language": "en",
+      "expected": "contradiction",
+      "premise": "Simply put, a hazard is a condition that could cause an accident. The probability and predicted severity of the consequences that may result from any hazard is the risk.",
+      "hypothesis": "Risk excludes the severity of a hazard’s potential effect.",
+      "filename": "faa_risk_management_handbook.pdf",
+      "pdf_page": 19,
+      "printed_page": "3-1",
+      "label_status": "provisional"
+    },
+    {
+      "id": "nli17",
+      "language": "tr",
+      "expected": "neutral",
+      "premise": "Simply put, a hazard is a condition that could cause an accident. The probability and predicted severity of the consequences that may result from any hazard is the risk.",
+      "hypothesis": "Risk değerlendirmesi her pazartesi yapılır.",
+      "filename": "faa_risk_management_handbook.pdf",
+      "pdf_page": 19,
+      "printed_page": "3-1",
+      "label_status": "provisional"
+    },
+    {
+      "id": "nli18",
+      "language": "en",
+      "expected": "neutral",
+      "premise": "Simply put, a hazard is a condition that could cause an accident. The probability and predicted severity of the consequences that may result from any hazard is the risk.",
+      "hypothesis": "Risk assessments are conducted every Monday.",
+      "filename": "faa_risk_management_handbook.pdf",
+      "pdf_page": 19,
+      "printed_page": "3-1",
+      "label_status": "provisional"
+    },
+    {
+      "id": "nli19",
+      "language": "tr",
+      "expected": "entailment",
+      "premise": "What are the human factors (HF) issues of the operation (e.g., workload, distraction, fatigue, or system complexity)?",
+      "hypothesis": "İş yükü ve yorgunluk insan faktörü konuları arasındadır.",
+      "filename": "faa_safety_management_systems.pdf",
+      "pdf_page": 10,
+      "printed_page": "2-4",
+      "label_status": "provisional"
+    },
+    {
+      "id": "nli20",
+      "language": "en",
+      "expected": "entailment",
+      "premise": "What are the human factors (HF) issues of the operation (e.g., workload, distraction, fatigue, or system complexity)?",
+      "hypothesis": "Workload and fatigue are human factors issues.",
+      "filename": "faa_safety_management_systems.pdf",
+      "pdf_page": 10,
+      "printed_page": "2-4",
+      "label_status": "provisional"
+    },
+    {
+      "id": "nli21",
+      "language": "tr",
+      "expected": "contradiction",
+      "premise": "What are the human factors (HF) issues of the operation (e.g., workload, distraction, fatigue, or system complexity)?",
+      "hypothesis": "Yorgunluk insan faktörleriyle ilgili değildir.",
+      "filename": "faa_safety_management_systems.pdf",
+      "pdf_page": 10,
+      "printed_page": "2-4",
+      "label_status": "provisional"
+    },
+    {
+      "id": "nli22",
+      "language": "en",
+      "expected": "contradiction",
+      "premise": "What are the human factors (HF) issues of the operation (e.g., workload, distraction, fatigue, or system complexity)?",
+      "hypothesis": "Fatigue is unrelated to human factors.",
+      "filename": "faa_safety_management_systems.pdf",
+      "pdf_page": 10,
+      "printed_page": "2-4",
+      "label_status": "provisional"
+    },
+    {
+      "id": "nli23",
+      "language": "tr",
+      "expected": "neutral",
+      "premise": "What are the human factors (HF) issues of the operation (e.g., workload, distraction, fatigue, or system complexity)?",
+      "hypothesis": "Yorgunluk ölçümü günde üç kez yapılmalıdır.",
+      "filename": "faa_safety_management_systems.pdf",
+      "pdf_page": 10,
+      "printed_page": "2-4",
+      "label_status": "provisional"
+    },
+    {
+      "id": "nli24",
+      "language": "en",
+      "expected": "neutral",
+      "premise": "What are the human factors (HF) issues of the operation (e.g., workload, distraction, fatigue, or system complexity)?",
+      "hypothesis": "Fatigue must be measured three times per day.",
+      "filename": "faa_safety_management_systems.pdf",
+      "pdf_page": 10,
+      "printed_page": "2-4",
+      "label_status": "provisional"
+    }
+  ]
+}

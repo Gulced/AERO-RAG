@@ -1,0 +1,15 @@
+{
+  "status": "provisional_unreviewed",
+  "scope": "Geliştirme soruları; referanslar PDF içeriğinden aday sıralamasından bağımsız seçilmiş sayfa düzeyinde başlangıç noktalarıdır, tam chunk ilgililik kümesi değildir.",
+  "grading": {"0": "ilgisiz", "1": "kısmen ilgili", "2": "doğrudan ilgili"},
+  "complete_relevance_set": false,
+  "queries": [
+    {"question":"Havacılıkta Emniyet Yönetim Sistemi (SMS) nedir?", "references":[{"document_id":"faa_sms_ac_120_92d","pdf_page":7,"grade":2,"evidence":"2.1.1 What is an SMS?"}]},
+    {"question":"SMS'in dört temel bileşeni nelerdir?", "references":[{"document_id":"faa_sms_ac_120_92d","pdf_page":7,"grade":2,"evidence":"2.1.1 dört bileşeni listeler"}]},
+    {"question":"Tehlike ve risk arasındaki fark nedir?", "references":[{"document_id":"faa_sms_ac_120_92d","pdf_page":17,"grade":2,"evidence":"3.2.2.2 Hazard ve Risk tanımları"}]},
+    {"question":"Havacılıkta risk azaltma yöntemleri nelerdir?", "references":[{"document_id":"faa_risk_management_faa_h_8083_2a","pdf_page":39,"grade":2,"evidence":"risk mitigation ve IMSAFE"}]},
+    {"question":"İnsan faktörlerinin havacılık emniyetine etkisi nedir?", "references":[{"document_id":"faa_sms_ac_120_92d","pdf_page":10,"grade":1,"evidence":"2.4.1 insan faktörü örnekleri"},{"document_id":"faa_risk_management_faa_h_8083_2a","pdf_page":47,"grade":1,"evidence":"human factors ifadesi; bölüm bağlamı ayrıca incelenmeli"}]},
+    {"question":"Aviation Safety ve Aviation Security arasındaki fark nedir?", "references":[], "note":"Tam iki kavram karşılaştırmasını doğrulayan kaynak henüz belirlenmedi."},
+    {"question":"FAA dokümanlarında 2026 yılına ait toplam uçak kazası sayısı kaçtır?", "references":[], "note":"Mevcut 2022 ve 2024 belgelerinde aranan yıllık toplam doğrulanmadı; ilgili küme eksik olabilir."}
+  ]
+}

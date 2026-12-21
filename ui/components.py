@@ -2,7 +2,7 @@
 import json,sqlite3
 from pathlib import Path
 import streamlit as st
-from src.config import ROOT,DATA,MANIFEST,DB_DIR,COLLECTION
+from src.config import ROOT,DATA,DB_DIR_V2,COLLECTION_V2
 
 WARNING='AERO-RAG akademik araştırma prototipidir. Gerçek uçuş operasyonları veya emniyet kararlarında kullanılmamalıdır.'
 
@@ -10,15 +10,15 @@ def read_json(path,default=None):
     try: return json.loads(Path(path).read_text(encoding='utf-8'))
     except (OSError,ValueError): return default
 
-def manifest(): return read_json(MANIFEST,{})
+def manifest(): return read_json(DB_DIR_V2/'index_manifest.json',{})
 def sources(): return read_json(DATA/'sources.json',[])
 def result_file(name): return read_json(ROOT/'results'/name,None)
 def database_count():
-    p=DB_DIR/'chroma.sqlite3'
+    p=DB_DIR_V2/'chroma.sqlite3'
     if not p.exists(): return None
     try:
         with sqlite3.connect(p.resolve().as_uri()+'?mode=ro',uri=True) as c:
-            row=c.execute('SELECT COUNT(*) FROM embeddings e JOIN segments s ON e.segment_id=s.id JOIN collections c ON s.collection=c.id WHERE c.name=?',(COLLECTION,)).fetchone()
+            row=c.execute('SELECT COUNT(*) FROM embeddings e JOIN segments s ON e.segment_id=s.id JOIN collections c ON s.collection=c.id WHERE c.name=?',(COLLECTION_V2,)).fetchone()
             return row[0]
     except sqlite3.Error: return None
 

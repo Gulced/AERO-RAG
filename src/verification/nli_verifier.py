@@ -1,5 +1,6 @@
 """Yerel NLI worker: öncül=İngilizce kaynak, hipotez=atomik iddia."""
 import time
+from functools import lru_cache
 MODEL='MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli'
 REVISION='0a71e92a985b6e1ad1828cf67ce9c459639c1dca'
 LABELS={'entailment':'SUPPORTED','contradiction':'CONTRADICTED','neutral':'INSUFFICIENT_EVIDENCE'}
@@ -8,12 +9,17 @@ def validate_claim(claim,question=None):
     if not isinstance(claim,str) or not claim.strip() or len(claim.strip())<4: raise ValueError('Anlamlı atomik iddia gerekli.')
     if claim.strip().endswith('?') or (question and claim.strip().casefold()==question.strip().casefold()): raise ValueError('Soru, doğrulanacak iddia değildir.')
 
-def scan(items,on_item=None):
-    import torch
+@lru_cache(maxsize=1)
+def _load():
     from transformers import AutoTokenizer,AutoModelForSequenceClassification
-    started=time.perf_counter()
     tokenizer=AutoTokenizer.from_pretrained(MODEL,revision=REVISION,local_files_only=True,trust_remote_code=False)
     model=AutoModelForSequenceClassification.from_pretrained(MODEL,revision=REVISION,local_files_only=True,trust_remote_code=False).to('cpu').eval()
+    return tokenizer,model
+
+def scan(items,on_item=None):
+    import torch
+    started=time.perf_counter()
+    tokenizer,model=_load()
     load_seconds=time.perf_counter()-started
     labels={int(k):str(v).lower() for k,v in model.config.id2label.items()}
     if set(labels.values())!=set(LABELS) or len(labels)!=3: raise ValueError('NLI sınıf eşleşmesi doğrulanamadı.')

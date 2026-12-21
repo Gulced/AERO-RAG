@@ -1,9 +1,7 @@
 {
-  "summary": "49/49 pytest testi geçti; E5 entegrasyonları dahil",
-  "passed": 49,
+  "summary": "123/123 pytest testi geçti (model yüklemeyen testler ve E5 entegrasyonu); canlı arayüz tarayıcıda 4 soru ve 1 injection denemesiyle sınandı",
+  "passed": 123,
   "command": "python -m pytest -q",
-  "measured_at": "2026-11-26T16:39:41.243089+03:00",
-  "scope": "Tam pytest takımı; model kurulumu veya yeni model indirme yok.",
-  "warnings": 6,
-  "elapsed_seconds": 7.02
+  "measured_at": "2026-12-22",
+  "scope": "Otomatik testler model üretimini kapsamaz; gerçek model cevapları results/assistant_*.json dosyalarındadır."
 }

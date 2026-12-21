@@ -8,6 +8,7 @@ __pycache__/
 .env
 .env.*
 data/chroma_db/
+data/chroma_db_v2/
 data/pdfs/
 data/chroma_db_pre_*/
 # Credentials, local settings and model weights
@@ -29,6 +30,12 @@ secrets.*
 # Explicitly reviewed experiment results
 !results/
 results/*
+!results/retrieval_eval_v2.json
+!results/assistant_development.json
+!results/assistant_held_out.json
+!results/method_comparison.json
+!results/safety_gate_check.json
+!results/example_questions.json
 !results/generation_smoke_test.json
 !results/generation_improvement_test.json
 !results/retrieval_smoke_test.json

@@ -38,7 +38,7 @@ def run_worker(request,timeout=300):
                     dt=max(current['time']-previous['time'],.001)
                     rate=(max(0,current['swapins']-previous['swapins'])+max(0,current['swapouts']-previous['swapouts']))*current['page_size']/dt
                     high=high+1 if rate>=4*1024**2 else 0; low=low+1 if current['free_percent']<20 else 0
-                    if high>=2 or low>=2:
+                    if (high>=2 and low>=2) or current['free_percent']<10:
                         reason.append(f'Sürekli bellek baskısı: yüksek swap {high}, düşük bellek {low}'); proc.terminate(); return
                 previous=current
             except Exception as exc:

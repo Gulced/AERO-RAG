@@ -7,6 +7,15 @@ def render():
     section_label('DENEYLER / BULGULAR');st.title('Deney ve Karşılaştırma Merkezi')
     st.caption('Yalnızca kaydedilmiş deneylerden elde edilen ölçümler; kapsamlı başarı değerlendirmesi değildir.')
     st.info('İnsan tarafından doğrulanmış tam referans kümesi yok. Bu nedenle doğruluk oranı gösterilmiyor.')
+    v2=result_file('retrieval_eval_v2.json')
+    if v2:
+        st.subheader('Arama kalitesi · güncel yöntem')
+        names={'v1_cosine':'Eski indeks · yalnız kosinüs','v1_rerank':'Eski indeks · reranker','v2_cosine':'Temiz indeks · kosinüs','v2_rerank':'Temiz indeks · reranker','v2_bilingual_rerank':'Temiz indeks · iki dilli + reranker'}
+        for split,title in (('held_out','Ayrılmış sorular'),('development','Geliştirme soruları')):
+            group=v2['summary'][split]
+            st.markdown(f"**{title}** · {group['queries']} soru · k={v2['k']}")
+            st.dataframe(pd.DataFrame([{'Yöntem':names[n],'İsabet':m['hit'],'Recall':m['recall'],'MRR':m['mrr'],'nDCG':m['ndcg']} for n,m in group['variants'].items()]),hide_index=True,width='stretch')
+        st.caption('Sayfa düzeyinde etiketler yapay zekâ yardımcısı tarafından hazırlandı; insan tarafından doğrulanmadı.')
     st.subheader('PDF, indeks ve embedding')
     index=manifest().get('statistics',{})
     if index:

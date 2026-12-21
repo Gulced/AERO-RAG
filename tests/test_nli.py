@@ -25,8 +25,8 @@ def test_nli_ui_manual_claim_without_model(monkeypatch):
         def answer(self,*args,**kwargs):return {'mode':'rag','answer':'Yanıt','selected_chunks':[{'source_id':'S1','text':'source text','pdf_page':1,'printed_page':'1','document_title':'FAA'}],'citations':[]}
     monkeypatch.setattr(assistant,'SequentialEngine',Fake)
     monkeypatch.setattr(seq,'run_worker',lambda req:({'model':'test-model','items':[{'nli_label':'neutral','score':0.9,'decision':'INSUFFICIENT_EVIDENCE','elapsed_seconds':0.01}]},{}))
-    app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/'app.py'),default_timeout=15).run()
-    app.radio[0].set_value('Yapay Zekâ Asistanı').run();app.text_area[0].set_value('Soru');app.button[0].click().run()
+    app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/'app.py'),default_timeout=15);app.session_state['assistant_view']='Karşılaştırmalı Deney';app.run()
+    app.sidebar.radio[0].set_value('Yapay Zekâ Asistanı').run();app.text_area[0].set_value('Soru');app.button[0].click().run()
     next(x for x in app.text_area if x.label=='Atomik iddia').set_value('Doğrulanacak iddia')
     next(x for x in app.button if x.label=='Yerel NLI ile denetle').click().run()
     assert not app.exception and any('INSUFFICIENT_EVIDENCE' in str(x.value) for x in app.markdown)

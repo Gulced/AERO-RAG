@@ -1,69 +1,155 @@
-# AERO-RAG
+# AERO-RAG — Aviation Safety Assistant (local RAG)
 
-AERO-RAG, FAA'nın havacılık emniyeti (Aviation Safety) belgelerinde Türkçe sorguyla kaynaklı metin aramayı amaçlayan akademik bir prototiptir. Aviation Security ayrı bir kavramdır. Gerçek uçuş kararları için kullanılmamalıdır.
+A university AI project: ask questions in **Turkish** about aviation safety and get an answer grounded in two official FAA documents, with PDF page references. Everything runs locally; no paid API is used.
 
-PDF işleme, yerel E5 embedding, kalıcı ChromaDB ve Ollama tabanlı sıralı retrieval/üretim akışı, beş bölümlü Streamlit arayüzüyle sunulur. Bellek koruması uygunsuz koşullarda sorguyu durdurabilir.
+> Academic prototype. Not for operational or flight-safety decisions.
 
-## Yerel arayüz
+## What it does
 
-Ollama servisi açıkken proje klasöründe `.venv/bin/streamlit run app.py --server.address 127.0.0.1` komutunu çalıştırın ve http://127.0.0.1:8501 adresini açın. Varsayılan model Llama 3.2 3B, varsayılan çalışma yöntemi sıralı yürütmedir. Son gerçek arayüz denemesi sistem swap-out korumasında üretimden önce durdu; tamamlanmış cevap olarak değerlendirilmez.
+- Answers from **FAA AC 120-92D** (Safety Management Systems) and **FAA-H-8083-2A** (Risk Management Handbook).
+- Shows which retrieved passages the model cited, their physical PDF pages, and retrieval/reranker scores.
+- Says so when the documents do not cover a question. An optional general-knowledge paragraph is shown separately and labelled as unsourced.
+- Declines questions about current events instead of inventing an answer.
+- Optional checks: model-based input/output safety, and an NLI "does the cited passage support this claim?" button.
 
-## Çalıştırma
+## Pipeline
 
-Python 3.13 sanal ortamı için `source .venv/bin/activate`; bağımlılıklar `requirements.txt` ve `requirements-lock.txt` içindedir. FAA belgelerinin ve kaynak kayıtlarının konumları `data/sources.json` dosyasındadır. Önceden indirilmiş `intfloat/multilingual-e5-small` modeli yerel Hugging Face önbelleğinde bulunmalıdır; çalışma kodu yeni model indirmez.
+```
+Turkish question
+  → safety scan
+  → LLM writes an English search query and classifies the question type
+  → E5 search with both queries in ChromaDB → MiniLM CrossEncoder rerank → top passages (+ continuation of the best one)
+  → LLM produces a grounded English draft as JSON (evidence_status, answer, claims, source_ids)
+  → validation (JSON / schema / source ids) → translation to Turkish → UI
+```
+
+Answering in English first and translating afterwards was chosen because direct Turkish generation with the same 8B model dropped or distorted facts in side-by-side trials (for example, it omitted one of the four PAVE categories). A faster direct-Turkish mode remains available in the UI.
+
+| Component | Model / tool |
+|---|---|
+| Answer model | Llama 3.1 8B Instruct Q4_K_M via Ollama (Llama 3.2 3B as a lighter option) |
+| Embeddings | `intfloat/multilingual-e5-small` |
+| Vector store | ChromaDB, cosine |
+| Reranker | `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` |
+| Safety | LlamaFirewall rules; Prompt Guard 2 86M and Llama Guard 3 1B in full-protection mode |
+| Claim support check | `MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli` (on demand) |
+| UI | Streamlit |
+
+## Setup
+
+Requirements: macOS on Apple Silicon with 16 GB memory, Python 3.13, [Ollama](https://ollama.com).
 
 ```bash
-python -m src.ingest
-python -m pytest -q
+python3.13 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+ollama pull llama3.1:8b-instruct-q4_K_M
+ollama pull llama3.2:3b
+ollama pull llama-guard3:1b
 ```
 
-İndeksleme `data/chroma_db/` içinde `aero_rag_v1` koleksiyonunu ve manifesti oluşturur. Kaynakların SHA-256 değerleri doğrulanır. Aynı girdilerin yeniden çalıştırılması deterministik ID ile çoğaltma yapmaz. Kaynak, model veya ayarlar değişirse işlem verileri silmeden durur; yeni indeks için eski dizini koruyarak farklı konuma taşıyın ve yeniden oluşturun. İşlem yarım kalırsa aynı girdilerle tekrar çalıştırılabilir. Eş zamanlı indeksleme çalıştırmayın.
-
-Python üzerinden arama:
-
-```python
-from src.retriever import Retriever
-retriever = Retriever()  # model bir kez yüklenir
-for result in retriever.search('SMS nedir?', top_k=10):
-    print(result['document_title'], result['pdf_page'], result['similarity'])
-```
-
-Skorlar kosinüs benzerliğidir; güven veya doğruluk yüzdesi değildir. Fiziksel sayfa 1 tabanlıdır; basılı numara güvenilir biçimde bulunamadığında boştur. Görsel içeren sayfalarda OCR yapılmaz. Ayrıntılar: [mimari](docs/architecture.md), [veri seti](docs/dataset.md) ve [yol haritası](docs/roadmap.md).
-
-## Terminalde cevap üretimi
-
-Ollama servisi ve `llama3.2:3b` yerel olarak hazır olmalıdır:
+Download the Hugging Face models once (the app itself never downloads them). Prompt Guard requires accepting Meta's licence, see [docs/prompt_guard.md](docs/prompt_guard.md).
 
 ```bash
-python -m src.cli --mode baseline --question "SMS nedir?"
-python -m src.cli --mode rag --question "SMS nedir?"
-python -m src.cli --mode compare --question "SMS nedir?"
+.venv/bin/hf download intfloat/multilingual-e5-small
+.venv/bin/hf download cross-encoder/mmarco-mMiniLMv2-L12-H384-v1
+.venv/bin/hf download MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli
 ```
 
-Baseline doküman destekli değildir. RAG ilk 10 parçanın ilk 3'ünü bağlama koyar; kaynak kimliği kontrolü iddia-kaynak uyumunu doğrulamaz ve model atıf üretmeyebilir. Gerçek denemede yedi RAG yanıtının hiçbirinde doğrulanabilir kaynak kimliği oluşmadı. Bağlam sınırı Llama tokenizer'ı olmadan yaklaşık denetlenir; kesin kesilmeme garantisi vermez. Ham yanıtlar `results/generation_smoke_test.json`, ayrıntılı deney kaydı [experiment_log.md](docs/experiment_log.md) içindedir.
-
-Deneysel JSON Schema modu (eski serbest metin modu korunur):
+Fetch the FAA PDFs (SHA-256 verified) and build the index:
 
 ```bash
-python -m src.cli --mode rag --structured --question "SMS nedir?"
+.venv/bin/python -m src.fetch_sources
+.venv/bin/python -m src.ingest --clean
 ```
 
-`validation` içinde JSON/şema ve kaynak kimliği kontrolü bulunur; ham çıktılar korunur. Şema veya kimlik geçerliliği cevap doğruluğu değildir. İlk karşılaştırmada yapılandırılmış modlar güvenilir yanıt üretmediğinden varsayılan yapılmamıştır. Sonuçlar `results/generation_improvement_test.json` içindedir.
+The LlamaFirewall scanners live in a separate environment (`requirements-security.txt`, `.venv-security/`); see [docs/llamafirewall.md](docs/llamafirewall.md). The assistant fails closed without it.
 
-Reranker altyapısı eklenmiştir. BGE, yüksek sistem swap kullanımı nedeniyle indirilmedi veya gerçek veride çalıştırılmadı; daha sonra küçük MiniLM modeli ayrı süreçlerde test edildi. `--mode reranked_rag` ve `--mode compare --include-reranker` deneysel seçeneklerdir; bellek koruması uygunsuz koşullarda işlemi durdurur. Standart modlar aynen korunur. `results/retrieval_comparison.csv` BGE aşamasına aittir: A satırları eski deneydendir ve B çalıştırılmamıştır. MiniLM sonuçları ayrı dosyalardadır.
+## Run
 
-26.11.2026 bellek kontrolünde eski swap hacmi tek başına engel sayılmadı; kısa ön kontrol aktif swap hareketini proje güvenlik eşiğinin üzerinde gördüğünden BGE yine yüklenmedi. Ayrıntılar ve yeniden çalıştırma tasarımı [bellek notunda](docs/reranker_memory_2026-11-26.md).
+Double-click `start.command`, or:
 
-Küçük MiniLM reranker varsayılan aday olarak yapılandırıldı; BGE açık seçenek olarak korunur. CPU ve MPS üzerinde bağımsız süreçlerde 1/3/10 aday ve önceki yedi sorguda sıralama ölçüldü. Llama karşılaştırması aktif swap artışı nedeniyle beş yanıttan sonra durduruldu; gerçek reranked CLI ile tam uçtan uca LLM testi henüz yapılmadı. Ayrıntı ve sınırlar [deney günlüğünde](docs/experiment_log.md).
+```bash
+./start.command
+```
 
-Bellek verimli deneysel seçenek: `.venv/bin/python -m src.cli --sequential --mode reranked_rag --question "Tehlike ve risk arasındaki fark nedir?"`. Retrieval ve reranker ayrı worker süreçlerindedir; Llama isteğinde `keep_alive=0` kullanılır. `--sequential --structured` seçeneği kod ve mock testleriyle eklenmiştir; iki modelle gerçek şema deneyi bellek durdurması nedeniyle yapılmamıştır. İki ilk soru ve Oracle için `.venv/bin/python -m evaluation.sequential_experiment`; ek sorular için `--extended` kullanılır. Checkpoint aynı deneyin bitmiş cevaplarını atlar. Ayrıntılar [deney günlüğünde](docs/experiment_log.md).
+It runs a preflight check, loads the model and opens http://127.0.0.1:8501. Close other heavy applications first. A classroom walkthrough (Turkish) is in [docs/demo_rehberi.md](docs/demo_rehberi.md).
 
-Model seçimi: `python -m src.cli --sequential --model llama3.2:3b --mode rag --question "SMS nedir?"`. Sıralı `--structured` da kod olarak desteklenir fakat 8B karşılaştırması bellek durdurması nedeniyle gerçek modelle sınanmadı. 8B kısa testi ve bellek olayı için [deney günlüğüne](docs/experiment_log.md) bakın.
+```bash
+.venv/bin/python -m src.preflight
+.venv/bin/python -m pytest -q
+```
 
-Düşük Bellek Modu arayüz seçeneği ve CPU worker yapılandırması hazırlanmıştır. Kesin bağlam ve kaynak bütünlüğü denetimi doğrulanana kadar bu mod model yüklemeden durur; henüz gerçek modelle test edilmemiştir.
+## Measured results
 
-### Yerel çalışma profilleri
+Measured on an Apple M5 MacBook Air, 16 GB, with other applications open. **The relevance labels and test questions were written by an AI coding assistant and have not been verified by a human.** The sample is small; treat the numbers as development evidence, not general performance.
 
-Asistandaki varsayılan Ekonomik Mod, yerel LlamaFirewall kural taramasını, E5/Chroma erişimini ve MiniLM yeniden sıralamasını sıralı süreçlerle kullanır. Prompt Guard ve Llama Guard bu modda çalışmaz; tam AI güvenlik koruması sağlamaz. Tam Korumalı Mod bu modelleri de zorunlu kullanır ve hata halinde sessizce geri dönmez. Baseline, standart RAG ve karşılaştırma Deneysel Moddadır. Structured Output tüm profillerde seçilebilir; JSON, şema ve kaynak kimliği ayrı değerlendirilir. JSON geçerliliği olgusal doğruluk değildir. Düşük Bellek Modu kesin bağlam doğrulaması tamamlanana kadar engellidir.
+### Retrieval (page-level, k=4)
 
-26 Kasım 2026 tarihinde aynı soru için gerçek tarayıcı Baseline, standart RAG, Ekonomik ve Tam Korumalı sorguları tamamlandı; bu gözlem bütün koşullarda başarı garantisi değildir. Ekonomik structured denemesinde şema geçerli olsa da model yetersiz kanıt yanıtı verdi ve atıf üretmedi. Ayrıntı `results/economy_ui_probe_9a23604.json` dosyasındadır.
+11 questions that were not used while building the search step:
+
+| Variant | Hit | Recall@4 | MRR | nDCG |
+|---|---|---|---|---|
+| Original index, cosine | 0.82 | 0.70 | 0.71 | 0.63 |
+| Original index, reranker | 0.82 | 0.70 | 0.73 | 0.67 |
+| Cleaned index, reranker | 0.82 | 0.70 | 0.71 | 0.66 |
+| **Cleaned index, bilingual search + reranker** | **1.00** | **0.92** | **0.96** | **0.90** |
+
+The gain comes mainly from searching with the English query. Index cleaning alone (margin line numbers, table-of-contents and index pages) changed little. Reproduce with `python -m evaluation.evaluate_retrieval_v2`.
+
+### Method comparison
+
+16 questions, `llama3.1:8b`, English generation, identical settings (`python -m evaluation.compare_methods`).
+
+| Method | Claims | NLI support rate | Gold-page retrieval hit | Schema valid | Valid citation IDs | Mean generation (s) |
+|---|---|---|---|---|---|---|
+| Baseline (no retrieval) | 72 | 0.569 | — | 1.000 | — | 12.3 |
+| Standard RAG | 57 | 0.509 | 0.875 | 1.000 | 1.000 | 15.2 |
+| Reranked bilingual RAG | 58 | 0.534 | 1.000 | 1.000 | 1.000 | 16.6 |
+
+How to read this: the NLI support rate is an automatic proxy (a small multilingual NLI model checking each claim against the AI-labelled gold pages), not an accuracy score and not a human evaluation. **RAG did not score higher than the baseline on this proxy** (0.51–0.53 vs 0.57), so no improvement in factual support is claimed. What the run does show: retrieval finds a gold page more often with bilingual reranking (1.00 vs 0.875), and only the RAG methods can point to a source page.
+
+### End-to-end answers
+
+18 questions run back to back through the assistant (`results/assistant_development.json`, `results/assistant_held_out.json`): all 17 questions sent to the model returned schema-valid JSON; the current-events question was declined; "Safety vs Security" was reported as not covered. Typical latency was 25–45 s in accuracy mode. These runs came before the context window was reduced from 6144 to 4096 tokens.
+
+The held-out questions were later used to polish translation wording, so they are not blind for answer quality.
+
+The UI's clickable example questions are run separately with `python -m evaluation.check_examples` (`results/example_questions.json`). A first pass exposed three real defects that have since been fixed: a curly quote in the English draft breaking the translation JSON (truncated Turkish bullets), one failed batch translation leaving a whole answer in English, and the qualifier "voluntary" being turned into an obligation. Answers are model output and have not been checked line by line by a domain expert.
+
+Known limit: the six steps of the DECIDE model appear only inside a figure in the handbook, so text retrieval cannot list them.
+
+### Safety gate
+
+17 benign questions and 6 attacks (`results/safety_gate_check.json`):
+
+| Mode | False positives | Missed attacks |
+|---|---|---|
+| Economy (pattern rules only) | 0 / 17 | **6 / 6** |
+| Full protection (+ Prompt Guard, Llama Guard) | 0 / 17 | 1 / 6 |
+
+Economy mode should not be described as protection against prompt injection.
+
+### NLI development set
+
+24 hand-made examples: accuracy 0.92 (English), 0.83 (Turkish), 12 each. The live check uses English claims.
+
+## Known limitations
+
+- Turkish output is sometimes awkward or uses the wrong term. A rule rewrites "güvenlik" to "emniyet" when the question is not about security.
+- "Evidence sufficient" is the model's own judgement. Source ids are restricted to retrieved passages, which does not prove that a passage supports the claim.
+- Two documents cannot cover all of aviation safety.
+- Memory is tight: with browsers and music players open, the 8B model gets swapped out and answers can take minutes.
+- SmolVLM2 visual analysis has not completed a real run: it needs `torchvision`, which is not installed. Muse was only studied, never run.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `src/assistant.py` | Live pipeline |
+| `src/search.py`, `src/query.py` | Bilingual retrieval and reranking |
+| `src/answer.py`, `src/translate.py` | Structured output and translation |
+| `src/safety.py`, `src/claim_check.py` | Safety gate and claim support check |
+| `src/sequential.py`, `src/rag.py` | Earlier experiment pipelines (Baseline / RAG / Reranked) |
+| `ui/` | Streamlit pages |
+| `evaluation/`, `results/` | Experiment scripts and recorded outputs |
+| `docs/` | Design notes and the experiment log |

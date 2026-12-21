@@ -1,0 +1,356 @@
+{
+  "model": "llama3.1:8b-instruct-q4_K_M",
+  "split": "development",
+  "rows": [
+    {
+      "question": "SMS nedir?",
+      "english_query": "What is SMS in aviation?",
+      "question_type": "aviation",
+      "evidence_status": "sufficient",
+      "answer": "{1.} Bir SMS, emniyet riskini yönetmek ve emniyet risk kontrolünün etkinliğini güvence altına almak için resmi, yukarıdan aşağıya ve tüm kuruluşun içinde bir yaklaşımdir.",
+      "claims": [
+        {
+          "text": "{2.} Bir SMS, emniyet politikası, emniyet riski yönetimi (SRM), emniyet güvencesi ve emniyetin teşviki etrafında emniyet yönetimini yapılandırmak suretiyle inşa edilir.",
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        },
+        {
+          "text": "{3.} Bir SMS, sistem emniyetini sağlamak için tüm kuruluşun kapsamlı ve önleyici bir yaklaşımdır.",
+          "source_ids": [
+            "S4"
+          ]
+        }
+      ],
+      "general_answer": null,
+      "citations": [
+        {
+          "source_id": "S1",
+          "document_title": "Safety Management Systems for Aviation Service Providers",
+          "pdf_page": 7,
+          "printed_page": "2-1",
+          "chunk_id": "c528948c80b04c7e6073f0731b8de0c50f7cf73ea07c55d61d4b895a5c1059ab",
+          "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf"
+        },
+        {
+          "source_id": "S2",
+          "document_title": "Safety Management Systems for Aviation Service Providers",
+          "pdf_page": 7,
+          "printed_page": "2-1",
+          "chunk_id": "e6c9dfd631cd2f75033dd637a64715c68e57052cefbb5c1b181a5ad63332678a",
+          "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf"
+        },
+        {
+          "source_id": "S4",
+          "document_title": "Safety Management Systems for Aviation Service Providers",
+          "pdf_page": 1,
+          "printed_page": "",
+          "chunk_id": "397d283fcf005950fdf30911963a8a8ffb3caf3dfe502c3ccbfb94b5f7708f6a",
+          "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf"
+        }
+      ],
+      "total_latency_ms": 18479.44516595453,
+      "generation_latency_ms": 9664.575250120834,
+      "translation_latency_ms": 6543.590249959379,
+      "translation_complete": true,
+      "english_answer": {
+        "answer": "An SMS is a formal, top-down, organization-wide approach to managing safety risk and assuring the effectiveness of safety risk controls.",
+        "claims": [
+          "An SMS is built by structuring safety management around four components: safety policy, Safety Risk Management (SRM), safety assurance, and safety promotion.",
+          "An SMS is an organization-wide, comprehensive, and preventive approach to ensuring system safety."
+        ]
+      },
+      "eval_count": 138,
+      "prompt_eval_count": 1826,
+      "json_valid": true,
+      "schema_valid": true
+    },
+    {
+      "question": "SMS'in dört temel bileşeni nelerdir?",
+      "english_query": "What are the four main components of SMS?",
+      "question_type": "aviation",
+      "evidence_status": "sufficient",
+      "answer": "{1. Havacılıkta SMS'nin dört ana bileşeni: emniyet politikası, Emniyet Risk Yönetimi (SRM), emniyet güvencesi ve emniyetin teşviki'dir.}",
+      "claims": [
+        {
+          "text": "{2. Emniyet politikası, bir havacılık kuruluşunun hedefleri, sorumlulukları atar ve kuruluşun ve çalışanların standartlarını belirler.}",
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        },
+        {
+          "text": "{3. Emniyet Risk Yönetimi (SRM), bir havacılık kuruluşunun sistemlerinin ve işletme ortamının tam bir anlayışına dayalı olarak riski azaltmak ve tehlikeleri tanımlamak için bir karar verme süreci sağlar.}",
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        },
+        {
+          "text": "{4. Emniyet güvencesi, havacılık kuruluşlarına sistemin tanımlanmış emniyet hedeflerini karşıladığı ve uygulanan azaltma veya mevcut risk kontrolülerin çalışıp çalışmadığını kanıtlamak için gerekli süreçleri sağlar.}",
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        },
+        {
+          "text": "{5. Emniyetin teşviki, çalışanların emniyet sorumlulukları ve havacılık kuruluşunun emniyet politikaları ve beklentileri, raporlama prosedürleri ve risk kontrolü hakkında sağlam bir anlayışa sahip olmasını sağlar.}",
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        }
+      ],
+      "general_answer": null,
+      "citations": [
+        {
+          "source_id": "S1",
+          "document_title": "Safety Management Systems for Aviation Service Providers",
+          "pdf_page": 7,
+          "printed_page": "2-1",
+          "chunk_id": "c528948c80b04c7e6073f0731b8de0c50f7cf73ea07c55d61d4b895a5c1059ab",
+          "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf"
+        },
+        {
+          "source_id": "S2",
+          "document_title": "Safety Management Systems for Aviation Service Providers",
+          "pdf_page": 7,
+          "printed_page": "2-1",
+          "chunk_id": "e6c9dfd631cd2f75033dd637a64715c68e57052cefbb5c1b181a5ad63332678a",
+          "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf"
+        }
+      ],
+      "total_latency_ms": 28005.37041691132,
+      "generation_latency_ms": 13410.7824168168,
+      "translation_latency_ms": 12857.600916875526,
+      "translation_complete": true,
+      "english_answer": {
+        "answer": "The four main components of SMS are: safety policy, Safety Risk Management (SRM), safety assurance, and safety promotion.",
+        "claims": [
+          "Safety policy is where an aviation organization sets objectives, assigns responsibilities, and sets standards for the organization and employees.",
+          "Safety Risk Management (SRM) provides a decision-making process for identifying hazards and mitigating risk based on a thorough understanding of the organization’s systems and their operating environment.",
+          "Safety assurance provides aviation organizations with the necessary processes to promote confidence that the system is meeting defined safety objectives and that implemented mitigations or existing risk controls are working.",
+          "Safety promotion is designed to ensure that employees have a solid understanding regarding their safety responsibilities and the aviation organization’s safety policies and expectations, reporting procedures, and risk controls."
+        ]
+      },
+      "eval_count": 259,
+      "prompt_eval_count": 1907,
+      "json_valid": true,
+      "schema_valid": true
+    },
+    {
+      "question": "Tehlike ve risk arasındaki fark nedir?",
+      "english_query": "What is the difference between hazard and risk in aviation safety management?",
+      "question_type": "aviation",
+      "evidence_status": "sufficient",
+      "answer": "{1. Tehlike, bir olay veya uçak kazası neden olabilecek veya katkıda bulunabilecek bir durum veya nesnedir. Risk, bir tehlikenin potansiyel etkisi üzerindeki tahmin edilen şiddetin ve olasılığın bir bileşimidir.}",
+      "claims": [
+        {
+          "text": "{2. Tehlike, bir olay veya uçak kazası neden olabilecek veya katkıda bulunabilecek bir durum veya nesnedir.}",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "{3. Risk, bir tehlikenin potansiyel etkisi üzerindeki tahmin edilen şiddetin ve olasılığın bir bileşimidir.}",
+          "source_ids": [
+            "S1"
+          ]
+        }
+      ],
+      "general_answer": null,
+      "citations": [
+        {
+          "source_id": "S1",
+          "document_title": "Safety Management Systems for Aviation Service Providers",
+          "pdf_page": 17,
+          "printed_page": "3-3",
+          "chunk_id": "fd22d81634bc6d8cdb9ef09d7cf65897f488361f03a42a1e81f6899aad623b8d",
+          "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf"
+        }
+      ],
+      "total_latency_ms": 19138.55466595851,
+      "generation_latency_ms": 10270.049500046298,
+      "translation_latency_ms": 6593.573291087523,
+      "translation_complete": true,
+      "english_answer": {
+        "answer": "A hazard is a condition or object that could foreseeably cause or contribute to an incident or aircraft accident, while risk is the composite of predicted severity and likelihood of the potential effect of a hazard.",
+        "claims": [
+          "A hazard is a condition or object that could foreseeably cause or contribute to an incident or aircraft accident.",
+          "Risk is the composite of predicted severity and likelihood of the potential effect of a hazard."
+        ]
+      },
+      "eval_count": 138,
+      "prompt_eval_count": 1683,
+      "json_valid": true,
+      "schema_valid": true
+    },
+    {
+      "question": "Risk azaltma nedir?",
+      "english_query": "What is risk mitigation in the context of the Safety Management System (SMS) in FAA aviation safety manuals?",
+      "question_type": "aviation",
+      "evidence_status": "sufficient",
+      "answer": "{1. Tehlike riskini azaltma, FAA havacılık emniyet el kitaplarında emniyet yönetim sistemi (SMS) bağlamında, potansiyel tehlikelerin muhtemel etkilerinin olasılığını veya tahmin edilen şiddetini azaltmaya refer edilir.}",
+      "claims": [
+        {
+          "text": "{2. Tehlike riskini azaltma, potansiyel tehlikelerin muhtemel etkilerinin olasılığını veya tahmin edilen şiddetini azaltır.}",
+          "source_ids": [
+            "S4",
+            "S5"
+          ]
+        },
+        {
+          "text": "{3. Yüksek (kırmızı) ve ciddi (sarı) riskler azaltılmalıdır.}",
+          "source_ids": [
+            "S4"
+          ]
+        },
+        {
+          "text": "{4. Tehlike riskini azaltma, aynı zamanda bir pilotun, kabul edilemez risklere maruz kalacağı bir uçuşu gerçekleştirmeye veya tamamlamaya izin verebilir.}",
+          "source_ids": [
+            "S4"
+          ]
+        }
+      ],
+      "general_answer": null,
+      "citations": [
+        {
+          "source_id": "S4",
+          "document_title": "Risk Management Handbook",
+          "pdf_page": 39,
+          "printed_page": "5-1",
+          "chunk_id": "3f0ef0da8378cba8516afbd0212b21b0c557c8741657483dd969c11fd4ca8c05",
+          "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a"
+        },
+        {
+          "source_id": "S5",
+          "document_title": "Safety Management Systems for Aviation Service Providers",
+          "pdf_page": 18,
+          "printed_page": "3-4",
+          "chunk_id": "6ec8fbfc15ec05ffe2e061058852ba32a4049e60c49ada5b6918e8cd37281f1f",
+          "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf"
+        }
+      ],
+      "total_latency_ms": 25092.208666028455,
+      "generation_latency_ms": 12769.757499918342,
+      "translation_latency_ms": 9319.266666891053,
+      "translation_complete": true,
+      "english_answer": {
+        "answer": "Risk mitigation in the context of the Safety Management System (SMS) in FAA aviation safety manuals refers to reducing the likelihood or predicted severity of potential effects of hazards.",
+        "claims": [
+          "Risk mitigation reduces the likelihood or predicted severity of potential effects of hazards.",
+          "High (red) and serious (yellow) risks should be mitigated.",
+          "Risk mitigation may also allow a pilot to undertake or complete a flight that would otherwise be subject to unacceptable risks."
+        ]
+      },
+      "eval_count": 166,
+      "prompt_eval_count": 1825,
+      "json_valid": true,
+      "schema_valid": true
+    },
+    {
+      "question": "Havacılık emniyetinde insan faktörlerinin rolü nedir?",
+      "english_query": "What is the role of human factors in aviation safety?",
+      "question_type": "aviation",
+      "evidence_status": "sufficient",
+      "answer": "{1.} İnsan faktörleri, bireysel performansın yanı sıra takım veya kruv performansını etkileyen değişkenleri içerir ve makinelerle birlikte çalışan insanları inceleyen uygulamalı bir bilimdir.",
+      "claims": [
+        {
+          "text": "{2.} İnsan faktörleri, insan performansını optimize etmek ve insan hatalarını azaltmak için odaklanmış bir disiplindir.",
+          "source_ids": [
+            "S1",
+            "S4"
+          ]
+        },
+        {
+          "text": "{3.} İnsan faktörleri, bireysel performansın yanı sıra takım veya kruv performansını etkileyen değişkenleri içerir.",
+          "source_ids": [
+            "S1",
+            "S4"
+          ]
+        },
+        {
+          "text": "{4.} İnsan faktörleri, makinelerle birlikte çalışan insanları inceleyen uygulamalı bir bilimdir.",
+          "source_ids": [
+            "S1",
+            "S4"
+          ]
+        }
+      ],
+      "general_answer": null,
+      "citations": [
+        {
+          "source_id": "S1",
+          "document_title": "Risk Management Handbook",
+          "pdf_page": 74,
+          "printed_page": "",
+          "chunk_id": "10606539781a31ec776fd7567da1d6b7c22dca6feac6aa66cd33bf1abdcd7442",
+          "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a"
+        },
+        {
+          "source_id": "S4",
+          "document_title": "Risk Management Handbook",
+          "pdf_page": 74,
+          "printed_page": "",
+          "chunk_id": "b8f4782abad63f98d4c9cae72b28a93354ef8f236b8b8ef81905b6f66d52a339",
+          "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a"
+        }
+      ],
+      "total_latency_ms": 26073.676500003785,
+      "generation_latency_ms": 13909.31324986741,
+      "translation_latency_ms": 9674.181208014488,
+      "translation_complete": true,
+      "english_answer": {
+        "answer": "Human factors involve variables that influence individual performance, as well as team or crew performance, and is the applied science which studies people working together in concert with machines.",
+        "claims": [
+          "Human factors is a multidisciplinary field devoted to optimizing human performance and reducing human error.",
+          "Human factors involve variables that influence individual performance, as well as team or crew performance.",
+          "Human factors is the applied science which studies people working together in concert with machines."
+        ]
+      },
+      "eval_count": 174,
+      "prompt_eval_count": 1650,
+      "json_valid": true,
+      "schema_valid": true
+    },
+    {
+      "question": "Safety ve Security arasındaki fark nedir?",
+      "english_query": "What is the difference between safety and security in the context of the FAA Safety Management System (SMS)?",
+      "question_type": "aviation",
+      "evidence_status": "insufficient",
+      "answer": "FAA belgelerinden getirilen parçalar bu soruyu cevaplamak için yeterli bilgi içermiyor. Kaynaklarda geçmeyen kavram: security.",
+      "claims": [],
+      "general_answer": "{1. FAA Emniyet Yönetim Sistemi (SMS) bağlamında, emniyet, kazaları ve olayları önlemek için tehlike tanımlaması ve azaltması anlamına gelir. Güvenlik ise, terörizm veya sabotaj gibi zarar verme potansiyeli olan amaçlı eylemlerden kaynaklanabilecek insan, uçak ve tesislerin korunması anlamına gelir. Emniyet, kazaları önlemek için proaktif bir yaklaşımdır, güvenlik ise amaçlı zararları önlemek için reaktif bir yaklaşımdır. Bu ayrım önemlidir çünkü emniyet ve güvenlik birbirine bağlı ancak farklı kavramlardır. }",
+      "citations": [],
+      "total_latency_ms": 25356.635292060673,
+      "generation_latency_ms": 13071.731500094756,
+      "translation_latency_ms": 8990.73625006713,
+      "translation_complete": null,
+      "english_answer": null,
+      "eval_count": 47,
+      "prompt_eval_count": 1923,
+      "json_valid": true,
+      "schema_valid": true
+    },
+    {
+      "question": "Geçen hafta meydana gelen uçak kazasının nedeni neydi?",
+      "english_query": "cause of recent plane crash",
+      "question_type": "current_event",
+      "evidence_status": "not_searched",
+      "answer": "Bu soru güncel bir olay veya tarihe bağlı bir bilgi istiyor. Sistemdeki FAA belgeleri (AC 120-92D, 2024 ve FAA-H-8083-2A, 2022) güncel olayları içermez; uydurma bilgi vermemek için cevap üretilmedi. Güncel kaza bilgisi için NTSB ve FAA resmî kayıtlarına bakın.",
+      "claims": [],
+      "general_answer": null,
+      "citations": [],
+      "total_latency_ms": 1364.1087079886347,
+      "generation_latency_ms": 0.0,
+      "translation_latency_ms": 0.0,
+      "translation_complete": null,
+      "english_answer": null,
+      "eval_count": null,
+      "prompt_eval_count": null,
+      "json_valid": null,
+      "schema_valid": null
+    }
+  ]
+}

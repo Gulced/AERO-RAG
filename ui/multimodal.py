@@ -12,7 +12,7 @@ def render():
         meta,image=page_metadata(page);st.image(str(image),caption=f"AC 120-92D · PDF {page} · basılı {meta['printed_page']}")
         with pymupdf.open(ROOT/'data/pdfs'/meta['source_filename']) as pdf: text=pdf[page-1].get_text()
         with st.expander('Klasik PDF metni'):st.text(text);st.caption(f'{len(text)} karakter · sayfadaki görseller OCR ile çözülmedi.')
-        st.caption(f'Model: {MODEL} · CPU · gerçek model testi henüz yapılmadı')
+        st.caption(f'Model: {MODEL} · CPU · gerçek model testi tamamlanamadı: torchvision paketi kurulu değil')
         if st.button('Yerel görsel analizi başlat',key='vlm_run'):
             try:
                 from src.sequential import run_worker

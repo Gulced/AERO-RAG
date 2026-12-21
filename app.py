@@ -12,8 +12,8 @@ with st.sidebar:
     st.divider()
     page=st.radio('GEZİNME',['Genel Bakış','Yapay Zekâ Asistanı','Bilgi Tabanı','Deney ve Karşılaştırma','Sistem ve Mimari'],label_visibility='collapsed')
     st.divider();st.caption('YEREL ARAŞTIRMA ORTAMI')
-    st.markdown('●  **Sequential Execution**')
-    st.caption('Modeller ayrı süreçlerde çalışır.')
+    st.markdown('●  **Yerel çalışma**')
+    st.caption('Ücretli API yok; tüm modeller bu bilgisayarda.')
     st.caption('Akademik prototip · Operasyonel kullanım için değildir.')
 
 def overview():
@@ -26,19 +26,19 @@ def overview():
     left,right=st.columns([1.25,1])
     with left:
         section_label('ÇALIŞMA AKIŞI');st.subheader('Belgeden bağlama')
-        st.markdown('''<div class="panel"><div class="panel-title">01 &nbsp; Kaynakları bul</div><div class="panel-copy">Çok dilli E5, Türkçe sorguyu İngilizce FAA belgelerindeki ilgili parçalarla eşleştirir.</div></div>''',unsafe_allow_html=True)
+        st.markdown('''<div class="panel"><div class="panel-title">01 &nbsp; Kaynakları bul</div><div class="panel-copy">Soru İngilizceye çevrilir; çok dilli E5 iki dilde FAA parçalarını arar.</div></div>''',unsafe_allow_html=True)
         st.write('')
-        st.markdown('''<div class="panel"><div class="panel-title">02 &nbsp; Bağlamı sırala</div><div class="panel-copy">İsteğe bağlı MiniLM CrossEncoder adayları yeniden sıralar; her parça fiziksel sayfasını korur.</div></div>''',unsafe_allow_html=True)
+        st.markdown('''<div class="panel"><div class="panel-title">02 &nbsp; Bağlamı sırala</div><div class="panel-copy">MiniLM CrossEncoder adayları yeniden sıralar; her parça fiziksel sayfasını korur.</div></div>''',unsafe_allow_html=True)
         st.write('')
         st.markdown('''<div class="panel"><div class="panel-title">03 &nbsp; Yanıtı incele</div><div class="panel-copy">Yerel Llama yanıtı, model atıfları ve kullanılan bağlam birbirinden ayrı sunulur.</div></div>''',unsafe_allow_html=True)
     with right:
         section_label('MODEL ENVANTERİ');st.subheader('Yerel araştırma yığını')
         with st.container(border=True):
-            st.markdown('**Llama 3.2 3B**  ·  Varsayılan dil modeli')
+            st.markdown('**Llama 3.1 8B**  ·  Asistanın dil modeli (3B hafif seçenek)')
             st.markdown('**Multilingual E5 Small**  ·  Embedding')
             st.markdown('**mMARCO MiniLMv2**  ·  Reranker')
             st.markdown('**ChromaDB**  ·  Kaynak erişimi')
-            st.caption('Llama 3.1 8B kurulu olabilir; yüksek swap nedeniyle arayüzde devre dışıdır.')
+            st.caption('8B model yaklaşık 5,5 GB bellek kullanır; sunum sırasında diğer ağır uygulamaları kapatın.')
         st.write('')
         section_label('DOĞRULAMA DURUMU')
         report=read_json(ROOT/'results/ui_test_status.json',None)

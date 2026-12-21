@@ -1,0 +1,862 @@
+{
+  "model": "llama3.1:8b-instruct-q4_K_M",
+  "metric_note": "NLI destek oranı otomatik vekil ölçüttür; insan değerlendirmesi değildir.",
+  "summary": {
+    "baseline": {
+      "questions": 16,
+      "claims": 72,
+      "nli_support_rate": 0.569,
+      "retrieval_hit_rate": null,
+      "schema_valid_rate": 1.0,
+      "valid_citation_rate": null,
+      "mean_generation_seconds": 12.31
+    },
+    "standard_rag": {
+      "questions": 16,
+      "claims": 57,
+      "nli_support_rate": 0.509,
+      "retrieval_hit_rate": 0.875,
+      "schema_valid_rate": 1.0,
+      "valid_citation_rate": 1.0,
+      "mean_generation_seconds": 15.2
+    },
+    "reranked_bilingual_rag": {
+      "questions": 16,
+      "claims": 58,
+      "nli_support_rate": 0.534,
+      "retrieval_hit_rate": 1.0,
+      "schema_valid_rate": 1.0,
+      "valid_citation_rate": 1.0,
+      "mean_generation_seconds": 16.58
+    }
+  },
+  "rows": [
+    {
+      "split": "development",
+      "question": "SMS nedir?",
+      "english_query": "What is SMS in aviation?",
+      "methods": {
+        "baseline": {
+          "seconds": 8.5,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "insufficient",
+          "claims": [
+            "SMS is a regulatory requirement for all commercial airlines and airports.",
+            "SMS involves a proactive approach to safety management, rather than just reacting to incidents.",
+            "The goal of SMS is to create a safety culture within an organization, where safety is everyone's responsibility."
+          ],
+          "cited_ids_valid": false,
+          "retrieval_hit": false,
+          "supported": 3
+        },
+        "standard_rag": {
+          "seconds": 12.13,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "An SMS is an organization-wide approach to managing safety risk and ensuring the effectiveness of safety risk controls.",
+            "An SMS includes a safety policy, promotion of a positive safety culture, formal methods for identifying hazards and mitigating risk, and assurance of the overall safety performance of aviation organizations.",
+            "An SMS assists an aviation organization's leadership, management teams, and employees in making effective and informed safety decisions."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 3
+        },
+        "reranked_bilingual_rag": {
+          "seconds": 11.53,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "An SMS is built by structuring safety management around four components: safety policy, Safety Risk Management (SRM), safety assurance, and safety promotion.",
+            "An SMS is an organization-wide, comprehensive, and preventive approach to ensuring system safety."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 2
+        }
+      }
+    },
+    {
+      "split": "development",
+      "question": "SMS'in dört temel bileşeni nelerdir?",
+      "english_query": "What are the four main components of SMS?",
+      "methods": {
+        "baseline": {
+          "seconds": 8.48,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "insufficient",
+          "claims": [
+            "Safety Policy sets the foundation for the SMS by outlining the organization's commitment to safety.",
+            "Safety Risk Management identifies and assesses potential safety risks within the organization.",
+            "Safety Assurance ensures that the organization's safety policies and procedures are being implemented effectively.",
+            "Safety Promotion encourages a safety-conscious culture within the organization by promoting safety awareness and education."
+          ],
+          "cited_ids_valid": false,
+          "retrieval_hit": false,
+          "supported": 4
+        },
+        "standard_rag": {
+          "seconds": 14.89,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "Safety Assurance is a systematic process to ensure the performance and effectiveness of safety risk controls.",
+            "Safety Management System is a formal, top-down approach to managing safety risk and ensuring the effectiveness of safety risk controls.",
+            "Safety Policy is a documented commitment to safety that defines safety objectives and employee accountabilities and responsibilities.",
+            "Safety Promotion is a combination of training and communication of safety information to support the implementation and operation of an SMS."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 4
+        },
+        "reranked_bilingual_rag": {
+          "seconds": 18.34,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "Safety policy is where an aviation organization sets objectives, assigns responsibilities, and sets standards for the organization and employees.",
+            "Safety Risk Management (SRM) provides a decision-making process for identifying hazards and mitigating risk based on a thorough understanding of the organization’s systems and their operating environment.",
+            "Safety assurance provides aviation organizations with the necessary processes to promote confidence that the system is meeting defined safety objectives and that implemented mitigations or existing risk controls are working.",
+            "Safety promotion is designed to ensure that employees have a solid understanding regarding their safety responsibilities and the aviation organization’s safety policies and expectations, reporting procedures, and risk controls."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 4
+        }
+      }
+    },
+    {
+      "split": "development",
+      "question": "Tehlike ve risk arasındaki fark nedir?",
+      "english_query": "What is the difference between hazard and risk in aviation safety management?",
+      "methods": {
+        "baseline": {
+          "seconds": 14.36,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "insufficient",
+          "claims": [
+            "A hazard is a potential condition or circumstance that could lead to an accident or incident.",
+            "A risk is the likelihood and potential impact of a hazard occurring.",
+            "Hazards can be identified through various means, including safety inspections, incident reports, and safety data analysis.",
+            "Once a hazard is identified, a risk assessment is conducted to determine the likelihood and potential impact of the hazard occurring.",
+            "The goal of risk management in aviation safety is to mitigate or eliminate hazards and reduce the associated risks to an acceptable level."
+          ],
+          "cited_ids_valid": false,
+          "retrieval_hit": false,
+          "supported": 5
+        },
+        "standard_rag": {
+          "seconds": 11.68,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "A hazard is a condition or object that could foreseeably cause or contribute to an incident or aircraft accident.",
+            "Risk is the composite of predicted severity and likelihood of the potential effect of a hazard."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 2
+        },
+        "reranked_bilingual_rag": {
+          "seconds": 12.4,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "A hazard is a condition or object that could foreseeably cause or contribute to an incident or aircraft accident.",
+            "Risk is the composite of predicted severity and likelihood of the potential effect of a hazard."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 2
+        }
+      }
+    },
+    {
+      "split": "development",
+      "question": "Risk azaltma nedir?",
+      "english_query": "What is risk mitigation in the context of the Safety Management System (SMS) in FAA aviation safety manuals?",
+      "methods": {
+        "baseline": {
+          "seconds": 14.59,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "insufficient",
+          "claims": [
+            "Risk mitigation is a proactive approach to safety management.",
+            "The goal of risk mitigation is to reduce the likelihood and impact of safety-related events.",
+            "Risk mitigation involves identifying and assessing potential safety risks.",
+            "Controls and measures are implemented to prevent or minimize the likelihood and impact of safety-related events.",
+            "Risk mitigation is an ongoing process that requires continuous monitoring and review."
+          ],
+          "cited_ids_valid": false,
+          "retrieval_hit": false,
+          "supported": 3
+        },
+        "standard_rag": {
+          "seconds": 11.91,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "Risk mitigation is a process of reducing risk likelihood and severity.",
+            "Risk mitigation is part of the decision-making process in aviation safety.",
+            "Risk mitigation is used to lower risk levels in the context of SMS."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 1
+        },
+        "reranked_bilingual_rag": {
+          "seconds": 15.05,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "Risk mitigation reduces the likelihood or predicted severity of potential effects of hazards.",
+            "High (red) and serious (yellow) risks should be mitigated.",
+            "Risk mitigation may allow a pilot to undertake or complete a flight that would otherwise be subject to unacceptable risks."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 2
+        }
+      }
+    },
+    {
+      "split": "development",
+      "question": "Havacılık emniyetinde insan faktörlerinin rolü nedir?",
+      "english_query": "What is the role of human factors in aviation safety?",
+      "methods": {
+        "baseline": {
+          "seconds": 13.57,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "insufficient",
+          "claims": [
+            "Human factors are a critical component of aviation safety.",
+            "Human factors involve the study of human behavior, capabilities, and limitations.",
+            "Understanding human factors is essential to prevent errors and reduce accidents.",
+            "Human factors are closely related to pilot error and crew resource management.",
+            "Human factors are a key consideration in the design of aviation systems and procedures."
+          ],
+          "cited_ids_valid": false,
+          "retrieval_hit": false,
+          "supported": 0
+        },
+        "standard_rag": {
+          "seconds": 12.7,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "Human factors involve variables that influence individual performance.",
+            "Human factors involve variables that influence team or crew performance.",
+            "Human factors is the applied science which studies people working together in concert with machines."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 0
+        },
+        "reranked_bilingual_rag": {
+          "seconds": 12.05,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "Human factors is a multidisciplinary field devoted to optimizing human performance and reducing human error.",
+            "Human factors involve variables that influence individual performance, as well as team or crew performance."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 0
+        }
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "Uçuş öncesinde PAVE kontrol listesiyle hangi alanlar incelenir?",
+      "english_query": "What areas are checked with the PAVE control list before flight?",
+      "methods": {
+        "baseline": {
+          "seconds": 13.01,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "partial",
+          "claims": [
+            "The PAVE control list is a tool used to assess the risks associated with a flight.",
+            "It considers the pilot's experience and qualifications.",
+            "The aircraft's performance and maintenance status are also evaluated.",
+            "Environmental factors such as weather and air traffic control procedures are taken into account.",
+            "External pressures such as time constraints and passenger expectations are also considered."
+          ],
+          "cited_ids_valid": false,
+          "retrieval_hit": false,
+          "supported": 5
+        },
+        "standard_rag": {
+          "seconds": 14.77,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "Pilot Hazards include qualification, capability, and aeromedical factors.",
+            "Aircraft Hazards include condition, performance, equipment, and airworthiness.",
+            "Environment Hazards include weather, air traffic, airspace activity, and other hazards.",
+            "External Pressures Hazards include schedule, fuel supply, and other external factors."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 4
+        },
+        "reranked_bilingual_rag": {
+          "seconds": 15.01,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "Pilot hazards include qualification, capability, and aeromedical factors.",
+            "Aircraft hazards include fuel, range, payload, equipment, and performance.",
+            "Environment hazards include weather, terrain, airspace, ATC, airports, night, and over water.",
+            "External Pressure hazards include personal and business factors."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 3
+        }
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "IMSAFE kontrol listesi ne için kullanılır?",
+      "english_query": "What is the purpose of the IMSAFE control list?",
+      "methods": {
+        "baseline": {
+          "seconds": 12.35,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "insufficient",
+          "claims": [
+            "The IMSAFE control list is used to evaluate an individual's medical history and current health status.",
+            "The list is a standardized tool used by aviation medical examiners worldwide.",
+            "The IMSAFE control list is not a diagnostic tool, but rather a guide for medical examiners to assess an individual's medical fitness to fly."
+          ],
+          "cited_ids_valid": false,
+          "retrieval_hit": false,
+          "supported": 1
+        },
+        "standard_rag": {
+          "seconds": 12.45,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "The IMSAFE checklist is an acronym for Illness, Medication, Stress, Alcohol, Fatigue, and Emotion.",
+            "The IMSAFE checklist can help a pilot identify these hazards."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 0
+        },
+        "reranked_bilingual_rag": {
+          "seconds": 14.26,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "The IMSAFE checklist is an acronym for Illness, Medication, Stress, Alcohol, Fatigue, and Emotion.",
+            "The IMSAFE checklist can help a pilot identify these hazards.",
+            "The IMSAFE checklist is used to reduce aeromedical risk."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 0
+        }
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "Pilotlardaki tehlikeli tutumlar ve bunların panzehirleri nelerdir?",
+      "english_query": "What are hazardous attitudes and their antidotes in pilots?",
+      "methods": {
+        "baseline": {
+          "seconds": 16.41,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "insufficient",
+          "claims": [
+            "Hazardous attitudes include Aggression, Impulsivity, Resignation, and others.",
+            "Antidotes for hazardous attitudes include assertiveness, self-control, and a proactive approach to safety.",
+            "Examples of hazardous attitudes include 'I always get my way' (Aggression) and 'What's the use?' (Resignation).",
+            "Antidotes for hazardous attitudes can be developed through training, experience, and a commitment to safety culture.",
+            "Hazardous attitudes can be identified through self-assessment, peer feedback, and observation by others."
+          ],
+          "cited_ids_valid": false,
+          "retrieval_hit": false,
+          "supported": 3
+        },
+        "standard_rag": {
+          "seconds": 18.31,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "Invulnerability: pilots who think accidents won't happen to them are more likely to take chances and increase risk.",
+            "Macho: pilots who try to prove themselves by taking risks to impress others will take unnecessary risks.",
+            "Resignation: pilots who think they can't make a difference in their safety will leave action to others.",
+            "Antidotes to hazardous attitudes include recognizing potential for accidents, understanding and analyzing consequences, and exercising judgment."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 1
+        },
+        "reranked_bilingual_rag": {
+          "seconds": 19.35,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "Anti-authority: pilots may resist following rules and procedures.",
+            "Impulsivity: pilots may act quickly without thinking through the consequences.",
+            "Macho: pilots may engage in reckless behavior to demonstrate their skills.",
+            "Invulnerability: pilots may underestimate the risks and believe they are immune to accidents.",
+            "Resignation: pilots may feel helpless and give up in the face of challenges."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 3
+        }
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "Risk değerlendirme matrisi nasıl kullanılır?",
+      "english_query": "How is the risk assessment matrix used?",
+      "methods": {
+        "baseline": {
+          "seconds": 14.44,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "partial",
+          "claims": [
+            "The risk assessment matrix is a widely used tool in aviation safety.",
+            "It is often used in conjunction with other risk assessment tools, such as checklists and SWOT analysis.",
+            "The matrix is typically used to identify and prioritize potential hazards, rather than to eliminate them entirely.",
+            "The risk assessment matrix can be customized to fit the specific needs of an aviation operation.",
+            "Regular review and update of the risk assessment matrix is essential to ensure it remains effective."
+          ],
+          "cited_ids_valid": false,
+          "retrieval_hit": false,
+          "supported": 5
+        },
+        "standard_rag": {
+          "seconds": 20.07,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "The matrix provides discrete results that depend on the accurate assignment of likelihood and severity.",
+            "The risk assessment matrix is used to determine the composite risk by cross-matching the likelihood and severity on the matrix.",
+            "A thunderstorm penetration, with 'catastrophic' severity and either 'probable' or 'occasional' likelihood, constitutes a high (red) risk level.",
+            "The medium (green) risk level implies a 'go' decision for a planned or ongoing flight.",
+            "The high (red) or serious (yellow) categories imply 'no-go' unless the pilot finds a means to reduce the risk."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 5
+        },
+        "reranked_bilingual_rag": {
+          "seconds": 20.67,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "A risk matrix provides a way to integrate the effect of severity of the outcome and the probability of occurrence.",
+            "The matrix results in a composite risk level, which can be categorized as high (red), serious (yellow), medium (green), or low (blue).",
+            "The risk matrix is used to determine if any residual risk or substitute risk are acceptable to the aviation organization.",
+            "A risk matrix may be useful, but in a very small organization, it may not be necessary.",
+            "The risk matrix should be used in conjunction with other risk assessment tools, such as a hazard log and a risk assessment tool."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 5
+        }
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "Sorumlu yönetici hangi şartları sağlamalıdır?",
+      "english_query": "What are the conditions that an accountable executive must meet?",
+      "methods": {
+        "baseline": {
+          "seconds": 11.93,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "insufficient",
+          "claims": [
+            "The accountable executive must be a senior manager",
+            "The accountable executive must have the authority to make decisions",
+            "The accountable executive must have the authority to take actions",
+            "The accountable executive must be responsible for the overall safety management system",
+            "The accountable executive must ensure the safety of the organization's operations"
+          ],
+          "cited_ids_valid": false,
+          "retrieval_hit": false,
+          "supported": 0
+        },
+        "standard_rag": {
+          "seconds": 19.59,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "Coordinate implementation, maintenance, and integration of the SMS throughout the person’s organization.",
+            "Facilitate hazard identification and safety risk analysis.",
+            "Monitor the effectiveness of safety risk controls.",
+            "Ensure safety promotion throughout the person’s organization as required in subpart E of this part.",
+            "Regularly report to the accountable executive on the performance of the SMS and on any need for improvement."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": false,
+          "supported": 0
+        },
+        "reranked_bilingual_rag": {
+          "seconds": 19.74,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "The accountable executive must be the final authority over operations authorized to be conducted under the person's certificate(s) or Letter(s) of Authorization.",
+            "The accountable executive must control the financial resources required for the operations to be conducted under the person's certificate(s) or Letter(s) of Authorization.",
+            "The accountable executive must control the human resources required for the operations authorized to be conducted under the person's certificate(s) or Letter(s) of Authorization.",
+            "The accountable executive must retain ultimate responsibility for the safety performance of the operations conducted under the person's certificate(s) or Letter(s) of Authorization."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 0
+        }
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "Olumlu bir emniyet kültürü hangi özellikleri taşır?",
+      "english_query": "What are the characteristics of a positive safety culture?",
+      "methods": {
+        "baseline": {
+          "seconds": 11.96,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "insufficient",
+          "claims": [
+            "Safety is the top priority",
+            "All individuals have a responsibility to contribute to a safe working environment",
+            "Built on a foundation of trust",
+            "Open communication is encouraged",
+            "Reporting safety concerns is encouraged without fear of retribution"
+          ],
+          "cited_ids_valid": false,
+          "retrieval_hit": false,
+          "supported": 5
+        },
+        "standard_rag": {
+          "seconds": 19.21,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "Open reporting is encouraged without fear of reprisal, as long as the issue being reported was not caused through intentional misconduct or gross negligence.",
+            "A just culture is a values-centered model of shared accountability that results in higher levels of confidence in safety outcomes.",
+            "Safety ownership is an individual's understanding of how their role contributes to the overall safety of the organization.",
+            "A positive safety culture promotes shared accountability and encourages employees to admit mistakes.",
+            "Identifying personnel who manage processes but are not necessarily managers is necessary for developing protocols."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 5
+        },
+        "reranked_bilingual_rag": {
+          "seconds": 18.33,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "Open reporting is encouraged without fear of reprisal, and accountability is demanded from employees and management alike.",
+            "A just culture is a values-centered model of shared accountability that results in higher levels of confidence in safety outcomes.",
+            "Management's consistent attention, commitment, involvement, and visible leadership are essential in guiding an organization toward a positive safety culture.",
+            "The safety ownership attribute helps determine whether an aviation organization is proactively ensuring employees understand how their day-to-day work activities support safety objectives.",
+            "Employees who can explain or demonstrate their role in supporting safety initiatives in their daily work activities actually do participate in those safety efforts."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 5
+        }
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "Gizli çalışan raporlama sistemi ne işe yarar?",
+      "english_query": "What is the purpose of a confidential reporting system?",
+      "methods": {
+        "baseline": {
+          "seconds": 11.97,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "insufficient",
+          "claims": [
+            "Encourages employees to report safety issues",
+            "Promotes a culture of safety and transparency",
+            "Allows for anonymous reporting",
+            "Reduces the risk of retribution or disciplinary action",
+            "Improves safety by identifying and addressing potential hazards"
+          ],
+          "cited_ids_valid": false,
+          "retrieval_hit": false,
+          "supported": 0
+        },
+        "standard_rag": {
+          "seconds": 16.62,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "To establish a nonretributive culture or a just culture where employees feel comfortable reporting hazards and issues.",
+            "To provide the organization with the ability to obtain additional information if needed.",
+            "To encourage employees to report safety issues and concerns without fear of reprisal.",
+            "To allow employees to report hazards and issues anonymously, but this has some disadvantages."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 0
+        },
+        "reranked_bilingual_rag": {
+          "seconds": 18.22,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "To establish a nonretributive culture or a just culture where employees feel comfortable reporting hazards, issues, and concerns.",
+            "To provide a way for the organization to identify and address systemic problems.",
+            "To allow employees to report hazards, issues, and concerns without fear of reprisal.",
+            "To provide a way for the organization to obtain additional information needed for investigations.",
+            "To fill important gaps in the organization's data collection process."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 0
+        }
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "Genel havacılıkta ölümlü kazaların başlıca nedenleri nelerdir?",
+      "english_query": "What are the main causes of fatal accidents in general aviation?",
+      "methods": {
+        "baseline": {
+          "seconds": 13.14,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "partial",
+          "claims": [
+            "Pilot error is the leading cause of fatal accidents in general aviation.",
+            "Mechanical failure is a significant contributor to fatal accidents in general aviation.",
+            "Adverse weather conditions can contribute to fatal accidents in general aviation.",
+            "Pilot error is often caused by factors such as fatigue, distraction, and lack of experience.",
+            "Mechanical failure can be caused by factors such as inadequate maintenance, poor design, and manufacturing defects."
+          ],
+          "cited_ids_valid": false,
+          "retrieval_hit": false,
+          "supported": 5
+        },
+        "standard_rag": {
+          "seconds": 16.52,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "LOC-I is a common cause of fatal accidents in general aviation.",
+            "CFIT is a significant cause of fatal accidents in general aviation.",
+            "System component failure of the powerplant (SCF-PP) is a leading cause of fatal accidents in general aviation.",
+            "Fuel-related issues are a major cause of fatal accidents in general aviation."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 4
+        },
+        "reranked_bilingual_rag": {
+          "seconds": 23.48,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "LOC-I is a common cause of fatal accidents, including continued VFR into IMC, wake turbulence upsets, thunderstorm encounters, instrument failure, improper aircraft loading, loss of outside references during flight at night or over water, and conditions that exceed the pilot’s capability.",
+            "CFIT often results from continued VFR flight into areas with a low ceiling or low visibility, flight at night, incorrect interpretation of a chart, flight at high density altitude, flight in mountainous terrain, or intentionally flying too low.",
+            "SCF-PP includes a variety of hazards, some of which the pilot or operator may not easily identify, such as difficulty with an engine run-up or engine issues after maintenance.",
+            "Fuel-related issues, such as fuel starvation or fuel exhaustion, are a common cause of fatal accidents, often due to misunderstanding or mishandling the aircraft's fuel system, lack of adequate planning, or trying to stretch aircraft fuel range."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 3
+        }
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "Yorgunluk pilotun performansını nasıl etkiler?",
+      "english_query": "How does fatigue affect pilot performance?",
+      "methods": {
+        "baseline": {
+          "seconds": 12.79,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "insufficient",
+          "claims": [
+            "Fatigue can lead to decreased situational awareness.",
+            "Pilots who are fatigued may have difficulty with decision-making and problem-solving.",
+            "Fatigue can increase the risk of accidents and incidents.",
+            "Pilots who are fatigued may experience decreased hand-eye coordination and fine motor skills.",
+            "Fatigue can lead to increased stress and anxiety, which can further impair pilot performance."
+          ],
+          "cited_ids_valid": false,
+          "retrieval_hit": false,
+          "supported": 2
+        },
+        "standard_rag": {
+          "seconds": 9.24,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "Fatigue can degrade cognitive skills and decision-making ability.",
+            "Fatigue may cause pilots to fall asleep while flying."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 0
+        },
+        "reranked_bilingual_rag": {
+          "seconds": 15.81,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "Fatigue can degrade cognitive skills and decision-making ability.",
+            "Fatigue may cause pilots to fall asleep while flying.",
+            "Fatigue may be intensified by hypoxia as well as emotional state.",
+            "Chronic fatigue may involve multiple factors and requires additional analysis and remedy.",
+            "Fatigue tends to stop pilots from taking extra steps to verify perceived reality and contributes to expectation and confirmation bias susceptibility."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 0
+        }
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "Emniyet güvencesi süreçleri sistemi nasıl izler?",
+      "english_query": "How does the safety assurance process system monitor?",
+      "methods": {
+        "baseline": {
+          "seconds": 13.1,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "partial",
+          "claims": [
+            "Regular audits and assessments are conducted to identify areas for improvement.",
+            "Safety management systems, procedures, and processes are reviewed to ensure compliance with regulatory requirements and industry standards.",
+            "The system monitors for deviations from standard procedures and takes corrective action as necessary.",
+            "The safety assurance process system also monitors for near misses and incidents to identify potential safety risks.",
+            "The system provides a framework for continuous improvement and learning from safety incidents and near misses."
+          ],
+          "cited_ids_valid": false,
+          "retrieval_hit": false,
+          "supported": 0
+        },
+        "standard_rag": {
+          "seconds": 17.39,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "Regular assessments and evaluations of safety risk controls are required.",
+            "The effectiveness of safety risk controls should be evaluated.",
+            "Outputs of SRM processes should be retained as long as the risk controls are relevant to the operation.",
+            "Assessments can have one of four general outcomes: acceptable performance, unacceptable performance, satisfactory conformity but undesired results, or new hazards or changes to the operational environment."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": false,
+          "supported": 0
+        },
+        "reranked_bilingual_rag": {
+          "seconds": 16.11,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "The safety assurance process involves monitoring the day-to-day life cycle of system operations.",
+            "Data sources such as audits, investigations, and employee reporting are utilized.",
+            "The safety assurance process includes monitoring of operational processes, the operational environment, auditing of operational processes and systems, evaluations of the SMS and operational processes and systems, investigations of incidents and accidents, and investigations of reports regarding potential non-compliance with regulatory standards or other safety risk controls."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 2
+        }
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "SMS kurması gereken kuruluşlar hangileridir?",
+      "english_query": "Which organizations are required to establish an SMS?",
+      "methods": {
+        "baseline": {
+          "seconds": 6.41,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "insufficient",
+          "claims": [
+            "ICAO requires SMS for commercial air transport operators",
+            "ICAO is the international authority for aviation safety"
+          ],
+          "cited_ids_valid": false,
+          "retrieval_hit": false,
+          "supported": 0
+        },
+        "standard_rag": {
+          "seconds": 15.79,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "Existing Air Carrier Certificate holders and LOA holders are required to establish an SMS.",
+            "Prospective Air Carrier Certificate holders and LOA holders are required to establish an SMS.",
+            "Part 91, § 91.147 and parts 121 and 135 operators are required to establish an SMS."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 0
+        },
+        "reranked_bilingual_rag": {
+          "seconds": 14.92,
+          "json_valid": true,
+          "schema_valid": true,
+          "evidence_status": "sufficient",
+          "claims": [
+            "Existing and prospective Air Carrier Certificate holders and Letter of Authorization (LOA) holders to whom part 5 is applicable (part 91, § 91.147 and parts 121 and 135) are required to establish an SMS.",
+            "Other aviation organizations such as, but not limited to, parts 91, 125, 133, 137, 141, 142, 145, and 147 are required to establish an SMS."
+          ],
+          "cited_ids_valid": true,
+          "retrieval_hit": true,
+          "supported": 0
+        }
+      }
+    }
+  ]
+}

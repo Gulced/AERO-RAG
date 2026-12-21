@@ -45,7 +45,7 @@ def test_streamlit_manual_panel_with_mock_answer(monkeypatch):
         def __init__(self,**kwargs):pass
         def answer(self,*args,**kwargs):return {'mode':'rag','answer':'Yanıt [S1]','selected_chunks':[source()],'citations':[]}
     monkeypatch.setattr(assistant,'SequentialEngine',Fake)
-    app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/'app.py'),default_timeout=15).run()
-    app.radio[0].set_value('Yapay Zekâ Asistanı').run();app.text_area[0].set_value('Soru');app.button[0].click().run()
+    app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/'app.py'),default_timeout=15);app.session_state['assistant_view']='Karşılaştırmalı Deney';app.run()
+    app.sidebar.radio[0].set_value('Yapay Zekâ Asistanı').run();app.text_area[0].set_value('Soru');app.button[0].click().run()
     assert not app.exception and any('Henüz otomatik anlamsal doğrulama yapılmadı' in x.value for x in app.warning)
     assert any('Manuel değerlendirme paketi' in x.label for x in app.text_area)

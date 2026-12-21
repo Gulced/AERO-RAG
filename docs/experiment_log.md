@@ -342,3 +342,37 @@ Model tek başına, CPU batch 1 ve mevcut bellek korumasıyla denendi. Dört ör
 30 saniyelik başlangıç örneklemesinde swap-out 0, swap-in 391 × 16 KiB; %39 sistem genelinde boş bellek ve 9.953,06 MiB tarihsel kullanılmış swap vardı. Ollama modeli yüklü değildi. Model üçlü gruplarla CPU batch 1 çalıştı; her tahmin atomik ve fsync ile kaydedildi. Dört grupta 12/24 örnek tamamlandı; sonraki grubun bellek ön kontrolü 3/3 yüksek swap ve 3/3 yüksek swap-out tespit etti ve deneyi durdurdu. Tekrar denenmedi. Eksik veri için genel performans metriği hesaplanmadı. İlk neutral→contradiction 0,976 sonucu nli05 olarak korundu; en az nli06 ve nli07 de yanlış tahminlerdir. RAG 12 iddia/32 kaynak çifti için 0/32, pending.
 
 Dört grubun yükleme süreleri yaklaşık 1,51, 1,32, 1,15 ve 1,25 sn; grup worker tepe RSS 760.020.992–869.941.248 bayt; tamamlanmış gruplarda sistem swap-out farkı 0. Bunlar sistem genelindeki swapı veya sonraki ön kontrolü modele atfetmez. Her grup içinde tek model yüklenerek üç tahmin yapılır; kullanıcı bellek koruması nedeniyle model süresiz tutulmaz.
+
+## 2026-12-22 · Canlı asistan yeniden tasarımı (Apple M5, 16 GB)
+
+**Başlangıç ölçümü.** 104 test geçti. Sıralı 3B sorgusu 20,5 sn'de cevap verdi; Türkçe bozuktu ve reranker dizin sayfasını (RMH s.77) ilk sıraya koydu.
+
+**Model karşılaştırması** (aynı İngilizce kanıt, 3 soru): 3B 1,4–2,7 sn ve ~55 token/sn, bozuk sözcükler üretti; 8B 2,9–5,6 sn ve ~25 token/sn, belirgin daha iyi Türkçe. 8B yüklüyken boş bellek %21–23'e indi, sistem swap kullanımı 3,0 GB'tan 5,4 GB'a çıktı (sistem geneli, tek modele atfedilemez).
+
+**İndeks v2.** Kenar satır numaraları ve nokta öncülü içindekiler/dizin sayfaları elendi; 444 parça, ayrı `data/chroma_db_v2`. v1 (470) değiştirilmedi.
+
+**Retrieval.** Sonuçlar `results/retrieval_eval_v2.json`; katkının kaynağı iki dilli sorgu.
+
+**Üretim.** Doğrudan Türkçe yapılandırılmış üretim olgu kaybetti (PAVE'in dördüncü alanı, SMS kitlesi). İngilizce taslak + çeviri bu örneklerde doğru olgu verdi; bir çeviri denemesi tekrar döngüsüne girdi, bu yüzden uzunluk denetimi ve İngilizceye geri dönüş eklendi.
+
+**Başarısız tasarım.** LLM'den "anahtar kavram" isteyip kaynakta arayan kapsama kontrolü, model alakasız ve Türkçe kavram yazdığı için doğru cevapları reddettirdi; geri alındı. Yerine yalnız "difference between X and Y" sorularında çalışan sözcük kontrolü kondu.
+
+**NLI.** Yarım kalan deney tamamlandı: 24/24 geliştirme (İngilizce 0,92, Türkçe 0,83 doğruluk), 32/32 kayıtlı iddia-kaynak çifti (14 entailment, 12 neutral, 6 contradiction).
+
+**Güvenlik.** `results/safety_gate_check.json`: Ekonomik mod 6 saldırının 6'sını kaçırdı; Tam Korumalı 1'ini kaçırdı; 17 meşru soruda yanlış alarm yok.
+
+**Görsel analiz.** 116 ve 117. sayfalar için worker denendi; `torchvision` eksik olduğu için model işleyicisi yüklenemedi. Paket kurulmadı.
+
+**Bellek koruması.** Deney modundaki ön kontrol artık yalnız swap hareketiyle değil, "swap ≥4 MiB/sn ve boş bellek <%20" ya da "boş bellek <%10" koşuluyla durduruyor. Canlı asistan bu ön kontrolü kullanmaz.
+
+### Method comparison (2026-12-22)
+
+16 questions, `llama3.1:8b`, English generation, identical settings (`python -m evaluation.compare_methods`).
+
+| Method | Claims | NLI support rate | Gold-page retrieval hit | Schema valid | Valid citation IDs | Mean generation (s) |
+|---|---|---|---|---|---|---|
+| Baseline (no retrieval) | 72 | 0.569 | — | 1.000 | — | 12.3 |
+| Standard RAG | 57 | 0.509 | 0.875 | 1.000 | 1.000 | 15.2 |
+| Reranked bilingual RAG | 58 | 0.534 | 1.000 | 1.000 | 1.000 | 16.6 |
+
+How to read this: the NLI support rate is an automatic proxy (a small multilingual NLI model checking each claim against the AI-labelled gold pages), not an accuracy score and not a human evaluation. **RAG did not score higher than the baseline on this proxy** (0.51–0.53 vs 0.57), so no improvement in factual support is claimed. What the run does show: retrieval finds a gold page more often with bilingual reranking (1.00 vs 0.875), and only the RAG methods can point to a source page.

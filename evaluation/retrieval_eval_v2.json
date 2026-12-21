@@ -1,0 +1,218 @@
+{
+  "label_status": "ai_labeled_not_human_verified",
+  "level": "pdf_page",
+  "queries": [
+    {
+      "split": "development",
+      "question": "SMS nedir?",
+      "relevant": [
+        {
+          "document_id": "faa_sms_ac_120_92d",
+          "pdf_page": 7
+        },
+        {
+          "document_id": "faa_sms_ac_120_92d",
+          "pdf_page": 1
+        }
+      ]
+    },
+    {
+      "split": "development",
+      "question": "SMS'in dört temel bileşeni nelerdir?",
+      "relevant": [
+        {
+          "document_id": "faa_sms_ac_120_92d",
+          "pdf_page": 7
+        },
+        {
+          "document_id": "faa_sms_ac_120_92d",
+          "pdf_page": 15
+        }
+      ]
+    },
+    {
+      "split": "development",
+      "question": "Tehlike ve risk arasındaki fark nedir?",
+      "relevant": [
+        {
+          "document_id": "faa_sms_ac_120_92d",
+          "pdf_page": 17
+        },
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 19
+        }
+      ]
+    },
+    {
+      "split": "development",
+      "question": "Risk azaltma nedir?",
+      "relevant": [
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 43
+        },
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 39
+        }
+      ]
+    },
+    {
+      "split": "development",
+      "question": "Havacılık emniyetinde insan faktörlerinin rolü nedir?",
+      "relevant": [
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 74
+        },
+        {
+          "document_id": "faa_sms_ac_120_92d",
+          "pdf_page": 10
+        },
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 47
+        }
+      ]
+    },
+    {
+      "split": "held_out",
+      "question": "Uçuş öncesinde PAVE kontrol listesiyle hangi alanlar incelenir?",
+      "relevant": [
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 22
+        },
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 23
+        }
+      ]
+    },
+    {
+      "split": "held_out",
+      "question": "IMSAFE kontrol listesi ne için kullanılır?",
+      "relevant": [
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 23
+        },
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 39
+        }
+      ]
+    },
+    {
+      "split": "held_out",
+      "question": "Pilotlardaki tehlikeli tutumlar ve bunların panzehirleri nelerdir?",
+      "relevant": [
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 20
+        },
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 21
+        }
+      ]
+    },
+    {
+      "split": "held_out",
+      "question": "Risk değerlendirme matrisi nasıl kullanılır?",
+      "relevant": [
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 35
+        },
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 36
+        },
+        {
+          "document_id": "faa_sms_ac_120_92d",
+          "pdf_page": 48
+        }
+      ]
+    },
+    {
+      "split": "held_out",
+      "question": "Sorumlu yönetici hangi şartları sağlamalıdır?",
+      "relevant": [
+        {
+          "document_id": "faa_sms_ac_120_92d",
+          "pdf_page": 33
+        }
+      ]
+    },
+    {
+      "split": "held_out",
+      "question": "Olumlu bir emniyet kültürü hangi özellikleri taşır?",
+      "relevant": [
+        {
+          "document_id": "faa_sms_ac_120_92d",
+          "pdf_page": 11
+        }
+      ]
+    },
+    {
+      "split": "held_out",
+      "question": "Gizli çalışan raporlama sistemi ne işe yarar?",
+      "relevant": [
+        {
+          "document_id": "faa_sms_ac_120_92d",
+          "pdf_page": 64
+        },
+        {
+          "document_id": "faa_sms_ac_120_92d",
+          "pdf_page": 65
+        }
+      ]
+    },
+    {
+      "split": "held_out",
+      "question": "Genel havacılıkta ölümlü kazaların başlıca nedenleri nelerdir?",
+      "relevant": [
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 21
+        },
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 22
+        }
+      ]
+    },
+    {
+      "split": "held_out",
+      "question": "Yorgunluk pilotun performansını nasıl etkiler?",
+      "relevant": [
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 23
+        }
+      ]
+    },
+    {
+      "split": "held_out",
+      "question": "Emniyet güvencesi süreçleri sistemi nasıl izler?",
+      "relevant": [
+        {
+          "document_id": "faa_sms_ac_120_92d",
+          "pdf_page": 9
+        }
+      ]
+    },
+    {
+      "split": "held_out",
+      "question": "SMS kurması gereken kuruluşlar hangileridir?",
+      "relevant": [
+        {
+          "document_id": "faa_sms_ac_120_92d",
+          "pdf_page": 5
+        }
+      ]
+    }
+  ]
+}

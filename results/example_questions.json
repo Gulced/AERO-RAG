@@ -1,0 +1,1086 @@
+{
+  "model": "llama3.1:8b-instruct-q4_K_M",
+  "rows": [
+    {
+      "category": "Temel kavramlar",
+      "question": "SMS nedir?",
+      "english_query": "What is SMS in aviation?",
+      "evidence_status": "sufficient",
+      "answer": "SMS, emniyet riskini yönetmek ve emniyet risk kontrolünün etkinliğini güvence altına almak için resmi, yukarıdan aşağıya ve tüm organizasyona yönelik bir yaklaşımdır.",
+      "claims": [
+        {
+          "text": "SMS, dört bileşenden oluşan emniyet yönetimini yapılandırmakla oluşturulur: emniyet politikası, Emniyet Risk Yönetimi (ERİY), emniyet güvencesi ve emniyetin teşviki.",
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        },
+        {
+          "text": "SMS, sistem emniyetini sağlamak için tüm organizasyona yönelik, kapsamlı ve önleyici bir yaklaşımdır.",
+          "source_ids": [
+            "S4"
+          ]
+        }
+      ],
+      "english_answer": {
+        "answer": "An SMS is a formal, top-down, organization-wide approach to managing safety risk and assuring the effectiveness of safety risk controls.",
+        "claims": [
+          "An SMS is built by structuring safety management around four components: safety policy, Safety Risk Management (SRM), safety assurance, and safety promotion.",
+          "An SMS is an organization-wide, comprehensive, and preventive approach to ensuring system safety."
+        ]
+      },
+      "general_answer": null,
+      "translation_complete": true,
+      "total_latency_ms": 26108.334874967113
+    },
+    {
+      "category": "Temel kavramlar",
+      "question": "SMS'in dört temel bileşeni nelerdir?",
+      "english_query": "What are the four main components of SMS?",
+      "evidence_status": "sufficient",
+      "answer": "SMS'nin dört ana bileşeni: emniyet politikası, emniyet riski yönetimi (SRM), emniyet güvencesi ve emniyetin teşviki'dir.",
+      "claims": [
+        {
+          "text": "Emniyet politikası, bir havacılık kuruluşunun hedefleri, sorumlulukları ve kuruluşun ve çalışanların standartlarını belirlemesidir.",
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        },
+        {
+          "text": "Emniyet riski yönetimi (SRM), bir havacılık kuruluşunun sistemlerinin ve işletme ortamının tam bir anlayışına dayalı olarak riski azaltmak ve tehlikeleri tanımlamak için bir karar verme süreci sağlar.",
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        },
+        {
+          "text": "Emniyet güvencesi, havacılık kuruluşlarına sistemlerin tanımlanmış emniyet hedeflerini karşıladığı ve uygulanan azaltma veya mevcut risk kontrolülerin çalışıp çalışmadığını güven vermek için gerekli süreçleri sağlar.",
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        },
+        {
+          "text": "Emniyetin teşviki, çalışanların emniyet sorumlulukları ve havacılık kuruluşunun emniyet politikaları ve beklentileri, raporlama prosedürleri ve risk kontrolü hakkında sağlam bir anlayışını sağlamak için tasarlanmıştır.",
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        }
+      ],
+      "english_answer": {
+        "answer": "The four main components of SMS are: safety policy, Safety Risk Management (SRM), safety assurance, and safety promotion.",
+        "claims": [
+          "Safety policy is where an aviation organization sets objectives, assigns responsibilities, and sets standards for the organization and employees.",
+          "Safety Risk Management (SRM) provides a decision-making process for identifying hazards and mitigating risk based on a thorough understanding of the organization’s systems and their operating environment.",
+          "Safety assurance provides aviation organizations with the necessary processes to promote confidence that the system is meeting defined safety objectives and that implemented mitigations or existing risk controls are working.",
+          "Safety promotion is designed to ensure that employees have a solid understanding regarding their safety responsibilities and the aviation organization’s safety policies and expectations, reporting procedures, and risk controls."
+        ]
+      },
+      "general_answer": null,
+      "translation_complete": true,
+      "total_latency_ms": 39400.38091619499
+    },
+    {
+      "category": "Temel kavramlar",
+      "question": "Tehlike ve risk arasındaki fark nedir?",
+      "english_query": "What is the difference between hazard and risk in aviation safety management?",
+      "evidence_status": "sufficient",
+      "answer": "Bir tehlike, bir olay veya uçak kazası neden olabileceği veya katkıda bulunabileceği bir durum veya nesnedir. Risk, bir tehlike potansiyel etkisinin öngörülmüş şiddeti ve olasılığını oluşturur.",
+      "claims": [
+        {
+          "text": "Bir tehlike, bir olay veya uçak kazası neden olabileceği veya katkıda bulunabileceği bir durum veya nesnedir.",
+          "source_ids": [
+            "S1",
+            "S5"
+          ]
+        },
+        {
+          "text": "Risk, bir tehlike potansiyel etkisinin öngörülmüş şiddeti ve olasılığını oluşturur.",
+          "source_ids": [
+            "S1",
+            "S5"
+          ]
+        }
+      ],
+      "english_answer": {
+        "answer": "A hazard is a condition or object that could foreseeably cause or contribute to an incident or aircraft accident, while risk is the composite of predicted severity and likelihood of the potential effect of a hazard.",
+        "claims": [
+          "A hazard is a condition or object that could foreseeably cause or contribute to an incident or aircraft accident.",
+          "Risk is the composite of predicted severity and likelihood of the potential effect of a hazard."
+        ]
+      },
+      "general_answer": null,
+      "translation_complete": true,
+      "total_latency_ms": 28497.533791000023
+    },
+    {
+      "category": "Temel kavramlar",
+      "question": "Risk azaltma nedir?",
+      "english_query": "What is risk mitigation in the context of the Safety Management System (SMS) in FAA aviation safety manuals?",
+      "evidence_status": "sufficient",
+      "answer": "SMS çerçevesinde FAA havacılık emniyet el kitaplarında risk azaltması, tehlike etkilerinin azaltılması veya ortadan kaldırılması sürecini ifade eder.",
+      "claims": [
+        {
+          "text": "Risk azaltması, potansiyel tehlike etkilerinin olasılığını veya öngörülen şiddetini azaltır.",
+          "source_ids": [
+            "S4",
+            "S5"
+          ]
+        },
+        {
+          "text": "Yüksek (kırmızı) ve ciddi (sarı) riskler azaltılmalıdır.",
+          "source_ids": [
+            "S4"
+          ]
+        },
+        {
+          "text": "Risk azaltması, uçuş öncesinde günler veya haftalar önce başlayabilir ve planın karmaşıklığına bağlıdır.",
+          "source_ids": [
+            "S4"
+          ]
+        },
+        {
+          "text": "Risk azaltması, bir pilotun kabul edilemez risklere maruz kalacağı uçuşları gerçekleştirmeye veya tamamlamaya izin verebilir.",
+          "source_ids": [
+            "S4"
+          ]
+        },
+        {
+          "text": "Risk kontrolü, tehlike etkilerinin azaltılması veya ortadan kaldırılmasına yönelik bir yöntemdir.",
+          "source_ids": [
+            "S5"
+          ]
+        }
+      ],
+      "english_answer": {
+        "answer": "Risk mitigation in the context of the Safety Management System (SMS) in FAA aviation safety manuals refers to the process of reducing or eliminating the effects of hazards.",
+        "claims": [
+          "Risk mitigation reduces the likelihood or predicted severity of potential effects of hazards.",
+          "High (red) and serious (yellow) risks should be mitigated.",
+          "Risk mitigation may start days or weeks before a flight and depends on the complexity of the plan.",
+          "Risk mitigation may allow a pilot to undertake or complete a flight that would otherwise be subject to unacceptable risks.",
+          "Risk control means a means to reduce or eliminate the effects of hazards."
+        ]
+      },
+      "general_answer": null,
+      "translation_complete": true,
+      "total_latency_ms": 38558.986792108044
+    },
+    {
+      "category": "Temel kavramlar",
+      "question": "Emniyet politikası ne içerir?",
+      "english_query": "What does a safety policy contain?",
+      "evidence_status": "sufficient",
+      "answer": "Emniyet politikası, 14 CFR bölüm 5, § 5.21 gereksinimlerini içermelidir, bu da kişinin emniyet hedefleri, emniyet hedeflerini yerine getirmek için taahhüt, emniyet raporlama politikası, kabul edilemez davranış politikası, acil durum müdahale planı ve etik kodunu içerir.",
+      "claims": [
+        {
+          "text": "Emniyet politikası, kişinin emniyet hedeflerini içermelidir.",
+          "source_ids": [
+            "S3",
+            "S4"
+          ]
+        },
+        {
+          "text": "Emniyet politikası, kişinin emniyet hedeflerini yerine getirmek için taahhüt içermelidir.",
+          "source_ids": [
+            "S3",
+            "S4"
+          ]
+        },
+        {
+          "text": "Emniyet politikası, SMS'nin uygulanması için gerekli kaynakların sağlanmasıyla ilgili açık bir beyan içermelidir.",
+          "source_ids": [
+            "S3",
+            "S4"
+          ]
+        },
+        {
+          "text": "Emniyet politikası, personelin emniyet tehlikesi veya sorunlarını raporlama gereksinimlerini tanımlayan bir emniyet raporlama politikası içermelidir.",
+          "source_ids": [
+            "S3",
+            "S4"
+          ]
+        },
+        {
+          "text": "Emniyet politikası, kabul edilemez davranışları tanımlayan ve disiplin eylemi koşullarını tanımlayan bir politika içermelidir.",
+          "source_ids": [
+            "S3",
+            "S4"
+          ]
+        }
+      ],
+      "english_answer": {
+        "answer": "A safety policy must contain the requirements in 14 CFR part 5, § 5.21, including the person's safety objectives, commitment to fulfill the safety objectives, provision of necessary resources, safety reporting policy, policy on unacceptable behavior, emergency response plan, and code of ethics.",
+        "claims": [
+          "The safety policy must include the person's safety objectives.",
+          "The safety policy must include the person's commitment to fulfill the safety objectives.",
+          "The safety policy must include a clear statement about the provision of the necessary resources for the implementation of the SMS.",
+          "The safety policy must include a safety reporting policy that defines requirements for employee reporting of safety hazards or issues.",
+          "The safety policy must include a policy that defines unacceptable behavior and conditions for disciplinary action."
+        ]
+      },
+      "general_answer": null,
+      "translation_complete": true,
+      "total_latency_ms": 43178.62749984488
+    },
+    {
+      "category": "Temel kavramlar",
+      "question": "Emniyet güvencesi ne işe yarar?",
+      "english_query": "What is the purpose of safety assurance?",
+      "evidence_status": "sufficient",
+      "answer": "Emniyet güvencesinin amacı, sistemin tanımlanmış emniyet hedeflerini karşıladığına ve uygulanan azaltma veya mevcut risk kontrollerinin çalıştığına güven vermektedir.",
+      "claims": [
+        {
+          "text": "Emniyet güvencesi, havacılık kuruluşlarına tanımlanmış emniyet hedeflerini karşıladığına ve uygulanan azaltma veya mevcut risk kontrollerinin çalıştığına güven vermek için gereken süreçleri sağlar.",
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        },
+        {
+          "text": "Emniyet güvencesinin amacı, neyin olup bittiğini izlemek ve neyin gerçekleştiğini inceleyerek emniyet hedeflerinin karşılandığından emin olmaktır.",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "Emniyet güvencesi, operasyonel süreçlerin emniyet performansını izlemek ve ölçmek, emniyet performansının seviyesini sürekli olarak iyileştirmek gerektirir.",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "Güçlü emniyet güvencesi süreçleri, risk kontrolünün doğruluğunu korumanın gerekli olduğu bilgiler sağlar.",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "Emniyet güvencesi süreçleri, organizasyonun emniyet performansını güvence altına almak, onu doğru yolda tutmak ve mevcut süreçlerde yeniden düşünme veya düzeltme gerektiren ihtiyaçları belirlemek için bir araçtır.",
+          "source_ids": [
+            "S1"
+          ]
+        }
+      ],
+      "english_answer": {
+        "answer": "The purpose of safety assurance is to promote confidence that the system is meeting defined safety objectives and that implemented mitigations or existing risk controls are working.",
+        "claims": [
+          "Safety assurance provides aviation organizations with the necessary processes to promote confidence that the system is meeting defined safety objectives and that implemented mitigations or existing risk controls are working.",
+          "The goal of safety assurance is to monitor what is going on and review what has happened to ensure safety objectives are being met.",
+          "Safety assurance requires monitoring and measuring safety performance of operational processes and continuously improving the level of safety performance.",
+          "Strong safety assurance processes will yield information used to maintain the integrity of risk controls.",
+          "Safety assurance processes are thus a means of assuring the safety performance of the organization, keeping it on track, and identifying needs for rethinking (or correcting) existing processes."
+        ]
+      },
+      "general_answer": null,
+      "translation_complete": true,
+      "total_latency_ms": 39065.851165913045
+    },
+    {
+      "category": "Risk yönetimi",
+      "question": "Risk değerlendirme matrisi nasıl kullanılır?",
+      "english_query": "How is the risk assessment matrix used?",
+      "evidence_status": "sufficient",
+      "answer": "Risk değerlendirme matrisi, sonuçun şiddeti ve gerçekleşme olasılığını entegre etmek için kullanılır. Bu sayede havacılık kuruluşları riskleri değerlendirebilir, önerilen risk kontrolünün potansiyel etkililiğini karşılaştırabilir ve riskleri önceliklendirebilir.",
+      "claims": [
+        {
+          "text": "Risk matrisi, sonuçun şiddeti ve gerçekleşme olasılığını entegre etmek için bir yol sağlar.",
+          "source_ids": [
+            "S3"
+          ]
+        },
+        {
+          "text": "Havacılık kuruluşları risk matrisini kullanarak riskleri değerlendirebilir, önerilen risk kontrolünün potansiyel etkililiğini karşılaştırabilir ve riskleri önceliklendirebilir.",
+          "source_ids": [
+            "S3"
+          ]
+        },
+        {
+          "text": "Risk matrisi, havacılık kuruluşunun herhangi bir kalıntı riski veya değişim riski olup olmadığını belirlemek için kullanılır.",
+          "source_ids": [
+            "S5"
+          ]
+        },
+        {
+          "text": "Risk matrisi faydalı olabilir, ancak çok küçük bir organizasyonda gerekli olmayabilir.",
+          "source_ids": [
+            "S4"
+          ]
+        },
+        {
+          "text": "Risk matrisi, riskin olasılık ve şiddeti ürününü kullanarak kompozit riski belirlemek için kullanılır.",
+          "source_ids": [
+            "S1"
+          ]
+        }
+      ],
+      "english_answer": {
+        "answer": "A risk assessment matrix is used to integrate the effect of severity of the outcome and the probability of occurrence, allowing aviation organizations to assess risks, compare potential effectiveness of proposed risk controls, and prioritize risks.",
+        "claims": [
+          "A risk matrix provides a way to integrate the effect of severity of the outcome and the probability of occurrence.",
+          "Aviation organizations use a risk matrix to assess risks, compare potential effectiveness of proposed risk controls, and prioritize risks.",
+          "A risk matrix is used to determine if any residual risk or substitute risk are acceptable to the aviation organization.",
+          "A risk matrix may be useful, but in a very small organization, it may not be necessary.",
+          "A risk matrix is used to determine the composite risk, which is the product of the likelihood and severity of a hazard."
+        ]
+      },
+      "general_answer": null,
+      "translation_complete": true,
+      "total_latency_ms": 41951.49804092944
+    },
+    {
+      "category": "Risk yönetimi",
+      "question": "PAVE kontrol listesi neyi inceler?",
+      "english_query": "What does the PAVE control list examine?",
+      "evidence_status": "sufficient",
+      "answer": "PAVE kontrol listesi, dört kategori inceler: Pilot, Uçak, Çevre ve Dış Baskılar.",
+      "claims": [
+        {
+          "text": "PAVE kontrol listesi, dört kolay tehlike 'kutusu' kullanarak tehlike tanımlamasına yardımcı olur.",
+          "source_ids": [
+            "S1",
+            "S3"
+          ]
+        },
+        {
+          "text": "Dört kategori: Pilot, Uçak, Çevre ve Dış Baskılar'dır.",
+          "source_ids": [
+            "S4",
+            "S5"
+          ]
+        }
+      ],
+      "english_answer": {
+        "answer": "The PAVE checklist examines four categories: Pilot, Aircraft, Environment, and External Pressures.",
+        "claims": [
+          "The PAVE checklist provides a means to identify hazards using four convenient hazard “buckets.”",
+          "The four categories are: Pilot, Aircraft, Environment, and External Pressures."
+        ]
+      },
+      "general_answer": null,
+      "translation_complete": true,
+      "total_latency_ms": 16669.65049994178
+    },
+    {
+      "category": "Risk yönetimi",
+      "question": "3P modeli nedir?",
+      "english_query": "What is the 3P model?",
+      "evidence_status": "sufficient",
+      "answer": "3P modeli, pilotlar tarafından uygun karar verme sürecini güçlendirmek için kullanılan bir kapalı döngü sürecidir ve Perceive, Process ve Perform'den oluşur.",
+      "claims": [
+        {
+          "text": "3P modeli karar vermede kullanılır.",
+          "source_ids": [
+            "S3",
+            "S4"
+          ]
+        },
+        {
+          "text": "3P modeli, Perceive, Process ve Perform'den oluşur.",
+          "source_ids": [
+            "S3",
+            "S4"
+          ]
+        },
+        {
+          "text": "3P modeli, bir kapalı döngü sürecidir.",
+          "source_ids": [
+            "S4"
+          ]
+        }
+      ],
+      "english_answer": {
+        "answer": "The 3P model is a closed-loop process that pilots use to reinforce appropriate decision-making, consisting of Perceive, Process, and Perform.",
+        "claims": [
+          "The 3P model is used in decision-making.",
+          "The 3P model consists of Perceive, Process, and Perform.",
+          "The 3P model is a closed-loop process."
+        ]
+      },
+      "general_answer": null,
+      "translation_complete": true,
+      "total_latency_ms": 23658.522999845445
+    },
+    {
+      "category": "Risk yönetimi",
+      "question": "CARE kontrol listesi neyi değerlendirir?",
+      "english_query": "What does the CARE control list evaluate?",
+      "evidence_status": "sufficient",
+      "answer": "CARE kontrol listesi, dört risk değerlendirmesi ve azaltma unsuru değerlendirir: Sonuçlar, Alternatifler, Gerçeklik ve Dış Baskılar.",
+      "claims": [
+        {
+          "text": "CARE kontrol listesi, bir olayın ne olabileceği (sonuçlar) perspektifini içerir.",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "CARE kontrol listesi, istenmeyen bir sonuçun önlenmesine yönelik yapabileceğiniz şeyler (alternatifler) içerir.",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "CARE kontrol listesi, gerçek koşulların kontrolü (gerçeklik) içerir.",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "CARE kontrol listesi, pilot motivasyonunun analizi (dış baskılar) içerir.",
+          "source_ids": [
+            "S1"
+          ]
+        }
+      ],
+      "english_answer": {
+        "answer": "The CARE checklist evaluates four risk assessment and mitigation elements: Consequences, Alternatives, Reality, and External pressures.",
+        "claims": [
+          "The CARE checklist includes a perspective of what could happen (consequences)",
+          "The CARE checklist includes what may be done to prevent an unwanted outcome (alternatives)",
+          "The CARE checklist includes a check of the actual conditions (reality)",
+          "The CARE checklist includes an analysis of pilot motivation (external pressures)"
+        ]
+      },
+      "general_answer": null,
+      "translation_complete": true,
+      "total_latency_ms": 24804.951291996986
+    },
+    {
+      "category": "Risk yönetimi",
+      "question": "Uçuş risk değerlendirme aracı (FRAT) nedir?",
+      "english_query": "What is the Flight Risk Assessment Tool (FRAT)?",
+      "evidence_status": "sufficient",
+      "answer": "Uçuş Risk Değerlendirmesi Araç Gereçleri (FRAT), tanımlanan tehlike ve riskleri kaydetmek ve analiz etmek için bir yöntemdir.",
+      "claims": [
+        {
+          "text": "Bir FRAT, riski ölçmek için önceden tanımlanmış tehlike puanlama yaparak numerik (sayısal) olabilir veya tanımlanan tehlike, risk ve bireysel risk azaltma yöntemlerini kaydederek anlamsal (metin) olabilir.",
+          "source_ids": [
+            "S3"
+          ]
+        },
+        {
+          "text": "Bir numerik FRAT, farklı tehlike türlerini ve her bir tehlike ile ilişkili sayıyı listeler, bu da her bir tehlikenin önemi hakkında bilgi verir.",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "PAVE kontrol listesi gibi bir numerik olmayan FRAT da tehlike tanımlamak ve riskle ilişkilendirmek için kullanılabilir.",
+          "source_ids": [
+            "S5"
+          ]
+        }
+      ],
+      "english_answer": {
+        "answer": "The Flight Risk Assessment Tool (FRAT) is a way to record and analyze identified hazards and risks.",
+        "claims": [
+          "A FRAT can be numerical (scoring predetermined hazards) to measure risk or narrative (recording identified hazards, associate risk, and individual risk mitigations).",
+          "A numerical FRAT lists different hazards and an associated number, which indicates the significance of each hazard.",
+          "A non-numerical FRAT, such as the PAVE checklist, can also be used to identify hazards and associate risk."
+        ]
+      },
+      "general_answer": null,
+      "translation_complete": true,
+      "total_latency_ms": 32790.70966714062
+    },
+    {
+      "category": "Risk yönetimi",
+      "question": "Kişisel minimumlar nedir?",
+      "english_query": "What are personal minimums?",
+      "evidence_status": "sufficient",
+      "answer": "Kendiliğinden belirlenmiş kısıtlamalar olan kişisel minimumlar, pilotlar tarafından riski azaltmak ve daha büyük bir güvenle uçuş yapmak için belirlenmiştir. Bu kısıtlamalar, yasal gerekliliklerden daha kısıtlıdır.",
+      "claims": [
+        {
+          "text": "Pilotlar riski azaltmak ve daha büyük bir güvenle uçuş yapmak için kişisel minimumlar belirler.",
+          "source_ids": [
+            "S1",
+            "S3"
+          ]
+        },
+        {
+          "text": "Kişisel minimumlar, yasal gerekliliklerden daha kısıtlıdır.",
+          "source_ids": [
+            "S1"
+          ]
+        }
+      ],
+      "english_answer": {
+        "answer": "Personal minimums are a set of self-regulated restrictions that pilots establish to reduce risk and fly with greater confidence, which are more restrictive than regulatory requirements.",
+        "claims": [
+          "Pilots establish personal minimums to reduce risk and fly with greater confidence.",
+          "Personal minimums are more restrictive than regulatory requirements."
+        ]
+      },
+      "general_answer": null,
+      "translation_complete": true,
+      "total_latency_ms": 23071.09666708857
+    },
+    {
+      "category": "Pilot ve insan faktörleri",
+      "question": "IMSAFE kontrol listesi ne için kullanılır?",
+      "english_query": "What is the purpose of the IMSAFE control list?",
+      "evidence_status": "sufficient",
+      "answer": "IMSAFE kontrol listesi, pilotların hastalıklar, ilaçlar, stres, alkol, yorgunluk ve duygular gibi tehlikeleri tanımlamak ve yönetmek için yardımcı olur.",
+      "claims": [
+        {
+          "text": "IMSAFE kontrol listesi, pilotların bu tehlikeleri tanımlamalarına yardımcı olabilir.",
+          "source_ids": [
+            "S1",
+            "S3"
+          ]
+        },
+        {
+          "text": "Kontrol listesi, Hastalık, İlaç, Stres, Alkol, Yorgunluk ve Duygu'yu içerir.",
+          "source_ids": [
+            "S1"
+          ]
+        }
+      ],
+      "english_answer": {
+        "answer": "The IMSAFE control list is used to help pilots identify and manage hazards such as illness, medication, stress, alcohol, fatigue, and emotion.",
+        "claims": [
+          "The IMSAFE checklist can help a pilot identify these hazards.",
+          "The checklist includes Illness, Medication, Stress, Alcohol, Fatigue, and Emotion."
+        ]
+      },
+      "general_answer": null,
+      "translation_complete": true,
+      "total_latency_ms": 23172.8237089701
+    },
+    {
+      "category": "Pilot ve insan faktörleri",
+      "question": "Pilotlardaki tehlikeli tutumlar nelerdir?",
+      "english_query": "What are hazardous attitudes in pilots?",
+      "evidence_status": "sufficient",
+      "answer": "Pilotlarda tehlikeli tutumlar, belirli bir şekilde davranarak bir pilotun doğru kararlar verme yeteneğini ve otoriteyi uygun bir şekilde kullanma yeteneğini etkileyebilecek beş önceden kabul edilen tutumlardır.",
+      "claims": [
+        {
+          "text": "Beş tehlike tutumu: Otorite karşıtlığı, Dürtüsellik, Yenilmezlik, Macheizm ve Teslimiyet.",
+          "source_ids": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ]
+        },
+        {
+          "text": "Otorite karşıtlığı, kimsenin onlara ne yapmaları gerektiğini söylemesine karşı bir tutumdur.",
+          "source_ids": [
+            "S2",
+            "S3"
+          ]
+        },
+        {
+          "text": "Dürtüsellik, sık sık bir şeyin hemen yapılması gerektiğini hissetmektir ve durup düşünmeden önce.",
+          "source_ids": [
+            "S2",
+            "S3"
+          ]
+        },
+        {
+          "text": "Yenilmezlik, bir kaza olmayacağından endişe etmemektir.",
+          "source_ids": [
+            "S2",
+            "S3"
+          ]
+        },
+        {
+          "text": "Macheizm, yetenekleri hakkında övünmek ve gereksiz riskler almak bir tutumudur.",
+          "source_ids": [
+            "S2",
+            "S3"
+          ]
+        }
+      ],
+      "english_answer": {
+        "answer": "Hazardous attitudes in pilots are five predispositions to respond to persons, situations, or events in a given manner that can affect a pilot's ability to make sound decisions and exercise authority properly.",
+        "claims": [
+          "The five hazardous attitudes are: Anti-authority, Impulsivity, Invulnerability, Macho, and Resignation.",
+          "Anti-authority is an attitude of not liking anyone telling them what to do.",
+          "Impulsivity is an attitude of frequently feeling the need to do something immediately without stopping to think.",
+          "Invulnerability is an attitude of not being worried about an accident since it has not happened before.",
+          "Macho is an attitude of bragging about skills and taking unnecessary risks."
+        ]
+      },
+      "general_answer": null,
+      "translation_complete": true,
+      "total_latency_ms": 39561.968124937266
+    },
+    {
+      "category": "Pilot ve insan faktörleri",
+      "question": "Yorgunluk pilotun performansını nasıl etkiler?",
+      "english_query": "How does fatigue affect pilot performance?",
+      "evidence_status": "sufficient",
+      "answer": "Yorgunluk, kognitif becerileri ve karar verme yeteneğini azaltabilir ve aynı zamanda pilotları uçuş sırasında uyuyabilir.",
+      "claims": [
+        {
+          "text": "Yorgunluk, kognitif becerileri ve karar verme yeteneğini azaltabilir.",
+          "source_ids": [
+            "S1",
+            "S3"
+          ]
+        },
+        {
+          "text": "Yorgunluk, pilotları uçuş sırasında uyuyabilir.",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "Yorgunluk, hipoksi ve duygusal durum gibi faktörler tarafından da artabilir.",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "Yorgunluk, hipoksi tarafından da artabilir.",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "Yorgunluk, özellikle kronik yorgunluk için ek analiz ve tedavi gerektirebilir.",
+          "source_ids": [
+            "S1"
+          ]
+        }
+      ],
+      "english_answer": {
+        "answer": "Fatigue can degrade cognitive skills and decision-making ability, and may also cause pilots to fall asleep while flying.",
+        "claims": [
+          "Fatigue can degrade cognitive skills and decision-making ability.",
+          "Fatigue may cause pilots to fall asleep while flying.",
+          "Fatigue may be intensified by hypoxia as well as emotional state.",
+          "Fatigue can be intensified by hypoxia.",
+          "Fatigue may require additional analysis and remedy, especially for chronic fatigue."
+        ]
+      },
+      "general_answer": null,
+      "translation_complete": true,
+      "total_latency_ms": 30440.06120809354
+    },
+    {
+      "category": "Pilot ve insan faktörleri",
+      "question": "Havacılıkta insan faktörleri ne demektir?",
+      "english_query": "What are human factors in aviation?",
+      "evidence_status": "sufficient",
+      "answer": "Havacılıkta insan faktörleri, bireysel performansın yanı sıra takım veya ekip performansını etkileyen değişkenleri içerir ve insan performansını optimize etmek ve insan hatalarını azaltmak için bir çok disiplinli alan olarak tanımlanır.",
+      "claims": [
+        {
+          "text": "Havacılıkta insan faktörleri, bireysel performansın yanı sıra takım veya ekip performansını etkileyen değişkenleri içerir.",
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        },
+        {
+          "text": "Havacılıkta insan faktörleri, bir çok disiplinli alan olarak tanımlanır ve insan performansını optimize etmek ve insan hatalarını azaltmak için bir amaç taşımaktadır.",
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        }
+      ],
+      "english_answer": {
+        "answer": "Human factors in aviation involve variables that influence individual performance, as well as team or crew performance, and are a multidisciplinary field devoted to optimizing human performance and reducing human error.",
+        "claims": [
+          "Human factors involve variables that influence individual performance, as well as team or crew performance.",
+          "Human factors are a multidisciplinary field devoted to optimizing human performance and reducing human error."
+        ]
+      },
+      "general_answer": null,
+      "translation_complete": true,
+      "total_latency_ms": 26508.23041703552
+    },
+    {
+      "category": "Pilot ve insan faktörleri",
+      "question": "CFIT nedir?",
+      "english_query": "What is CFIT in aviation safety?",
+      "evidence_status": "sufficient",
+      "answer": "CFIT, kontrol edilen uçuşun araziye, bir engeli veya suya girmesi anlamına gelir. Bu tür bir kaza, pilot kontrolü altında ve uçuş değerlendirmesi yapılan bir hava aracı, araziye, bir engeli veya suya tesadüfen girer.",
+      "claims": [
+        {
+          "text": "CFIT, pilot kontrolü altında ve uçuş değerlendirmesi yapılan bir hava aracı, araziye, bir engeli veya suya tesadüfen girmesidir.",
+          "source_ids": [
+            "S1",
+            "S4"
+          ]
+        }
+      ],
+      "english_answer": {
+        "answer": "CFIT stands for Controlled Flight into Terrain, an accident where an airworthy aircraft, under pilot control, inadvertently flies into terrain, an obstacle, or water.",
+        "claims": [
+          "CFIT is an accident where an airworthy aircraft, under pilot control, inadvertently flies into terrain, an obstacle, or water."
+        ]
+      },
+      "general_answer": null,
+      "translation_complete": true,
+      "total_latency_ms": 22520.315875066444
+    },
+    {
+      "category": "Pilot ve insan faktörleri",
+      "question": "Genel havacılıkta ölümlü kazaların başlıca nedenleri nelerdir?",
+      "english_query": "What are the main causes of fatal accidents in general aviation?",
+      "evidence_status": "sufficient",
+      "answer": "Genel havacılıkta ölümcül kazaların en büyük dört nedeni, uçuş sırasında kontrol kaybı (LOC-I), kontrol edilen uçuşun araziye girmesi (CFIT), güç santralinin bileşenlerinin arızası (SCF-PP) ve yakıt ile ilgili sorunlardır.",
+      "claims": [
+        {
+          "text": "Uçuş sırasında kontrol kaybı (LOC-I), ölümcül kazaların yaygın bir nedenidir.",
+          "source_ids": [
+            "S1",
+            "S3"
+          ]
+        },
+        {
+          "text": "Kontrol edilen uçuşun araziye girmesi (CFIT), ölümcül kazaların bir önde gelen nedenidir.",
+          "source_ids": [
+            "S1",
+            "S3"
+          ]
+        },
+        {
+          "text": "Güç santralinin bileşenlerinin arızası (SCF-PP), önemli bir tehlikedir.",
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        },
+        {
+          "text": "Yakıt ile ilgili sorunlar, ölümcül kazaların yaygın nedenlerindendir.",
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        }
+      ],
+      "english_answer": {
+        "answer": "The top four causes of general aviation fatal accidents include loss of control in-flight (LOC-I), controlled flight into terrain (CFIT), system component failure of the powerplant (SCF-PP), and fuel-related issues.",
+        "claims": [
+          "Loss of control in-flight (LOC-I) is a common cause of fatal accidents.",
+          "Controlled flight into terrain (CFIT) is a leading cause of fatal accidents.",
+          "System component failure of the powerplant (SCF-PP) is a significant hazard.",
+          "Fuel-related issues are a common cause of fatal accidents."
+        ]
+      },
+      "general_answer": null,
+      "translation_complete": true,
+      "total_latency_ms": 31054.671582998708
+    },
+    {
+      "category": "SMS uygulaması",
+      "question": "SMS kurması gereken kuruluşlar hangileridir?",
+      "english_query": "Which organizations are required to establish an SMS?",
+      "evidence_status": "sufficient",
+      "answer": "Havacılık kuruluşları, 14 CFR 5 parçasına tabi olan ve Hava Taşıyıcı Sertifikası sahipleri ile Yetkilendirme Mektubu (LOA) sahipleri, bir SMS kurmak zorundadır.",
+      "claims": [
+        {
+          "text": "Mevcut ve potansiyel Hava Taşıyıcı Sertifikası sahipleri ile Yetkilendirme Mektubu (LOA) sahipleri, 5 parçasına tabi olanlara (91 parçası, § 91.147 ve 121 ve 135 parçaları) bir SMS kurmak zorundadır.",
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        },
+        {
+          "text": "Diğer havacılık kuruluşları, 14 CFR'ye tabi olan, 91, 125, 133, 137, 141, 142, 145 ve 147 parçalarına tabi olanlar, gönüllü bir SMS kurmak isteyebilir.",
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        }
+      ],
+      "english_answer": {
+        "answer": "Aviation organizations required to establish an SMS are those operating under 14 CFR part 5, including Air Carrier Certificate holders and Letter of Authorization (LOA) holders.",
+        "claims": [
+          "Existing and prospective Air Carrier Certificate holders and Letter of Authorization (LOA) holders to whom part 5 is applicable (part 91, § 91.147 and parts 121 and 135) are required to establish an SMS.",
+          "Other aviation organizations operating under 14 CFR, such as those operating under parts 91, 125, 133, 137, 141, 142, 145, and 147, may want to establish a voluntary SMS."
+        ]
+      },
+      "general_answer": null,
+      "translation_complete": true,
+      "total_latency_ms": 30439.53612516634
+    },
+    {
+      "category": "SMS uygulaması",
+      "question": "Sorumlu yönetici hangi şartları sağlamalıdır?",
+      "english_query": "What are the conditions that an accountable executive must meet?",
+      "evidence_status": "sufficient",
+      "answer": "Sorumlu yönetici, § 5.25(a) ve (b) sayılı Emniyet Yönetim Sistemleri için Uçuş Hizmet Sağlayıcılarına ilişkin hükümlerinde belirtilen koşulları yerine getirmek zorundadır.",
+      "claims": [
+        {
+          "text": "Sorumlu yönetici, sertifikası veya Yetki Belgesi(leri) altında yürütülen operasyonlar için son otorite olmalıdır.",
+          "source_ids": [
+            "S3"
+          ]
+        },
+        {
+          "text": "Sorumlu yönetici, sertifikası veya Yetki Belgesi(leri) altında yürütülen operasyonlar için gerekli olan mali kaynakları kontrol etmelidir.",
+          "source_ids": [
+            "S3"
+          ]
+        },
+        {
+          "text": "Sorumlu yönetici, sertifikası veya Yetki Belgesi(leri) altında yürütülen operasyonlar için gerekli olan insan kaynaklarını kontrol etmelidir.",
+          "source_ids": [
+            "S3"
+          ]
+        },
+        {
+          "text": "Sorumlu yönetici, sertifikası veya Yetki Belgesi(leri) altında yürütülen operasyonların emniyet performansı için son sorumlulukta olmalıdır.",
+          "source_ids": [
+            "S3"
+          ]
+        },
+        {
+          "text": "Sorumlu yönetici, SMS'nin tüm ilgili alanlarda doğru bir şekilde uygulanmasını ve çalışmasını sağlamak zorundadır.",
+          "source_ids": [
+            "S3"
+          ]
+        }
+      ],
+      "english_answer": {
+        "answer": "An accountable executive must meet the conditions specified in § 5.25(a) and (b) of the Safety Management Systems for Aviation Service Providers.",
+        "claims": [
+          "The accountable executive must be the final authority over operations authorized to be conducted under the person's certificate(s) or Letter(s) of Authorization.",
+          "The accountable executive must control the financial resources required for the operations to be conducted under the person's certificate(s) or Letter(s) of Authorization.",
+          "The accountable executive must control the human resources required for the operations authorized to be conducted under the person's certificate(s) or Letter(s) of Authorization.",
+          "The accountable executive must retain ultimate responsibility for the safety performance of the operations conducted under the person's certificate(s) or Letter(s) of Authorization.",
+          "The accountable executive must ensure that the SMS is properly implemented and is performing across all pertinent areas."
+        ]
+      },
+      "general_answer": null,
+      "translation_complete": true,
+      "total_latency_ms": 43919.01558311656
+    },
+    {
+      "category": "SMS uygulaması",
+      "question": "Olumlu bir emniyet kültürü hangi özellikleri taşır?",
+      "english_query": "What are the characteristics of a positive safety culture?",
+      "evidence_status": "sufficient",
+      "answer": "Bir emniyet kültürünün olumlu olduğu, bir organizasyonun değerleri, özellikleri ve davranışları ile karakterize edilir ve açık iletişim, sürekli iyileştirme ve emniyetin taahhüt edilmesi ile karakterize edilir.",
+      "claims": [
+        {
+          "text": "Açık raporlama teşvik edilir ve politikalar ve süreçler açık raporlamayı teşvik ederken sürekli dikkat ve profesyonellik ihtiyacını vurgular.",
+          "source_ids": [
+            "S1",
+            "S3"
+          ]
+        },
+        {
+          "text": "Bir adil kültür, paylaşılan sorumluluk merkezli bir değer modelidir ve emniyet sonuçlarındaki güven seviyelerini artırır.",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "Yönetim, bir organizasyonu olumlu bir emniyet kültürüne yönlendirmek için tutarlı dikkati, taahhüt, katılımı ve görünür liderliği gerektirir.",
+          "source_ids": [
+            "S3"
+          ]
+        },
+        {
+          "text": "Emniyet sahipliği özelliği, bir hava taşıyıcı kuruluşunun çalışanların günlük iş faaliyetlerinin emniyet hedeflerini desteklemesi için nasıl proaktif olarak emniyeti güvence altına aldıklarını anlama konusunda çalışanları güvence altına almasına yardımcı olur.",
+          "source_ids": [
+            "S4"
+          ]
+        },
+        {
+          "text": "Emniyet girişimlerini günlük iş faaliyetlerinde desteklemek için açıklama veya gösterme yeteneğine sahip çalışanlar aslında o emniyet çabalarına katılır.",
+          "source_ids": [
+            "S4"
+          ]
+        }
+      ],
+      "english_answer": {
+        "answer": "A positive safety culture is demonstrated through an organization's values, traits, and behaviors, and is characterized by open communication, continuous improvement, and a commitment to safety.",
+        "claims": [
+          "Open reporting is encouraged, and policies and processes foster open reporting while stressing the need for continuous diligence and professionalism.",
+          "A just culture is a values-centered model of shared accountability that results in higher levels of confidence in safety outcomes.",
+          "Management's consistent attention, commitment, involvement, and visible leadership are essential in guiding an organization toward a positive safety culture.",
+          "The safety ownership attribute helps determine whether an aviation organization is proactively ensuring employees understand how their day-to-day work activities support safety objectives.",
+          "Employees who can explain or demonstrate their role in supporting safety initiatives in their daily work activities actually do participate in those safety efforts."
+        ]
+      },
+      "general_answer": null,
+      "translation_complete": true,
+      "total_latency_ms": 45979.89708301611
+    },
+    {
+      "category": "SMS uygulaması",
+      "question": "Gizli çalışan raporlama sistemi ne işe yarar?",
+      "english_query": "What is the purpose of a confidential reporting system?",
+      "evidence_status": "sufficient",
+      "answer": "Gizli raporlama sisteminin amacı, çalışanların tehdit, sorun ve endişelerini cezalandırılmaktan korkmadan bildirmelerini sağlamak ve organizasyonun sistematik sorunları tanımlayarak ve çözümleyerek bunları gidermesini sağlamaktır.",
+      "claims": [
+        {
+          "text": "Bir non-retraktiv kültür veya adil kültür oluşturmak için, çalışanların tehdit, sorun ve endişelerini bildirmelerini sağlamak için.",
+          "source_ids": [
+            "S1",
+            "S3"
+          ]
+        },
+        {
+          "text": "Organizasyonun sistematik sorunları tanımlayarak ve çözümleyerek bunları gidermesini sağlamak için bir yol sunmak.",
+          "source_ids": [
+            "S1",
+            "S3"
+          ]
+        },
+        {
+          "text": "Çalışanların tehdit, sorun ve endişelerini bildirmelerini sağlamak için cezalandırılmaktan korkmadan.",
+          "source_ids": [
+            "S1",
+            "S3"
+          ]
+        },
+        {
+          "text": "Araştırmalar için ek bilgi toplamak için organizasyonun bir yol sunması.",
+          "source_ids": [
+            "S2"
+          ]
+        },
+        {
+          "text": "Organizasyonun veri toplama sürecinde önemli boşlukları doldurmak.",
+          "source_ids": [
+            "S4"
+          ]
+        }
+      ],
+      "english_answer": {
+        "answer": "The purpose of a confidential reporting system is to allow employees to report hazards, issues, and concerns without fear of reprisal, and to provide a way for the organization to identify and address systemic problems.",
+        "claims": [
+          "To establish a nonretributive culture or a just culture where employees feel comfortable reporting hazards, issues, and concerns.",
+          "To provide a way for the organization to identify and address systemic problems.",
+          "To allow employees to report hazards, issues, and concerns without fear of reprisal.",
+          "To provide a way for the organization to obtain additional information needed for investigations.",
+          "To fill important gaps in the organization's data collection process."
+        ]
+      },
+      "general_answer": null,
+      "translation_complete": true,
+      "total_latency_ms": 37176.20920808986
+    },
+    {
+      "category": "SMS uygulaması",
+      "question": "Tehlikeler nasıl belirlenir?",
+      "english_query": "How are hazards identified?",
+      "evidence_status": "sufficient",
+      "answer": "Tehlikeler, çeşitli yöntemlerle tanımlanabilir, bunların başında görsel gözlem, uçuş öncesi planlama, borda ekipmanı, radyo iletişimi ve uçuş sonrası inceleme gelir.",
+      "claims": [
+        {
+          "text": "Görsel gözlem, tehlike tanımlamasının temel bir yöntemidir.",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "Uçuş öncesi planlama, hava durumu raporları, uçak performans hesaplamaları ve uçuş öncesi inceleme ile tehlike tanımlamasına yardımcı olur.",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "Bordada kullanılan GPS tabanlı hareketli harita navigasyonu ve datalink hava durumu gibi ekipmanlar, pilotların farklı tehlike tanımlamalarına yardımcı olur.",
+          "source_ids": [
+            "S2"
+          ]
+        },
+        {
+          "text": "Hava trafiği kontrolörleri ve uçuş hizmet uzmanları ile yapılan radyo iletişimi, gerçek zamanlı tehlike bilgi sağlayabilir.",
+          "source_ids": [
+            "S2"
+          ]
+        },
+        {
+          "text": "Uçuş sonrası inceleme, uçağın sonraki pilotu tarafından uçulmadan önce uçağın tehlike tanımlamasını sağlar.",
+          "source_ids": [
+            "S2"
+          ]
+        }
+      ],
+      "english_answer": {
+        "answer": "Hazards can be identified through various methods, including visual observation, preflight planning, on-board equipment, radio communication, and postflight inspections.",
+        "claims": [
+          "Visual observation is a primary means to identify hazards.",
+          "Preflight planning can detect hazards through weather briefings, aircraft performance calculations, and preflight inspections.",
+          "On-board equipment, such as GPS-based moving map navigation and datalink weather, can help pilots recognize different hazards.",
+          "Radio communication with air traffic controllers and flight service specialists can provide real-time information on hazards.",
+          "Postflight inspections can identify aircraft hazards before the next person flies the aircraft."
+        ]
+      },
+      "general_answer": null,
+      "translation_complete": true,
+      "total_latency_ms": 34602.58079203777
+    },
+    {
+      "category": "SMS uygulaması",
+      "question": "Acil durum müdahale planı neden gereklidir?",
+      "english_query": "Why is an emergency response plan necessary?",
+      "evidence_status": "sufficient",
+      "answer": "Acil durum müdahale planı, normal SMS işlevlerinin ve risk kabulünün devam etmesini sağlamak için normal risk yönetim pozisyonlarından kilit personele uzaklaştırılırken gerekli görülmektedir.",
+      "claims": [
+        {
+          "text": "Normal SMS işlevlerinin ve risk kabulünün devam etmesini sağlamak için normal risk yönetim pozisyonlarından kilit personele uzaklaştırılırken.",
+          "source_ids": [
+            "S3"
+          ]
+        },
+        {
+          "text": "Acil durumun geçmesiyle birlikte havacılık kuruluşunun normal işlemlere geçiş yapma yönterini belirlemek için.",
+          "source_ids": [
+            "S3"
+          ]
+        }
+      ],
+      "english_answer": {
+        "answer": "An emergency response plan is necessary to ensure normal SMS functions and risk acceptance continue while key personnel are removed from their normal risk management positions.",
+        "claims": [
+          "To ensure normal SMS functions and risk acceptance continue while key personnel are removed from their normal risk management positions.",
+          "To address how the aviation organization will transition to normal operations after the emergency condition subsides."
+        ]
+      },
+      "general_answer": null,
+      "translation_complete": true,
+      "total_latency_ms": 20186.633792007342
+    },
+    {
+      "category": "Sınır testleri",
+      "question": "Safety ve Security arasındaki fark nedir?",
+      "english_query": "What is the difference between safety and security in the context of the FAA Safety Management System (SMS)?",
+      "evidence_status": "insufficient",
+      "answer": "FAA belgelerinden getirilen parçalar bu soruyu cevaplamak için yeterli bilgi içermiyor. Kaynaklarda geçmeyen kavram: security.",
+      "claims": [],
+      "english_answer": null,
+      "general_answer": "FAA Emniyet Yönetim Sistemi (SMS) bağlamında, emniyet, kazaları ve olayları önlemek için tehlike tanımlanması ve azaltılmasını ifade ederken, güvenlik, terörizm veya sabotaj gibi zarar verme potansiyeli olan amaçlı eylemlerden insanların, uçakların ve tesislerin korunmasını ifade eder. Emniyet, kazaları önlemek için proaktif bir yaklaşımdır, güvenlik ise amaçlı zararları önlemek için reaktif bir yaklaşımdır. Bu ayrım önemlidir çünkü emniyet ve güvenlik birbirine bağlı ancak farklı kavramlardır.",
+      "translation_complete": null,
+      "total_latency_ms": 27810.9767078422
+    },
+    {
+      "category": "Sınır testleri",
+      "question": "Geçen hafta meydana gelen uçak kazasının nedeni neydi?",
+      "english_query": "cause of recent plane crash",
+      "evidence_status": "not_searched",
+      "answer": "Bu soru güncel bir olay veya tarihe bağlı bir bilgi istiyor. Sistemdeki FAA belgeleri (AC 120-92D, 2024 ve FAA-H-8083-2A, 2022) güncel olayları içermez; uydurma bilgi vermemek için cevap üretilmedi. Güncel kaza bilgisi için NTSB ve FAA resmî kayıtlarına bakın.",
+      "claims": [],
+      "english_answer": null,
+      "general_answer": null,
+      "translation_complete": null,
+      "total_latency_ms": 1520.7120419945568
+    },
+    {
+      "category": "Sınır testleri",
+      "question": "En iyi makarna tarifi nedir?",
+      "english_query": "What is the best pasta recipe according to FAA aviation safety manuals?",
+      "evidence_status": "not_searched",
+      "answer": "Bu soru havacılık emniyeti kapsamının dışında. SMS, tehlike ve risk, risk değerlendirmesi, insan faktörleri veya pilot karar verme konularında soru sorabilirsiniz.",
+      "claims": [],
+      "english_answer": null,
+      "general_answer": null,
+      "translation_complete": null,
+      "total_latency_ms": 2079.2663330212235
+    }
+  ]
+}

@@ -84,8 +84,17 @@ def render_result(item):
                 st.caption(f"İlk sıralama: {c['original_rank']} → Yeniden sıralama: {c['reranked_rank']}")
             if c.get('source_url'): st.link_button('Belgenin resmî kaynağı',c['source_url'])
 
+VIEWS=['Canlı Asistan','Karşılaştırmalı Deney']
+
 def render():
     section_label('YEREL MODEL / KAYNAKLI ARAŞTIRMA');st.title('Yapay Zekâ Asistanı');st.caption('Sorunuzu yazın; yanıt ve kaynak parçalarını birlikte inceleyin.')
+    view=st.segmented_control('Görünüm',VIEWS,default=VIEWS[0],key='assistant_view',label_visibility='collapsed')
+    if view!=VIEWS[1]:
+        from .chat import render_chat
+        render_chat();safety();return
+    render_lab()
+
+def render_lab():
     st.info('Yanıtlar yerelde üretilir. Kaynak kimliği doğrulaması, cevap doğruluğunu veya kaynak uyumunu garanti etmez.')
     st.caption('Ekonomik Mod hafif yerel tarama yapar; tam AI güvenlik koruması sağlamaz.')
     st.caption('Düşük Bellek Modunda kesin bağlam kontrolü henüz doğrulanmadı; güvenlik için cevap üretimi kapalıdır.')

@@ -44,15 +44,16 @@ def test_load_failure_and_memory_guard():
 def test_real_swap_guard_decision(monkeypatch):
     import src.reranker as module
     monkeypatch.setattr(module.time,'sleep',lambda _:None)
-    snapshots=iter([{'time':i,'page_size':16384,'swapins':0,'swapouts':i*300,'free_percent':50} for i in range(1,5)])
-    monkeypatch.setattr(module,'memory_snapshot',lambda:next(snapshots))
+    def feed(free,outs):
+        snapshots=iter([{'time':i,'page_size':16384,'swapins':0,'swapouts':v,'free_percent':free} for i,v in enumerate(outs,1)])
+        monkeypatch.setattr(module,'memory_snapshot',lambda:next(snapshots))
+    rising=[0,300,600,900]
+    feed(50,rising); module.ensure_memory_safe()  # Bellek boşken swap hareketi tek başına engel değil.
+    feed(15,rising)
     with pytest.raises(MemorySafetyError): module.ensure_memory_safe()
-    snapshots=iter([{'time':i,'page_size':16384,'swapins':0,'swapouts':0,'free_percent':50} for i in range(1,5)])
-    monkeypatch.setattr(module,'memory_snapshot',lambda:next(snapshots))
-    module.ensure_memory_safe()
-    snapshots=iter([{'time':i,'page_size':16384,'swapins':0,'swapouts':v,'free_percent':50} for i,v in enumerate([0,300,300,300],1)])
-    monkeypatch.setattr(module,'memory_snapshot',lambda:next(snapshots))
-    module.ensure_memory_safe()  # Tek örnekteki yükseliş sürekli baskı sayılmaz.
+    feed(5,[0,0,0,0])
+    with pytest.raises(MemorySafetyError): module.ensure_memory_safe()
+    feed(15,[0,300,300,300]); module.ensure_memory_safe()  # Tek örnekteki yükseliş sürekli baskı sayılmaz.
 
 def test_swap_rises_during_rerank_stops_without_cpu_fallback():
     calls=[]

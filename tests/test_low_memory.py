@@ -57,8 +57,8 @@ def test_ui_low_mode_passed_to_engine(monkeypatch):
         def __init__(self,**kwargs): calls.append(kwargs)
         def answer(self,*args,**kwargs): return {'mode':'baseline','answer':'Sahte test sonucu'}
     monkeypatch.setattr(assistant,'SequentialEngine',Fake)
-    app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/'app.py'),default_timeout=15).run()
-    app.radio[0].set_value('Yapay Zekâ Asistanı').run()
+    app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/'app.py'),default_timeout=15);app.session_state['assistant_view']='Karşılaştırmalı Deney';app.run()
+    app.sidebar.radio[0].set_value('Yapay Zekâ Asistanı').run()
     checkbox=next(x for x in app.checkbox if x.label=='Düşük Bellek Modu')
     checkbox.check();app.text_area[0].set_value('Test');app.button[0].click().run()
     assert not app.exception and calls==[{'model':'llama3.2:3b','local_security':True,'low_memory':True}]

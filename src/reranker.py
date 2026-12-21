@@ -9,6 +9,8 @@ from .config import RERANKER_MODEL, BGE_RERANKER_MODEL
 MODEL_NAME=RERANKER_MODEL
 DEFAULT_BATCH_SIZE=1
 MIN_FREE_PERCENT=20
+# Bu seviyenin altında swap hareketi olmasa da model yüklenmez.
+CRITICAL_FREE_PERCENT=10
 MAX_ACTIVE_SWAP_BYTES_PER_SECOND=4 * 1024**2
 
 class MemorySafetyError(RuntimeError): pass
@@ -40,7 +42,7 @@ def memory_snapshot():
 def ensure_memory_safe():
     previous=memory_snapshot()
     if previous is None: return
-    high=0; high_in=0; high_out=0; low=0
+    high=0; high_in=0; high_out=0; low=0; critical=0
     for _ in range(3):
         time.sleep(1)
         after=memory_snapshot(); elapsed=max(after['time']-previous['time'],0.001)
@@ -50,8 +52,10 @@ def ensure_memory_safe():
         high_in+=int(swap_in>=MAX_ACTIVE_SWAP_BYTES_PER_SECOND)
         high_out+=int(swap_out>=MAX_ACTIVE_SWAP_BYTES_PER_SECOND)
         low+=int(after['free_percent']<MIN_FREE_PERCENT)
+        critical+=int(after['free_percent']<CRITICAL_FREE_PERCENT)
         previous=after
-    if high>=2 or low>=2:
+    # Boş bellek yeterliyken görülen swap hareketi (eski sayfaların geri okunması) tek başına engel değildir.
+    if (high>=2 and low>=2) or critical>=2:
         raise MemorySafetyError(f"Sürekli bellek baskısı: düşük bellek {low}/3; yüksek toplam swap {high}/3 (giriş {high_in}/3, çıkış {high_out}/3); işlem durduruldu.")
 
 class BGEReranker:

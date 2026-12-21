@@ -1,5 +1,13 @@
 # Mimari
 
+## Canlı asistan (güncel)
+
+`src/assistant.py`: güvenlik kapısı → `query.py` (İngilizce sorgu ve soru türü) → `search.py` (v2 indeksinde iki dilli arama, MiniLM rerank, en iyi parçanın devamı) → `answer.py` (İngilizce yapılandırılmış taslak ve doğrulama) → `translate.py` → arayüz. E5 ve reranker CPU'da bir kez yüklenir; LLM Ollama'da 15 dakika tutulur. Güncel olay ve konu dışı sorularda arama yapılmaz. `claim_check.py` isteğe bağlı NLI kontrolüdür.
+
+Aşağıdaki bölümler, Deney görünümünde korunan önceki boru hatlarını anlatır.
+
+## Önceki boru hatları
+
 `data/sources.json` → PyMuPDF sayfaları → E5 tokenizer ile sayfa içi parçalar → `passage: ` önekiyle normalize E5 embedding → cosine uzaklıklı `aero_rag_v1` ChromaDB koleksiyonu. Sorgu `query: ` önekiyle aynı modelden geçer; arama uzaklığı `1 - distance` olarak kosinüs benzerliğine dönüştürülür. Skorlar güven veya doğruluk ölçüsü değildir.
 
 - `config.py`: proje köküne göre yollar, model ve ayarlar.

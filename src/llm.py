@@ -8,17 +8,18 @@ class OllamaConnectionError(RuntimeError): pass
 class ContextLimitError(ValueError): pass
 
 class OllamaLLM:
-    def __init__(self, model=LLM_MODEL, host=OLLAMA_HOST, parameters=None, client=None, keep_alive=None, strict_context=False):
+    def __init__(self, model=LLM_MODEL, host=OLLAMA_HOST, parameters=None, client=None, keep_alive=None, strict_context=False, chars_per_token=2):
         self.model=model; self.parameters=dict(GENERATION_PARAMETERS if parameters is None else parameters)
         self.client=client or ollama.Client(host=host)
         self.keep_alive=keep_alive
         self.strict_context=strict_context
+        self.chars_per_token=chars_per_token
     def estimate_context(self,messages):
         # Heuristic, NOT Llama's tokenizer: conservative character estimate plus chat overhead.
         chars=sum(len(x['content']) for x in messages)
-        estimate=sum(len(x['content'].encode('utf-8')) for x in messages)+512 if self.strict_context else math.ceil(chars/2)+128
+        estimate=sum(len(x['content'].encode('utf-8')) for x in messages)+512 if self.strict_context else math.ceil(chars/self.chars_per_token)+128
         budget=self.parameters['num_ctx']-self.parameters['num_predict']
-        method='UTF-8 bayt sayısı + 512 güvenlik payı; kesin tokenizer ölçümü değildir' if self.strict_context else 'karakter/2 + 128; yaklaşık, Llama token sayısı değildir'
+        method='UTF-8 bayt sayısı + 512 güvenlik payı; kesin tokenizer ölçümü değildir' if self.strict_context else f'karakter/{self.chars_per_token} + 128; yaklaşık, Llama token sayısı değildir'
         result={'estimated_prompt_tokens':estimate,'prompt_budget':budget,'method':method,'exact':False}
         if estimate>budget:
             raise ContextLimitError(f'Bağlam ön kontrolü ({estimate}) giriş bütçesini ({budget}) aşıyor; daha kısa kaynak seçimi veya daha büyük context window gerekli. Kaynak metinleri kesilmedi; hesap kesin token sayısı değildir.')

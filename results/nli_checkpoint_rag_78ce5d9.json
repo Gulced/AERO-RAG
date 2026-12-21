@@ -14,8 +14,1411 @@
       "group_size": 3
     }
   },
-  "results": {},
-  "groups": [],
-  "status": "pending",
-  "reason": "Geliştirme deneyi aktif swap korumasında durdu; yeni model yüklemesi yapılmadı."
+  "results": {
+    "rag01:S1": {
+      "prediction": {
+        "id": "rag01:S1",
+        "nli_label": "entailment",
+        "probabilities": {
+          "entailment": 0.4358496069908142,
+          "neutral": 0.2254062443971634,
+          "contradiction": 0.3387441635131836
+        },
+        "score": 0.4358496069908142,
+        "decision": "NOT_VERIFIED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 212,
+        "elapsed_seconds": 0.01883833296597004
+      },
+      "performance": {
+        "load_seconds": 1.1122131659649312,
+        "worker_peak_rss_bytes": 872726528
+      },
+      "system": {
+        "time": 1090004.405342125,
+        "page_size": 16384,
+        "swapins": 28193993,
+        "swapouts": 31379779,
+        "free_percent": 71
+      }
+    },
+    "rag01:S2": {
+      "prediction": {
+        "id": "rag01:S2",
+        "nli_label": "entailment",
+        "probabilities": {
+          "entailment": 0.965326726436615,
+          "neutral": 0.025165991857647896,
+          "contradiction": 0.009507368318736553
+        },
+        "score": 0.965326726436615,
+        "decision": "SUPPORTED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 105,
+        "elapsed_seconds": 0.008612874895334244
+      },
+      "performance": {
+        "load_seconds": 1.1122131659649312,
+        "worker_peak_rss_bytes": 873414656
+      },
+      "system": {
+        "time": 1090004.434982958,
+        "page_size": 16384,
+        "swapins": 28193993,
+        "swapouts": 31379779,
+        "free_percent": 71
+      }
+    },
+    "rag01:S3": {
+      "prediction": {
+        "id": "rag01:S3",
+        "nli_label": "contradiction",
+        "probabilities": {
+          "entailment": 0.34515082836151123,
+          "neutral": 0.20283736288547516,
+          "contradiction": 0.4520118236541748
+        },
+        "score": 0.4520118236541748,
+        "decision": "NOT_VERIFIED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 380,
+        "elapsed_seconds": 0.019396750023588538
+      },
+      "performance": {
+        "load_seconds": 1.1122131659649312,
+        "worker_peak_rss_bytes": 876150784
+      },
+      "system": {
+        "time": 1090004.475024166,
+        "page_size": 16384,
+        "swapins": 28193993,
+        "swapouts": 31379779,
+        "free_percent": 71
+      }
+    },
+    "rag02:S1": {
+      "prediction": {
+        "id": "rag02:S1",
+        "nli_label": "entailment",
+        "probabilities": {
+          "entailment": 0.5839715600013733,
+          "neutral": 0.2963647246360779,
+          "contradiction": 0.11966376006603241
+        },
+        "score": 0.5839715600013733,
+        "decision": "SUPPORTED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 100,
+        "elapsed_seconds": 0.01172775006853044
+      },
+      "performance": {
+        "load_seconds": 1.1100223751273006,
+        "worker_peak_rss_bytes": 870334464
+      },
+      "system": {
+        "time": 1090009.882909833,
+        "page_size": 16384,
+        "swapins": 28194069,
+        "swapouts": 31379779,
+        "free_percent": 72
+      }
+    },
+    "rag02:S2": {
+      "prediction": {
+        "id": "rag02:S2",
+        "nli_label": "contradiction",
+        "probabilities": {
+          "entailment": 0.3144514858722687,
+          "neutral": 0.28061848878860474,
+          "contradiction": 0.4049300253391266
+        },
+        "score": 0.4049300253391266,
+        "decision": "NOT_VERIFIED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 370,
+        "elapsed_seconds": 0.01812829216942191
+      },
+      "performance": {
+        "load_seconds": 1.1100223751273006,
+        "worker_peak_rss_bytes": 873578496
+      },
+      "system": {
+        "time": 1090009.920919,
+        "page_size": 16384,
+        "swapins": 28194073,
+        "swapouts": 31379779,
+        "free_percent": 72
+      }
+    },
+    "rag02:S3": {
+      "prediction": {
+        "id": "rag02:S3",
+        "nli_label": "contradiction",
+        "probabilities": {
+          "entailment": 0.3194112479686737,
+          "neutral": 0.23157954216003418,
+          "contradiction": 0.44900915026664734
+        },
+        "score": 0.44900915026664734,
+        "decision": "NOT_VERIFIED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 372,
+        "elapsed_seconds": 0.01741970796138048
+      },
+      "performance": {
+        "load_seconds": 1.1100223751273006,
+        "worker_peak_rss_bytes": 875560960
+      },
+      "system": {
+        "time": 1090009.957804791,
+        "page_size": 16384,
+        "swapins": 28194073,
+        "swapouts": 31379779,
+        "free_percent": 72
+      }
+    },
+    "rag03:S1": {
+      "prediction": {
+        "id": "rag03:S1",
+        "nli_label": "neutral",
+        "probabilities": {
+          "entailment": 0.031348999589681625,
+          "neutral": 0.686616837978363,
+          "contradiction": 0.28203415870666504
+        },
+        "score": 0.686616837978363,
+        "decision": "INSUFFICIENT_EVIDENCE",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 93,
+        "elapsed_seconds": 0.01249012490734458
+      },
+      "performance": {
+        "load_seconds": 1.1050129998475313,
+        "worker_peak_rss_bytes": 870449152
+      },
+      "system": {
+        "time": 1090015.387527791,
+        "page_size": 16384,
+        "swapins": 28194269,
+        "swapouts": 31379779,
+        "free_percent": 72
+      }
+    },
+    "rag03:S2": {
+      "prediction": {
+        "id": "rag03:S2",
+        "nli_label": "contradiction",
+        "probabilities": {
+          "entailment": 0.04816031455993652,
+          "neutral": 0.4535778760910034,
+          "contradiction": 0.49826177954673767
+        },
+        "score": 0.49826177954673767,
+        "decision": "NOT_VERIFIED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 253,
+        "elapsed_seconds": 0.01360229216516018
+      },
+      "performance": {
+        "load_seconds": 1.1050129998475313,
+        "worker_peak_rss_bytes": 874070016
+      },
+      "system": {
+        "time": 1090015.419848958,
+        "page_size": 16384,
+        "swapins": 28194269,
+        "swapouts": 31379779,
+        "free_percent": 72
+      }
+    },
+    "rag03:S3": {
+      "prediction": {
+        "id": "rag03:S3",
+        "nli_label": "neutral",
+        "probabilities": {
+          "entailment": 0.04132472351193428,
+          "neutral": 0.5579430460929871,
+          "contradiction": 0.40073224902153015
+        },
+        "score": 0.5579430460929871,
+        "decision": "INSUFFICIENT_EVIDENCE",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 195,
+        "elapsed_seconds": 0.010216000024229288
+      },
+      "performance": {
+        "load_seconds": 1.1050129998475313,
+        "worker_peak_rss_bytes": 875036672
+      },
+      "system": {
+        "time": 1090015.449239541,
+        "page_size": 16384,
+        "swapins": 28194269,
+        "swapouts": 31379779,
+        "free_percent": 72
+      }
+    },
+    "rag04:S1": {
+      "prediction": {
+        "id": "rag04:S1",
+        "nli_label": "entailment",
+        "probabilities": {
+          "entailment": 0.6284868717193604,
+          "neutral": 0.27843427658081055,
+          "contradiction": 0.0930788591504097
+        },
+        "score": 0.6284868717193604,
+        "decision": "SUPPORTED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 344,
+        "elapsed_seconds": 0.021638666978105903
+      },
+      "performance": {
+        "load_seconds": 1.1011608748231083,
+        "worker_peak_rss_bytes": 872792064
+      },
+      "system": {
+        "time": 1090020.819587791,
+        "page_size": 16384,
+        "swapins": 28194361,
+        "swapouts": 31379779,
+        "free_percent": 73
+      }
+    },
+    "rag04:S2": {
+      "prediction": {
+        "id": "rag04:S2",
+        "nli_label": "neutral",
+        "probabilities": {
+          "entailment": 0.16959498822689056,
+          "neutral": 0.6208588480949402,
+          "contradiction": 0.20954620838165283
+        },
+        "score": 0.6208588480949402,
+        "decision": "INSUFFICIENT_EVIDENCE",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 268,
+        "elapsed_seconds": 0.012576374923810363
+      },
+      "performance": {
+        "load_seconds": 1.1011608748231083,
+        "worker_peak_rss_bytes": 877412352
+      },
+      "system": {
+        "time": 1090020.852239291,
+        "page_size": 16384,
+        "swapins": 28194365,
+        "swapouts": 31379779,
+        "free_percent": 73
+      }
+    },
+    "rag04:S3": {
+      "prediction": {
+        "id": "rag04:S3",
+        "nli_label": "contradiction",
+        "probabilities": {
+          "entailment": 0.0467054545879364,
+          "neutral": 0.46630167961120605,
+          "contradiction": 0.48699286580085754
+        },
+        "score": 0.48699286580085754,
+        "decision": "NOT_VERIFIED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 195,
+        "elapsed_seconds": 0.008714665891602635
+      },
+      "performance": {
+        "load_seconds": 1.1011608748231083,
+        "worker_peak_rss_bytes": 878772224
+      },
+      "system": {
+        "time": 1090020.881257416,
+        "page_size": 16384,
+        "swapins": 28194365,
+        "swapouts": 31379779,
+        "free_percent": 73
+      }
+    },
+    "rag05:S1": {
+      "prediction": {
+        "id": "rag05:S1",
+        "nli_label": "entailment",
+        "probabilities": {
+          "entailment": 0.49820971488952637,
+          "neutral": 0.37029439210891724,
+          "contradiction": 0.13149580359458923
+        },
+        "score": 0.49820971488952637,
+        "decision": "NOT_VERIFIED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 393,
+        "elapsed_seconds": 0.024377833819016814
+      },
+      "performance": {
+        "load_seconds": 1.1077716250438243,
+        "worker_peak_rss_bytes": 874463232
+      },
+      "system": {
+        "time": 1090026.296872208,
+        "page_size": 16384,
+        "swapins": 28194421,
+        "swapouts": 31379779,
+        "free_percent": 71
+      }
+    },
+    "rag05:S2": {
+      "prediction": {
+        "id": "rag05:S2",
+        "nli_label": "contradiction",
+        "probabilities": {
+          "entailment": 0.17420737445354462,
+          "neutral": 0.2808707356452942,
+          "contradiction": 0.544921875
+        },
+        "score": 0.544921875,
+        "decision": "CONTRADICTED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 268,
+        "elapsed_seconds": 0.014855916844680905
+      },
+      "performance": {
+        "load_seconds": 1.1077716250438243,
+        "worker_peak_rss_bytes": 878477312
+      },
+      "system": {
+        "time": 1090026.332394583,
+        "page_size": 16384,
+        "swapins": 28194421,
+        "swapouts": 31379779,
+        "free_percent": 71
+      }
+    },
+    "rag05:S3": {
+      "prediction": {
+        "id": "rag05:S3",
+        "nli_label": "entailment",
+        "probabilities": {
+          "entailment": 0.4131758213043213,
+          "neutral": 0.20529679954051971,
+          "contradiction": 0.3815273940563202
+        },
+        "score": 0.4131758213043213,
+        "decision": "NOT_VERIFIED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 142,
+        "elapsed_seconds": 0.007036958122625947
+      },
+      "performance": {
+        "load_seconds": 1.1077716250438243,
+        "worker_peak_rss_bytes": 879034368
+      },
+      "system": {
+        "time": 1090026.359529375,
+        "page_size": 16384,
+        "swapins": 28194421,
+        "swapouts": 31379779,
+        "free_percent": 71
+      }
+    },
+    "rag06:S1": {
+      "prediction": {
+        "id": "rag06:S1",
+        "nli_label": "entailment",
+        "probabilities": {
+          "entailment": 0.587157666683197,
+          "neutral": 0.363474577665329,
+          "contradiction": 0.04936770349740982
+        },
+        "score": 0.587157666683197,
+        "decision": "SUPPORTED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 356,
+        "elapsed_seconds": 0.021354290889576077
+      },
+      "performance": {
+        "load_seconds": 1.1112003750167787,
+        "worker_peak_rss_bytes": 873070592
+      },
+      "system": {
+        "time": 1090031.778755625,
+        "page_size": 16384,
+        "swapins": 28194473,
+        "swapouts": 31379779,
+        "free_percent": 73
+      }
+    },
+    "rag06:S2": {
+      "prediction": {
+        "id": "rag06:S2",
+        "nli_label": "entailment",
+        "probabilities": {
+          "entailment": 0.5645083785057068,
+          "neutral": 0.32265254855155945,
+          "contradiction": 0.11283913254737854
+        },
+        "score": 0.5645083785057068,
+        "decision": "SUPPORTED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 358,
+        "elapsed_seconds": 0.01387933292426169
+      },
+      "performance": {
+        "load_seconds": 1.1112003750167787,
+        "worker_peak_rss_bytes": 874708992
+      },
+      "system": {
+        "time": 1090031.813443583,
+        "page_size": 16384,
+        "swapins": 28194473,
+        "swapouts": 31379779,
+        "free_percent": 73
+      }
+    },
+    "rag06:S3": {
+      "prediction": {
+        "id": "rag06:S3",
+        "nli_label": "entailment",
+        "probabilities": {
+          "entailment": 0.4306829869747162,
+          "neutral": 0.3820042312145233,
+          "contradiction": 0.18731281161308289
+        },
+        "score": 0.4306829869747162,
+        "decision": "NOT_VERIFIED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 248,
+        "elapsed_seconds": 0.011099959025159478
+      },
+      "performance": {
+        "load_seconds": 1.1112003750167787,
+        "worker_peak_rss_bytes": 877412352
+      },
+      "system": {
+        "time": 1090031.844913125,
+        "page_size": 16384,
+        "swapins": 28194473,
+        "swapouts": 31379779,
+        "free_percent": 73
+      }
+    },
+    "rag07:S1": {
+      "prediction": {
+        "id": "rag07:S1",
+        "nli_label": "neutral",
+        "probabilities": {
+          "entailment": 0.2231413722038269,
+          "neutral": 0.6347216963768005,
+          "contradiction": 0.14213694632053375
+        },
+        "score": 0.6347216963768005,
+        "decision": "INSUFFICIENT_EVIDENCE",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 173,
+        "elapsed_seconds": 0.014886458870023489
+      },
+      "performance": {
+        "load_seconds": 1.1047360831871629,
+        "worker_peak_rss_bytes": 871366656
+      },
+      "system": {
+        "time": 1090037.273089375,
+        "page_size": 16384,
+        "swapins": 28194680,
+        "swapouts": 31379779,
+        "free_percent": 73
+      }
+    },
+    "rag07:S2": {
+      "prediction": {
+        "id": "rag07:S2",
+        "nli_label": "entailment",
+        "probabilities": {
+          "entailment": 0.533297061920166,
+          "neutral": 0.352194607257843,
+          "contradiction": 0.11450830101966858
+        },
+        "score": 0.533297061920166,
+        "decision": "SUPPORTED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 288,
+        "elapsed_seconds": 0.013375333044677973
+      },
+      "performance": {
+        "load_seconds": 1.1047360831871629,
+        "worker_peak_rss_bytes": 877428736
+      },
+      "system": {
+        "time": 1090037.307062208,
+        "page_size": 16384,
+        "swapins": 28194680,
+        "swapouts": 31379779,
+        "free_percent": 73
+      }
+    },
+    "rag07:S3": {
+      "prediction": {
+        "id": "rag07:S3",
+        "nli_label": "neutral",
+        "probabilities": {
+          "entailment": 0.2050318568944931,
+          "neutral": 0.6784666776657104,
+          "contradiction": 0.11650142073631287
+        },
+        "score": 0.6784666776657104,
+        "decision": "INSUFFICIENT_EVIDENCE",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 376,
+        "elapsed_seconds": 0.0165455830283463
+      },
+      "performance": {
+        "load_seconds": 1.1047360831871629,
+        "worker_peak_rss_bytes": 879427584
+      },
+      "system": {
+        "time": 1090037.344907458,
+        "page_size": 16384,
+        "swapins": 28194680,
+        "swapouts": 31379779,
+        "free_percent": 73
+      }
+    },
+    "rag08:S1": {
+      "prediction": {
+        "id": "rag08:S1",
+        "nli_label": "entailment",
+        "probabilities": {
+          "entailment": 0.6287028193473816,
+          "neutral": 0.2944560945034027,
+          "contradiction": 0.07684110850095749
+        },
+        "score": 0.6287028193473816,
+        "decision": "SUPPORTED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 259,
+        "elapsed_seconds": 0.018015583977103233
+      },
+      "performance": {
+        "load_seconds": 1.102351208915934,
+        "worker_peak_rss_bytes": 875888640
+      },
+      "system": {
+        "time": 1090042.758387,
+        "page_size": 16384,
+        "swapins": 28194923,
+        "swapouts": 31379779,
+        "free_percent": 73
+      }
+    },
+    "rag08:S2": {
+      "prediction": {
+        "id": "rag08:S2",
+        "nli_label": "neutral",
+        "probabilities": {
+          "entailment": 0.22111450135707855,
+          "neutral": 0.6756797432899475,
+          "contradiction": 0.10320571810007095
+        },
+        "score": 0.6756797432899475,
+        "decision": "INSUFFICIENT_EVIDENCE",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 361,
+        "elapsed_seconds": 0.014553167158737779
+      },
+      "performance": {
+        "load_seconds": 1.102351208915934,
+        "worker_peak_rss_bytes": 878657536
+      },
+      "system": {
+        "time": 1090042.793477541,
+        "page_size": 16384,
+        "swapins": 28194923,
+        "swapouts": 31379779,
+        "free_percent": 73
+      }
+    },
+    "rag08:S3": {
+      "prediction": {
+        "id": "rag08:S3",
+        "nli_label": "entailment",
+        "probabilities": {
+          "entailment": 0.518904983997345,
+          "neutral": 0.3945827782154083,
+          "contradiction": 0.08651220798492432
+        },
+        "score": 0.518904983997345,
+        "decision": "SUPPORTED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 273,
+        "elapsed_seconds": 0.011102415854111314
+      },
+      "performance": {
+        "load_seconds": 1.102351208915934,
+        "worker_peak_rss_bytes": 879968256
+      },
+      "system": {
+        "time": 1090042.826076875,
+        "page_size": 16384,
+        "swapins": 28194923,
+        "swapouts": 31379779,
+        "free_percent": 73
+      }
+    },
+    "rag09:S1": {
+      "prediction": {
+        "id": "rag09:S1",
+        "nli_label": "neutral",
+        "probabilities": {
+          "entailment": 0.03385116532444954,
+          "neutral": 0.959997832775116,
+          "contradiction": 0.006150985136628151
+        },
+        "score": 0.959997832775116,
+        "decision": "INSUFFICIENT_EVIDENCE",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 207,
+        "elapsed_seconds": 0.017166833858937025
+      },
+      "performance": {
+        "load_seconds": 1.102161625167355,
+        "worker_peak_rss_bytes": 872677376
+      },
+      "system": {
+        "time": 1090048.231809416,
+        "page_size": 16384,
+        "swapins": 28195008,
+        "swapouts": 31379779,
+        "free_percent": 73
+      }
+    },
+    "rag09:S2": {
+      "prediction": {
+        "id": "rag09:S2",
+        "nli_label": "neutral",
+        "probabilities": {
+          "entailment": 0.017264047637581825,
+          "neutral": 0.9785740971565247,
+          "contradiction": 0.004161857534199953
+        },
+        "score": 0.9785740971565247,
+        "decision": "INSUFFICIENT_EVIDENCE",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 239,
+        "elapsed_seconds": 0.010129209142178297
+      },
+      "performance": {
+        "load_seconds": 1.102161625167355,
+        "worker_peak_rss_bytes": 875184128
+      },
+      "system": {
+        "time": 1090048.261650791,
+        "page_size": 16384,
+        "swapins": 28195016,
+        "swapouts": 31379779,
+        "free_percent": 73
+      }
+    },
+    "rag09:S3": {
+      "prediction": {
+        "id": "rag09:S3",
+        "nli_label": "neutral",
+        "probabilities": {
+          "entailment": 0.2440526932477951,
+          "neutral": 0.735296905040741,
+          "contradiction": 0.02065044641494751
+        },
+        "score": 0.735296905040741,
+        "decision": "INSUFFICIENT_EVIDENCE",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 170,
+        "elapsed_seconds": 0.010074166115373373
+      },
+      "performance": {
+        "load_seconds": 1.102161625167355,
+        "worker_peak_rss_bytes": 876494848
+      },
+      "system": {
+        "time": 1090048.29104875,
+        "page_size": 16384,
+        "swapins": 28195016,
+        "swapouts": 31379779,
+        "free_percent": 73
+      }
+    },
+    "rag10:S1": {
+      "prediction": {
+        "id": "rag10:S1",
+        "nli_label": "neutral",
+        "probabilities": {
+          "entailment": 0.3405917286872864,
+          "neutral": 0.3752572536468506,
+          "contradiction": 0.28415098786354065
+        },
+        "score": 0.3752572536468506,
+        "decision": "NOT_VERIFIED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 353,
+        "elapsed_seconds": 0.022725624963641167
+      },
+      "performance": {
+        "load_seconds": 1.107783165993169,
+        "worker_peak_rss_bytes": 873234432
+      },
+      "system": {
+        "time": 1090053.682950375,
+        "page_size": 16384,
+        "swapins": 28195068,
+        "swapouts": 31379779,
+        "free_percent": 73
+      }
+    },
+    "rag10:S2": {
+      "prediction": {
+        "id": "rag10:S2",
+        "nli_label": "neutral",
+        "probabilities": {
+          "entailment": 0.05490291118621826,
+          "neutral": 0.8192718625068665,
+          "contradiction": 0.12582527101039886
+        },
+        "score": 0.8192718625068665,
+        "decision": "INSUFFICIENT_EVIDENCE",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 90,
+        "elapsed_seconds": 0.006113291950896382
+      },
+      "performance": {
+        "load_seconds": 1.107783165993169,
+        "worker_peak_rss_bytes": 873906176
+      },
+      "system": {
+        "time": 1090053.70808225,
+        "page_size": 16384,
+        "swapins": 28195076,
+        "swapouts": 31379779,
+        "free_percent": 73
+      }
+    },
+    "rag10:S3": {
+      "prediction": {
+        "id": "rag10:S3",
+        "nli_label": "neutral",
+        "probabilities": {
+          "entailment": 0.34009483456611633,
+          "neutral": 0.43369317054748535,
+          "contradiction": 0.2262120097875595
+        },
+        "score": 0.43369317054748535,
+        "decision": "NOT_VERIFIED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 333,
+        "elapsed_seconds": 0.01482887496240437
+      },
+      "performance": {
+        "load_seconds": 1.107783165993169,
+        "worker_peak_rss_bytes": 880214016
+      },
+      "system": {
+        "time": 1090053.742606333,
+        "page_size": 16384,
+        "swapins": 28195076,
+        "swapouts": 31379779,
+        "free_percent": 73
+      }
+    },
+    "rag11:S1": {
+      "prediction": {
+        "id": "rag11:S1",
+        "nli_label": "entailment",
+        "probabilities": {
+          "entailment": 0.8652482032775879,
+          "neutral": 0.1221226155757904,
+          "contradiction": 0.012629203498363495
+        },
+        "score": 0.8652482032775879,
+        "decision": "SUPPORTED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 110,
+        "elapsed_seconds": 0.011758249951526523
+      },
+      "performance": {
+        "load_seconds": 1.1097791669890285,
+        "worker_peak_rss_bytes": 871186432
+      },
+      "system": {
+        "time": 1090059.168347666,
+        "page_size": 16384,
+        "swapins": 28195224,
+        "swapouts": 31379779,
+        "free_percent": 73
+      }
+    },
+    "rag12:S1": {
+      "prediction": {
+        "id": "rag12:S1",
+        "nli_label": "entailment",
+        "probabilities": {
+          "entailment": 0.6284868717193604,
+          "neutral": 0.27843427658081055,
+          "contradiction": 0.0930788591504097
+        },
+        "score": 0.6284868717193604,
+        "decision": "SUPPORTED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 344,
+        "elapsed_seconds": 0.013769083889201283
+      },
+      "performance": {
+        "load_seconds": 1.1097791669890285,
+        "worker_peak_rss_bytes": 874151936
+      },
+      "system": {
+        "time": 1090059.202510125,
+        "page_size": 16384,
+        "swapins": 28195224,
+        "swapouts": 31379779,
+        "free_percent": 73
+      }
+    }
+  },
+  "groups": [
+    {
+      "ids": [
+        "rag01:S1",
+        "rag01:S2",
+        "rag01:S3"
+      ],
+      "load_seconds": 1.1122131659649312,
+      "elapsed_seconds": 1.2215996659360826,
+      "measurement": {
+        "stage": "nli_checkpoint",
+        "before": {
+          "system": {
+            "time": 1090002.349557833,
+            "page_size": 16384,
+            "swapins": 28193977,
+            "swapouts": 31379779,
+            "free_percent": 73
+          },
+          "parent_peak_rss_bytes": 24494080,
+          "ollama_loaded_models": []
+        },
+        "after": {
+          "system": {
+            "time": 1090004.850177666,
+            "page_size": 16384,
+            "swapins": 28194009,
+            "swapouts": 31379779,
+            "free_percent": 71
+          },
+          "parent_peak_rss_bytes": 54837248,
+          "ollama_loaded_models": []
+        },
+        "elapsed_seconds": 2.3877016669139266,
+        "worker_exit_code": 0,
+        "system_swapout_delta_bytes": 0,
+        "memory_alert": false,
+        "worker_seconds": 2.07396254199557,
+        "worker_memory_before": {
+          "rss_peak_bytes": 16875520,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        },
+        "worker_memory_after": {
+          "rss_peak_bytes": 876150784,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        }
+      }
+    },
+    {
+      "ids": [
+        "rag02:S1",
+        "rag02:S2",
+        "rag02:S3"
+      ],
+      "load_seconds": 1.1100223751273006,
+      "elapsed_seconds": 1.2166407499462366,
+      "measurement": {
+        "stage": "nli_checkpoint",
+        "before": {
+          "system": {
+            "time": 1090007.931589833,
+            "page_size": 16384,
+            "swapins": 28194065,
+            "swapouts": 31379779,
+            "free_percent": 72
+          },
+          "parent_peak_rss_bytes": 54870016,
+          "ollama_loaded_models": []
+        },
+        "after": {
+          "system": {
+            "time": 1090010.354562,
+            "page_size": 16384,
+            "swapins": 28194073,
+            "swapouts": 31379779,
+            "free_percent": 73
+          },
+          "parent_peak_rss_bytes": 55590912,
+          "ollama_loaded_models": []
+        },
+        "elapsed_seconds": 2.41542537487112,
+        "worker_exit_code": 0,
+        "system_swapout_delta_bytes": 0,
+        "memory_alert": false,
+        "worker_seconds": 2.07601312501356,
+        "worker_memory_before": {
+          "rss_peak_bytes": 16711680,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        },
+        "worker_memory_after": {
+          "rss_peak_bytes": 875560960,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        }
+      }
+    },
+    {
+      "ids": [
+        "rag03:S1",
+        "rag03:S2",
+        "rag03:S3"
+      ],
+      "load_seconds": 1.1050129998475313,
+      "elapsed_seconds": 1.199076083023101,
+      "measurement": {
+        "stage": "nli_checkpoint",
+        "before": {
+          "system": {
+            "time": 1090013.438992125,
+            "page_size": 16384,
+            "swapins": 28194214,
+            "swapouts": 31379779,
+            "free_percent": 73
+          },
+          "parent_peak_rss_bytes": 56213504,
+          "ollama_loaded_models": []
+        },
+        "after": {
+          "system": {
+            "time": 1090015.803448916,
+            "page_size": 16384,
+            "swapins": 28194269,
+            "swapouts": 31379779,
+            "free_percent": 72
+          },
+          "parent_peak_rss_bytes": 56999936,
+          "ollama_loaded_models": []
+        },
+        "elapsed_seconds": 2.3575530832167715,
+        "worker_exit_code": 0,
+        "system_swapout_delta_bytes": 0,
+        "memory_alert": false,
+        "worker_seconds": 2.0539891249500215,
+        "worker_memory_before": {
+          "rss_peak_bytes": 16924672,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        },
+        "worker_memory_after": {
+          "rss_peak_bytes": 875036672,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        }
+      }
+    },
+    {
+      "ids": [
+        "rag04:S1",
+        "rag04:S2",
+        "rag04:S3"
+      ],
+      "load_seconds": 1.1011608748231083,
+      "elapsed_seconds": 1.2052002078853548,
+      "measurement": {
+        "stage": "nli_checkpoint",
+        "before": {
+          "system": {
+            "time": 1090018.876582791,
+            "page_size": 16384,
+            "swapins": 28194321,
+            "swapouts": 31379779,
+            "free_percent": 72
+          },
+          "parent_peak_rss_bytes": 57671680,
+          "ollama_loaded_models": []
+        },
+        "after": {
+          "system": {
+            "time": 1090021.257254041,
+            "page_size": 16384,
+            "swapins": 28194393,
+            "swapouts": 31379779,
+            "free_percent": 73
+          },
+          "parent_peak_rss_bytes": 58343424,
+          "ollama_loaded_models": []
+        },
+        "elapsed_seconds": 2.373449666891247,
+        "worker_exit_code": 0,
+        "system_swapout_delta_bytes": 0,
+        "memory_alert": false,
+        "worker_seconds": 2.05028387485072,
+        "worker_memory_before": {
+          "rss_peak_bytes": 16875520,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        },
+        "worker_memory_after": {
+          "rss_peak_bytes": 878772224,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        }
+      }
+    },
+    {
+      "ids": [
+        "rag05:S1",
+        "rag05:S2",
+        "rag05:S3"
+      ],
+      "load_seconds": 1.1077716250438243,
+      "elapsed_seconds": 1.2158251670189202,
+      "measurement": {
+        "stage": "nli_checkpoint",
+        "before": {
+          "system": {
+            "time": 1090024.343934541,
+            "page_size": 16384,
+            "swapins": 28194409,
+            "swapouts": 31379779,
+            "free_percent": 71
+          },
+          "parent_peak_rss_bytes": 59064320,
+          "ollama_loaded_models": []
+        },
+        "after": {
+          "system": {
+            "time": 1090026.734561541,
+            "page_size": 16384,
+            "swapins": 28194421,
+            "swapouts": 31379779,
+            "free_percent": 72
+          },
+          "parent_peak_rss_bytes": 59752448,
+          "ollama_loaded_models": []
+        },
+        "elapsed_seconds": 2.3831362081691623,
+        "worker_exit_code": 0,
+        "system_swapout_delta_bytes": 0,
+        "memory_alert": false,
+        "worker_seconds": 2.058613375062123,
+        "worker_memory_before": {
+          "rss_peak_bytes": 16875520,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        },
+        "worker_memory_after": {
+          "rss_peak_bytes": 879034368,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        }
+      }
+    },
+    {
+      "ids": [
+        "rag06:S1",
+        "rag06:S2",
+        "rag06:S3"
+      ],
+      "load_seconds": 1.1112003750167787,
+      "elapsed_seconds": 1.2184768330771476,
+      "measurement": {
+        "stage": "nli_checkpoint",
+        "before": {
+          "system": {
+            "time": 1090029.816622833,
+            "page_size": 16384,
+            "swapins": 28194469,
+            "swapouts": 31379779,
+            "free_percent": 72
+          },
+          "parent_peak_rss_bytes": 60489728,
+          "ollama_loaded_models": []
+        },
+        "after": {
+          "system": {
+            "time": 1090032.243958,
+            "page_size": 16384,
+            "swapins": 28194501,
+            "swapouts": 31379779,
+            "free_percent": 73
+          },
+          "parent_peak_rss_bytes": 61308928,
+          "ollama_loaded_models": []
+        },
+        "elapsed_seconds": 2.4196593340020627,
+        "worker_exit_code": 0,
+        "system_swapout_delta_bytes": 0,
+        "memory_alert": false,
+        "worker_seconds": 2.0749788330867887,
+        "worker_memory_before": {
+          "rss_peak_bytes": 16924672,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        },
+        "worker_memory_after": {
+          "rss_peak_bytes": 877412352,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        }
+      }
+    },
+    {
+      "ids": [
+        "rag07:S1",
+        "rag07:S2",
+        "rag07:S3"
+      ],
+      "load_seconds": 1.1047360831871629,
+      "elapsed_seconds": 1.2123479170259088,
+      "measurement": {
+        "stage": "nli_checkpoint",
+        "before": {
+          "system": {
+            "time": 1090035.335032291,
+            "page_size": 16384,
+            "swapins": 28194660,
+            "swapouts": 31379779,
+            "free_percent": 73
+          },
+          "parent_peak_rss_bytes": 62013440,
+          "ollama_loaded_models": []
+        },
+        "after": {
+          "system": {
+            "time": 1090037.731031375,
+            "page_size": 16384,
+            "swapins": 28194680,
+            "swapouts": 31379779,
+            "free_percent": 73
+          },
+          "parent_peak_rss_bytes": 62652416,
+          "ollama_loaded_models": []
+        },
+        "elapsed_seconds": 2.3880440411157906,
+        "worker_exit_code": 0,
+        "system_swapout_delta_bytes": 0,
+        "memory_alert": false,
+        "worker_seconds": 2.0555674170609564,
+        "worker_memory_before": {
+          "rss_peak_bytes": 16859136,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        },
+        "worker_memory_after": {
+          "rss_peak_bytes": 879427584,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        }
+      }
+    },
+    {
+      "ids": [
+        "rag08:S1",
+        "rag08:S2",
+        "rag08:S3"
+      ],
+      "load_seconds": 1.102351208915934,
+      "elapsed_seconds": 1.2079586249310523,
+      "measurement": {
+        "stage": "nli_checkpoint",
+        "before": {
+          "system": {
+            "time": 1090040.8213715,
+            "page_size": 16384,
+            "swapins": 28194915,
+            "swapouts": 31379779,
+            "free_percent": 73
+          },
+          "parent_peak_rss_bytes": 63422464,
+          "ollama_loaded_models": []
+        },
+        "after": {
+          "system": {
+            "time": 1090043.202515291,
+            "page_size": 16384,
+            "swapins": 28194939,
+            "swapouts": 31379779,
+            "free_percent": 73
+          },
+          "parent_peak_rss_bytes": 64176128,
+          "ollama_loaded_models": []
+        },
+        "elapsed_seconds": 2.3740586661733687,
+        "worker_exit_code": 0,
+        "system_swapout_delta_bytes": 0,
+        "memory_alert": false,
+        "worker_seconds": 2.049388875020668,
+        "worker_memory_before": {
+          "rss_peak_bytes": 16711680,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        },
+        "worker_memory_after": {
+          "rss_peak_bytes": 879968256,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        }
+      }
+    },
+    {
+      "ids": [
+        "rag09:S1",
+        "rag09:S2",
+        "rag09:S3"
+      ],
+      "load_seconds": 1.102161625167355,
+      "elapsed_seconds": 1.1989447090309113,
+      "measurement": {
+        "stage": "nli_checkpoint",
+        "before": {
+          "system": {
+            "time": 1090046.28129675,
+            "page_size": 16384,
+            "swapins": 28194988,
+            "swapouts": 31379779,
+            "free_percent": 73
+          },
+          "parent_peak_rss_bytes": 64831488,
+          "ollama_loaded_models": []
+        },
+        "after": {
+          "system": {
+            "time": 1090048.649554208,
+            "page_size": 16384,
+            "swapins": 28195016,
+            "swapouts": 31379779,
+            "free_percent": 73
+          },
+          "parent_peak_rss_bytes": 65617920,
+          "ollama_loaded_models": []
+        },
+        "elapsed_seconds": 2.3613284160383046,
+        "worker_exit_code": 0,
+        "system_swapout_delta_bytes": 0,
+        "memory_alert": false,
+        "worker_seconds": 2.0562097909860313,
+        "worker_memory_before": {
+          "rss_peak_bytes": 16711680,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        },
+        "worker_memory_after": {
+          "rss_peak_bytes": 876494848,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        }
+      }
+    },
+    {
+      "ids": [
+        "rag10:S1",
+        "rag10:S2",
+        "rag10:S3"
+      ],
+      "load_seconds": 1.107783165993169,
+      "elapsed_seconds": 1.2100177078973502,
+      "measurement": {
+        "stage": "nli_checkpoint",
+        "before": {
+          "system": {
+            "time": 1090051.726477791,
+            "page_size": 16384,
+            "swapins": 28195048,
+            "swapouts": 31379779,
+            "free_percent": 73
+          },
+          "parent_peak_rss_bytes": 66338816,
+          "ollama_loaded_models": []
+        },
+        "after": {
+          "system": {
+            "time": 1090054.11766875,
+            "page_size": 16384,
+            "swapins": 28195088,
+            "swapouts": 31379779,
+            "free_percent": 73
+          },
+          "parent_peak_rss_bytes": 66994176,
+          "ollama_loaded_models": []
+        },
+        "elapsed_seconds": 2.387983749853447,
+        "worker_exit_code": 0,
+        "system_swapout_delta_bytes": 0,
+        "memory_alert": false,
+        "worker_seconds": 2.0627577907871455,
+        "worker_memory_before": {
+          "rss_peak_bytes": 16728064,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        },
+        "worker_memory_after": {
+          "rss_peak_bytes": 880230400,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        }
+      }
+    },
+    {
+      "ids": [
+        "rag11:S1",
+        "rag12:S1"
+      ],
+      "load_seconds": 1.1097791669890285,
+      "elapsed_seconds": 1.1765112499706447,
+      "measurement": {
+        "stage": "nli_checkpoint",
+        "before": {
+          "system": {
+            "time": 1090057.217284291,
+            "page_size": 16384,
+            "swapins": 28195180,
+            "swapouts": 31379779,
+            "free_percent": 73
+          },
+          "parent_peak_rss_bytes": 67665920,
+          "ollama_loaded_models": []
+        },
+        "after": {
+          "system": {
+            "time": 1090059.560501875,
+            "page_size": 16384,
+            "swapins": 28195228,
+            "swapouts": 31379779,
+            "free_percent": 72
+          },
+          "parent_peak_rss_bytes": 67715072,
+          "ollama_loaded_models": []
+        },
+        "elapsed_seconds": 2.3367467089556158,
+        "worker_exit_code": 0,
+        "system_swapout_delta_bytes": 0,
+        "memory_alert": false,
+        "worker_seconds": 2.0325237920042127,
+        "worker_memory_before": {
+          "rss_peak_bytes": 16711680,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        },
+        "worker_memory_after": {
+          "rss_peak_bytes": 874151936,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        }
+      }
+    }
+  ],
+  "status": "completed"
 }

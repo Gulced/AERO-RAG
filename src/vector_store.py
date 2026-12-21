@@ -20,3 +20,6 @@ class VectorStore:
         if self.collection.count() == 0: return []
         result=self.collection.query(query_embeddings=[vector.tolist()], n_results=min(top_k,self.collection.count()),include=['documents','metadatas','distances'])
         return [{'text':text,'document_title':meta['document_title'],'pdf_page':meta['pdf_page'],'printed_page':meta['printed_page'],'chunk_id':meta['chunk_id'],'source_url':meta['source_url'],'distance':float(dist),'similarity':1.0-float(dist),'metadata':meta} for text,meta,dist in zip(result['documents'][0],result['metadatas'][0],result['distances'][0])]
+    def all_chunks(self):
+        result=self.collection.get(include=['documents','metadatas'])
+        return [{'text':text,'document_title':meta['document_title'],'pdf_page':meta['pdf_page'],'printed_page':meta['printed_page'],'chunk_id':meta['chunk_id'],'source_url':meta['source_url'],'metadata':meta} for text,meta in zip(result['documents'],result['metadatas'])]

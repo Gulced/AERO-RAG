@@ -1,0 +1,818 @@
+{
+  "k": 4,
+  "label_status": "ai_labeled_not_human_verified",
+  "summary": {
+    "development": {
+      "queries": 5,
+      "variants": {
+        "v1_cosine": {
+          "hit": 1.0,
+          "recall": 0.567,
+          "mrr": 0.767,
+          "ndcg": 0.555
+        },
+        "v1_rerank": {
+          "hit": 1.0,
+          "recall": 0.667,
+          "mrr": 0.85,
+          "ndcg": 0.67
+        },
+        "v2_cosine": {
+          "hit": 1.0,
+          "recall": 0.567,
+          "mrr": 0.867,
+          "ndcg": 0.6
+        },
+        "v2_rerank": {
+          "hit": 1.0,
+          "recall": 0.667,
+          "mrr": 0.75,
+          "ndcg": 0.624
+        },
+        "v2_bilingual_rerank": {
+          "hit": 1.0,
+          "recall": 0.667,
+          "mrr": 1.0,
+          "ndcg": 0.739
+        }
+      }
+    },
+    "held_out": {
+      "queries": 11,
+      "variants": {
+        "v1_cosine": {
+          "hit": 0.818,
+          "recall": 0.697,
+          "mrr": 0.712,
+          "ndcg": 0.625
+        },
+        "v1_rerank": {
+          "hit": 0.818,
+          "recall": 0.697,
+          "mrr": 0.727,
+          "ndcg": 0.665
+        },
+        "v2_cosine": {
+          "hit": 0.818,
+          "recall": 0.697,
+          "mrr": 0.712,
+          "ndcg": 0.636
+        },
+        "v2_rerank": {
+          "hit": 0.818,
+          "recall": 0.697,
+          "mrr": 0.712,
+          "ndcg": 0.658
+        },
+        "v2_bilingual_rerank": {
+          "hit": 1.0,
+          "recall": 0.924,
+          "mrr": 0.955,
+          "ndcg": 0.895
+        }
+      }
+    }
+  },
+  "queries": [
+    {
+      "split": "development",
+      "question": "SMS nedir?",
+      "relevant": [
+        {
+          "document_id": "faa_sms_ac_120_92d",
+          "pdf_page": 7
+        },
+        {
+          "document_id": "faa_sms_ac_120_92d",
+          "pdf_page": 1
+        }
+      ],
+      "english_query": "What is SMS in aviation?",
+      "scores": {
+        "v1_cosine": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "v1_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876
+        },
+        "v2_cosine": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "v2_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876
+        },
+        "v2_bilingual_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "split": "development",
+      "question": "SMS'in dört temel bileşeni nelerdir?",
+      "relevant": [
+        {
+          "document_id": "faa_sms_ac_120_92d",
+          "pdf_page": 7
+        },
+        {
+          "document_id": "faa_sms_ac_120_92d",
+          "pdf_page": 15
+        }
+      ],
+      "english_query": "What are the four main components of SMS?",
+      "scores": {
+        "v1_cosine": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        },
+        "v1_rerank": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        },
+        "v2_cosine": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        },
+        "v2_rerank": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        },
+        "v2_bilingual_rerank": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        }
+      }
+    },
+    {
+      "split": "development",
+      "question": "Tehlike ve risk arasındaki fark nedir?",
+      "relevant": [
+        {
+          "document_id": "faa_sms_ac_120_92d",
+          "pdf_page": 17
+        },
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 19
+        }
+      ],
+      "english_query": "What is the difference between tehlike and risk in aviation safety?",
+      "scores": {
+        "v1_cosine": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 0.5,
+          "ndcg": 0.38685280723454163
+        },
+        "v1_rerank": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        },
+        "v2_cosine": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        },
+        "v2_rerank": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 0.5,
+          "ndcg": 0.38685280723454163
+        },
+        "v2_bilingual_rerank": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        }
+      }
+    },
+    {
+      "split": "development",
+      "question": "Risk azaltma nedir?",
+      "relevant": [
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 43
+        },
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 39
+        }
+      ],
+      "english_query": "What is risk mitigation?",
+      "scores": {
+        "v1_cosine": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.3065735963827292
+        },
+        "v1_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "v2_cosine": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.3065735963827292
+        },
+        "v2_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "v2_bilingual_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "split": "development",
+      "question": "Havacılık emniyetinde insan faktörlerinin rolü nedir?",
+      "relevant": [
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 74
+        },
+        {
+          "document_id": "faa_sms_ac_120_92d",
+          "pdf_page": 10
+        },
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 47
+        }
+      ],
+      "english_query": "What is the role of human factors in aviation safety?",
+      "scores": {
+        "v1_cosine": {
+          "hit": 1,
+          "recall": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 0.46927872602275644
+        },
+        "v1_rerank": {
+          "hit": 1,
+          "recall": 0.3333333333333333,
+          "mrr": 0.25,
+          "ndcg": 0.20210734650054757
+        },
+        "v2_cosine": {
+          "hit": 1,
+          "recall": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 0.46927872602275644
+        },
+        "v2_rerank": {
+          "hit": 1,
+          "recall": 0.3333333333333333,
+          "mrr": 0.25,
+          "ndcg": 0.20210734650054757
+        },
+        "v2_bilingual_rerank": {
+          "hit": 1,
+          "recall": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 0.46927872602275644
+        }
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "Uçuş öncesinde PAVE kontrol listesiyle hangi alanlar incelenir?",
+      "relevant": [
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 22
+        },
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 23
+        }
+      ],
+      "english_query": "What areas are checked with the PAVE control list before flight?",
+      "scores": {
+        "v1_cosine": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        },
+        "v1_rerank": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        },
+        "v2_cosine": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        },
+        "v2_rerank": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        },
+        "v2_bilingual_rerank": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        }
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "IMSAFE kontrol listesi ne için kullanılır?",
+      "relevant": [
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 23
+        },
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 39
+        }
+      ],
+      "english_query": "What is the purpose of the IMSAFE control list?",
+      "scores": {
+        "v1_cosine": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.8772153153380493
+        },
+        "v1_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "v2_cosine": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "v2_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "v2_bilingual_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "Pilotlardaki tehlikeli tutumlar ve bunların panzehirleri nelerdir?",
+      "relevant": [
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 20
+        },
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 21
+        }
+      ],
+      "english_query": "What are hazardous attitudes and their antidotes in pilots?",
+      "scores": {
+        "v1_cosine": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        },
+        "v1_rerank": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 0.5,
+          "ndcg": 0.38685280723454163
+        },
+        "v2_cosine": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        },
+        "v2_rerank": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.3065735963827292
+        },
+        "v2_bilingual_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876
+        }
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "Risk değerlendirme matrisi nasıl kullanılır?",
+      "relevant": [
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 35
+        },
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 36
+        },
+        {
+          "document_id": "faa_sms_ac_120_92d",
+          "pdf_page": 48
+        }
+      ],
+      "english_query": "How is the risk assessment matrix used?",
+      "scores": {
+        "v1_cosine": {
+          "hit": 1,
+          "recall": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 0.7653606369886217
+        },
+        "v1_rerank": {
+          "hit": 1,
+          "recall": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 0.7653606369886217
+        },
+        "v2_cosine": {
+          "hit": 1,
+          "recall": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 0.7653606369886217
+        },
+        "v2_rerank": {
+          "hit": 1,
+          "recall": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 0.7653606369886217
+        },
+        "v2_bilingual_rerank": {
+          "hit": 1,
+          "recall": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 0.7653606369886217
+        }
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "Sorumlu yönetici hangi şartları sağlamalıdır?",
+      "relevant": [
+        {
+          "document_id": "faa_sms_ac_120_92d",
+          "pdf_page": 33
+        }
+      ],
+      "english_query": "What are the conditions that the accountable executive must meet?",
+      "scores": {
+        "v1_cosine": {
+          "hit": 0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        "v1_rerank": {
+          "hit": 0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        "v2_cosine": {
+          "hit": 0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        "v2_rerank": {
+          "hit": 0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        "v2_bilingual_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575
+        }
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "Olumlu bir emniyet kültürü hangi özellikleri taşır?",
+      "relevant": [
+        {
+          "document_id": "faa_sms_ac_120_92d",
+          "pdf_page": 11
+        }
+      ],
+      "english_query": "What are the characteristics of a positive safety culture?",
+      "scores": {
+        "v1_cosine": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "v1_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "v2_cosine": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "v2_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "v2_bilingual_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "Gizli çalışan raporlama sistemi ne işe yarar?",
+      "relevant": [
+        {
+          "document_id": "faa_sms_ac_120_92d",
+          "pdf_page": 64
+        },
+        {
+          "document_id": "faa_sms_ac_120_92d",
+          "pdf_page": 65
+        }
+      ],
+      "english_query": "What is the purpose of a confidential reporting system?",
+      "scores": {
+        "v1_cosine": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.8772153153380493
+        },
+        "v1_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876
+        },
+        "v2_cosine": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.8772153153380493
+        },
+        "v2_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876
+        },
+        "v2_bilingual_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876
+        }
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "Genel havacılıkta ölümlü kazaların başlıca nedenleri nelerdir?",
+      "relevant": [
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 21
+        },
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 22
+        }
+      ],
+      "english_query": "What are the main causes of fatal accidents in general aviation?",
+      "scores": {
+        "v1_cosine": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "v1_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "v2_cosine": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "v2_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "v2_bilingual_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "Yorgunluk pilotun performansını nasıl etkiler?",
+      "relevant": [
+        {
+          "document_id": "faa_risk_management_faa_h_8083_2a",
+          "pdf_page": 23
+        }
+      ],
+      "english_query": "How does fatigue affect pilot performance?",
+      "scores": {
+        "v1_cosine": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575
+        },
+        "v1_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575
+        },
+        "v2_cosine": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575
+        },
+        "v2_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575
+        },
+        "v2_bilingual_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "Emniyet güvencesi süreçleri sistemi nasıl izler?",
+      "relevant": [
+        {
+          "document_id": "faa_sms_ac_120_92d",
+          "pdf_page": 9
+        }
+      ],
+      "english_query": "How does the safety assurance process system monitor?",
+      "scores": {
+        "v1_cosine": {
+          "hit": 0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        "v1_rerank": {
+          "hit": 0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        "v2_cosine": {
+          "hit": 0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        "v2_rerank": {
+          "hit": 0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        "v2_bilingual_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "SMS kurması gereken kuruluşlar hangileridir?",
+      "relevant": [
+        {
+          "document_id": "faa_sms_ac_120_92d",
+          "pdf_page": 5
+        }
+      ],
+      "english_query": "Which organizations are required to establish an SMS?",
+      "scores": {
+        "v1_cosine": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.5
+        },
+        "v1_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "v2_cosine": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.5
+        },
+        "v2_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "v2_bilingual_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    }
+  ]
+}

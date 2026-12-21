@@ -1,5 +1,18 @@
 # Sınırlılıklar
 
+## Güncel durum (2026-12-22)
+
+- Canlı asistan küçük yerel modeller kullanır; Türkçe ifade ve terim hataları sürer.
+- İlgililik etiketleri ve test soruları yapay zekâ yardımcısıyla hazırlandı, insan doğrulaması yoktur.
+- "Kanıt yeterli" modelin kendi kararıdır. Kaynak kimliği kısıtı anlamsal doğruluk sağlamaz; NLI kontrolü isteğe bağlı bir tahmindir.
+- Ekonomik güvenlik modu prompt injection yakalamaz; Tam Korumalı mod da kusursuz değildir.
+- Tarayıcı ve müzik uygulamaları açıkken 8B model diske taşınabilir ve cevap dakikalar sürebilir.
+- SmolVLM2 görsel analizi `torchvision` kurulu olmadığı için tamamlanmadı; Muse çalıştırılmadı.
+
+Aşağıdaki maddeler önceki aşamaların kayıtlarıdır; bir bölümü artık geçerli değildir.
+
+## Önceki aşamaların kayıtları
+
 - Akademik prototiptir; gerçek uçuş kararlarında kullanılmamalıdır. Aviation Safety ile kasıtlı tehditlere yönelik Aviation Security farklıdır.
 - İki İngilizce FAA belgesi tüm havacılık alanını kapsamaz; belgelerin güncelliği ve yerel mevzuata uygulanabilirliği ayrıca değerlendirilmelidir.
 - PDF görselleri OCR olmadan eksik kalabilir. Sayfa başlığı temizliği, okuma sırası ve basılı sayfa etiketleri kusursuz değildir.

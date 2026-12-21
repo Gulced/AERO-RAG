@@ -1,0 +1,878 @@
+{
+  "model": "llama3.1:8b-instruct-q4_K_M",
+  "split": "held_out",
+  "rows": [
+    {
+      "question": "Uçuş öncesinde PAVE kontrol listesiyle hangi alanlar incelenir?",
+      "english_query": "What areas are checked with the PAVE control list before flight?",
+      "question_type": "aviation",
+      "evidence_status": "sufficient",
+      "answer": "{1. PAVE kontrol listesi, dört kategori olan Pilot, Uçak, Çevre ve Dış Baskı'nda tehlikeleri tanımlamak için kullanılır.}",
+      "claims": [
+        {
+          "text": "{2. Pilot tehlikeleri, nitelik, yetenek ve aeromedikal faktörleri içerir.}",
+          "source_ids": [
+            "S1",
+            "S2",
+            "S3"
+          ]
+        },
+        {
+          "text": "{3. Uçak tehlikeleri, yakıt, menzil, yük, ekipman ve performans içerir.}",
+          "source_ids": [
+            "S1",
+            "S4"
+          ]
+        },
+        {
+          "text": "{4. Çevre tehlikeleri, hava durumu, arazi, hava sahası, ATC, havaalanları, gece ve su üstü içerir.}",
+          "source_ids": [
+            "S1",
+            "S4"
+          ]
+        },
+        {
+          "text": "{5. Dış Baskı tehlikeleri, kişisel ve ticari faktörleri içerir.}",
+          "source_ids": [
+            "S1",
+            "S4"
+          ]
+        }
+      ],
+      "general_answer": null,
+      "citations": [
+        {
+          "source_id": "S1",
+          "document_title": "Risk Management Handbook",
+          "pdf_page": 22,
+          "printed_page": "3-4",
+          "chunk_id": "dfc938b430d1425c04babbd545131202aa09cbf95ee626bfc7dd99775e5667b0",
+          "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a"
+        },
+        {
+          "source_id": "S2",
+          "document_title": "Risk Management Handbook",
+          "pdf_page": 22,
+          "printed_page": "3-4",
+          "chunk_id": "548e7573757d87749608cc1de8a904e014df82550bed9c399f6f3e56ee534d50",
+          "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a"
+        },
+        {
+          "source_id": "S3",
+          "document_title": "Risk Management Handbook",
+          "pdf_page": 33,
+          "printed_page": "3-15",
+          "chunk_id": "488a0cd616a5e213c0440fcd3de075c5749a46596855fd91cb48ad914b933add",
+          "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a"
+        },
+        {
+          "source_id": "S4",
+          "document_title": "Risk Management Handbook",
+          "pdf_page": 61,
+          "printed_page": "B-2",
+          "chunk_id": "49002c9a849c38237e5ef82c9d567f2fcddd2d421d82d4238ce0da79238bc2fc",
+          "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a"
+        }
+      ],
+      "total_latency_ms": 26695.0047921855,
+      "generation_latency_ms": 14909.29975011386,
+      "translation_latency_ms": 9352.958124829456,
+      "translation_complete": true,
+      "english_answer": {
+        "answer": "The PAVE checklist is used to identify hazards in four categories: Pilot, Aircraft, Environment, and External Pressure.",
+        "claims": [
+          "Pilot hazards include qualification, capability, and aeromedical factors.",
+          "Aircraft hazards include fuel, range, payload, equipment, and performance.",
+          "Environment hazards include weather, terrain, airspace, ATC, airports, night, and over water.",
+          "External Pressure hazards include personal and business factors."
+        ]
+      },
+      "eval_count": 197,
+      "prompt_eval_count": 1369,
+      "json_valid": true,
+      "schema_valid": true
+    },
+    {
+      "question": "IMSAFE kontrol listesi ne için kullanılır?",
+      "english_query": "What is the purpose of the IMSAFE control list?",
+      "question_type": "aviation",
+      "evidence_status": "sufficient",
+      "answer": "{1. IMSAFE kontrol listesi, hastalıklar, ilaçlar, stres, alkol, yorgunluk ve duygusal durum gibi tehlikeleri tanımlamak için pilotlara yardımcı olur.}",
+      "claims": [
+        {
+          "text": "{2. IMSAFE kontrol listesi, hastalıklar, ilaçlar, stres, alkol, yorgunluk ve duygusal durum kelimelerinin ilk harflerinden oluşur.}",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "{3. IMSAFE kontrol listesi, pilotlara bu tehlikeleri tanımlamada yardımcı olur.}",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "{4. IMSAFE kontrol listesi, aeromedikal riski azaltmak için kullanılır.}",
+          "source_ids": [
+            "S3"
+          ]
+        }
+      ],
+      "general_answer": null,
+      "citations": [
+        {
+          "source_id": "S1",
+          "document_title": "Risk Management Handbook",
+          "pdf_page": 23,
+          "printed_page": "3-5",
+          "chunk_id": "dc260b210f02be4f04383a5919531e6499eae188746132d37585692f85c50a98",
+          "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a"
+        },
+        {
+          "source_id": "S3",
+          "document_title": "Risk Management Handbook",
+          "pdf_page": 39,
+          "printed_page": "5-1",
+          "chunk_id": "7486ab96e92e6416ff6ce7e33133011e31dd5372dce37e56118e28a2ae392bb3",
+          "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a"
+        }
+      ],
+      "total_latency_ms": 24543.968375073746,
+      "generation_latency_ms": 13190.537750022486,
+      "translation_latency_ms": 8764.801542041823,
+      "translation_complete": true,
+      "english_answer": {
+        "answer": "The IMSAFE control list is used to help pilots identify hazards such as illness, medication, stress, alcohol, fatigue, and emotion.",
+        "claims": [
+          "The IMSAFE checklist is an acronym for Illness, Medication, Stress, Alcohol, Fatigue, and Emotion.",
+          "The IMSAFE checklist helps pilots identify these hazards.",
+          "The IMSAFE checklist is used to reduce aeromedical risk."
+        ]
+      },
+      "eval_count": 153,
+      "prompt_eval_count": 1596,
+      "json_valid": true,
+      "schema_valid": true
+    },
+    {
+      "question": "Pilotlardaki tehlikeli tutumlar ve bunların panzehirleri nelerdir?",
+      "english_query": "What are hazardous attitudes and their antidotes in pilots?",
+      "question_type": "aviation",
+      "evidence_status": "sufficient",
+      "answer": "{1. Pilotlar beş tehlike tutumu sergileyebilir: Otorite karşıtlığı, İmpulsivite, Macho, İnvulnerability ve Resignation. Bu tutumlar, kendi antidotlarını benimsemek suretiyle karşılanabilir.}",
+      "claims": [
+        {
+          "text": "{2. Otorite karşıtlığı: 'Bana söyleme.'}",
+          "source_ids": [
+            "S2",
+            "S3"
+          ]
+        },
+        {
+          "text": "{3. İmpulsivite: 'Hemen yap.'}",
+          "source_ids": [
+            "S2",
+            "S3"
+          ]
+        },
+        {
+          "text": "{4. Macho: 'Bunu ben yapabilirim.'}",
+          "source_ids": [
+            "S3"
+          ]
+        },
+        {
+          "text": "{5. Invulnerability: 'Buna ben asla maruz kalamam.'}",
+          "source_ids": [
+            "S3"
+          ]
+        },
+        {
+          "text": "{6. Resignation: 'Ben bir fark yaratamayacağım.'}",
+          "source_ids": [
+            "S3"
+          ]
+        }
+      ],
+      "general_answer": null,
+      "citations": [
+        {
+          "source_id": "S2",
+          "document_title": "Risk Management Handbook",
+          "pdf_page": 20,
+          "printed_page": "3-2",
+          "chunk_id": "4046b348ef0beaa256a20ed3f72144633a2d4d2e21d6b9f0597da306a5bcf4b8",
+          "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a"
+        },
+        {
+          "source_id": "S3",
+          "document_title": "Risk Management Handbook",
+          "pdf_page": 21,
+          "printed_page": "3-3",
+          "chunk_id": "d5be8989cab4ad4c341df020a02c184679c793bec8d68a0ded7bde642135b771",
+          "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a"
+        }
+      ],
+      "total_latency_ms": 28205.133083974943,
+      "generation_latency_ms": 16113.080833805725,
+      "translation_latency_ms": 9326.218208996579,
+      "translation_complete": true,
+      "english_answer": {
+        "answer": "Pilots can exhibit five hazardous attitudes: Anti-authority, Impulsivity, Macho, Invulnerability, and Resignation. These attitudes can be countered by adopting their respective antidotes.",
+        "claims": [
+          "Anti-authority: 'Don't tell me.'",
+          "Impulsivity: 'Do it quickly.'",
+          "Macho: 'I can do it.'",
+          "Invulnerability: 'It could never happen to me.'",
+          "Resignation: 'I'm not going to make a difference.'"
+        ]
+      },
+      "eval_count": 223,
+      "prompt_eval_count": 1330,
+      "json_valid": true,
+      "schema_valid": true
+    },
+    {
+      "question": "Risk değerlendirme matrisi nasıl kullanılır?",
+      "english_query": "How is the risk assessment matrix used?",
+      "question_type": "aviation",
+      "evidence_status": "sufficient",
+      "answer": "{1. Tehlike değerlendirmesi matrisi, sonuçun şiddeti ve gerçekleşme olasılığı etkisinin entegre edilmesine izin verir. Bu sayede havacılık kuruluşları riskleri değerlendirebilir, önerilen risk kontrolünün potansiyel etkililiğini karşılaştırabilir ve riskleri önceliklendirebilir.}",
+      "claims": [
+        {
+          "text": "{2. Tehlike matrisi, sonuçun şiddeti ve gerçekleşme olasılığı etkisinin entegre edilmesine izin verir.}",
+          "source_ids": [
+            "S3",
+            "S4"
+          ]
+        },
+        {
+          "text": "{3. Matris, birleşik risk seviyesi sonuç verir, bu da yüksek (kırmızı), ciddi (sarı), orta (yeşil) veya düşük (mavi) olarak kategorize edilebilir.}",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "{4. Tehlike matrisi, havacılık kuruluşunun kalan risk veya değiştirilmiş riskin kabul edilebilir olup olmadığını belirlemek için kullanılır.}",
+          "source_ids": [
+            "S5"
+          ]
+        },
+        {
+          "text": "{5. Tehlike matrisi yararlı olabilir, ancak çok küçük bir organizasyonda gerekli olmayabilir.}",
+          "source_ids": [
+            "S4"
+          ]
+        },
+        {
+          "text": "{6. Tehlike matrisi, riskleri değerlendirmek, önerilen risk kontrolünün potansiyel etkililiğini karşılaştırmak ve riskleri önceliklendirmek için kullanılmalıdır.}",
+          "source_ids": [
+            "S3"
+          ]
+        },
+        {
+          "text": "{7. Tehlike matrisi, operasyon türüne ve operasyonel ortamına uygun şiddeti ve olasılığını belirleyen kriterlerle geliştirilmelidir.}",
+          "source_ids": [
+            "S3"
+          ]
+        }
+      ],
+      "general_answer": null,
+      "citations": [
+        {
+          "source_id": "S3",
+          "document_title": "Safety Management Systems for Aviation Service Providers",
+          "pdf_page": 48,
+          "printed_page": "3-34",
+          "chunk_id": "ceca3b75bfdaddef953de73d050e6f4736aa0891ee5646eb79d125c1e5af0c5e",
+          "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf"
+        },
+        {
+          "source_id": "S4",
+          "document_title": "Safety Management Systems for Aviation Service Providers",
+          "pdf_page": 52,
+          "printed_page": "3-38",
+          "chunk_id": "fe5a8b008bfd525ced9bd840d38e385afd3a955cf4e48d14d79044b5820446b7",
+          "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf"
+        },
+        {
+          "source_id": "S1",
+          "document_title": "Risk Management Handbook",
+          "pdf_page": 35,
+          "printed_page": "4-2",
+          "chunk_id": "cc65390c719a4b6af50fbe7d71d7ec0031c12d09053b8dab62a6c8f5a841aeb8",
+          "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a"
+        },
+        {
+          "source_id": "S5",
+          "document_title": "Safety Management Systems for Aviation Service Providers",
+          "pdf_page": 131,
+          "printed_page": "G-6",
+          "chunk_id": "4896cf82d42f02ccd5d6572fbe037f54b2ef7f8b82ecb7c7563459b08c019347",
+          "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf"
+        }
+      ],
+      "total_latency_ms": 44869.82799996622,
+      "generation_latency_ms": 23676.713624969125,
+      "translation_latency_ms": 18894.3094171118,
+      "translation_complete": true,
+      "english_answer": {
+        "answer": "A risk assessment matrix is used to integrate the effect of severity of the outcome and the probability of occurrence, allowing aviation organizations to assess risks, compare potential effectiveness of proposed risk controls, and prioritize risks.",
+        "claims": [
+          "A risk matrix provides a way to integrate the effect of severity of the outcome and the probability of occurrence.",
+          "The matrix results in a composite risk level, which can be categorized as high (red), serious (yellow), medium (green), or low (blue).",
+          "The risk matrix is used to determine if any residual risk or substitute risk are acceptable to the aviation organization.",
+          "A risk matrix may be useful, but in a very small organization, it may not be necessary.",
+          "The risk matrix should be used to assess risks, compare potential effectiveness of proposed risk controls, and prioritize risks.",
+          "The risk matrix should be developed with criteria for the severity and likelihood that are appropriate for the type of operations and operational environment."
+        ]
+      },
+      "eval_count": 318,
+      "prompt_eval_count": 1831,
+      "json_valid": true,
+      "schema_valid": true
+    },
+    {
+      "question": "Sorumlu yönetici hangi şartları sağlamalıdır?",
+      "english_query": "What are the conditions that an accountable executive must meet?",
+      "question_type": "aviation",
+      "evidence_status": "sufficient",
+      "answer": "1. Sorumlu yönetici, havacılık hizmet sağlayıcıları için Emniyet Yönetimi Sistemleri'nde belirtilen § 5.25(a) koşullarını karşılamalıdır.",
+      "claims": [
+        {
+          "text": "2. Sorumlu yönetici, sertifikası veya Yetki Belgesi(leri) altında yürütülen operasyonlar için son otorite olmalıdır.",
+          "source_ids": [
+            "S3",
+            "S3",
+            "S3"
+          ]
+        },
+        {
+          "text": "3. Sorumlu yönetici, sertifikası veya Yetki Belgesi(leri) altında yürütülen operasyonlar için gerekli olan finansal kaynakları kontrol etmelidir.",
+          "source_ids": [
+            "S3",
+            "S3",
+            "S3"
+          ]
+        },
+        {
+          "text": "4. Sorumlu yönetici, sertifikası veya Yetki Belgesi(leri) altında yürütülen operasyonlar için gerekli olan insan kaynaklarını kontrol etmelidir.",
+          "source_ids": [
+            "S3",
+            "S3",
+            "S3"
+          ]
+        },
+        {
+          "text": "5. Sorumlu yönetici, sertifikası veya Yetki Belgesi(leri) altında yürütülen operasyonların emniyet performansı için son sorumlulukta kalmalıdır.",
+          "source_ids": [
+            "S3",
+            "S3",
+            "S3"
+          ]
+        }
+      ],
+      "general_answer": null,
+      "citations": [
+        {
+          "source_id": "S3",
+          "document_title": "Safety Management Systems for Aviation Service Providers",
+          "pdf_page": 33,
+          "printed_page": "3-19",
+          "chunk_id": "41f859455c5bc4c0d63fcaabcab678009cfbe9096361502ce0c387d9d76beea9",
+          "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf"
+        }
+      ],
+      "total_latency_ms": 35273.079541977495,
+      "generation_latency_ms": 20521.624041022733,
+      "translation_latency_ms": 12026.464707916602,
+      "translation_complete": true,
+      "english_answer": {
+        "answer": "An accountable executive must meet the conditions specified in § 5.25(a) of the Safety Management Systems for Aviation Service Providers.",
+        "claims": [
+          "The accountable executive must be the final authority over operations authorized to be conducted under the person’s certificate(s) or Letter(s) of Authorization.",
+          "The accountable executive must control the financial resources required for the operations to be conducted under the person’s certificate(s) or Letter(s) of Authorization.",
+          "The accountable executive must control the human resources required for the operations authorized to be conducted under the person’s certificate(s) or Letter(s) of Authorization.",
+          "The accountable executive must retain ultimate responsibility for the safety performance of the operations conducted under the person’s certificate(s) or Letter(s) of Authorization."
+        ]
+      },
+      "eval_count": 271,
+      "prompt_eval_count": 1794,
+      "json_valid": true,
+      "schema_valid": true
+    },
+    {
+      "question": "Olumlu bir emniyet kültürü hangi özellikleri taşır?",
+      "english_query": "What are the characteristics of a positive safety culture?",
+      "question_type": "aviation",
+      "evidence_status": "sufficient",
+      "answer": "{1.} Emniyet kültürünün olumlu bir şekilde gösterildiği, kuruluşun değerleri, özellikleri ve davranışları, açık iletişim ve sürekli iyileştirme ile karakterize edilir.",
+      "claims": [
+        {
+          "text": "{2.} Rezaletten korkmadan açık raporlama teşvik edilir ve çalışanlar ve yönetim gibi herkesin sorumluluğu talep edilir.",
+          "source_ids": [
+            "S1",
+            "S3"
+          ]
+        },
+        {
+          "text": "{3.} Adil kültür, paylaşılan sorumluluk merkezli bir değer modelidir ve emniyet sonuçlarında daha yüksek düzeyler emniyete yol açar.",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "{4.} Yönetim, kuruluşu olumlu emniyet kültürüne doğru yönlendirmek için tutarlı dikkati, bağlılığı, katılımı ve görünür liderliği gerektirir.",
+          "source_ids": [
+            "S3"
+          ]
+        },
+        {
+          "text": "{5.} Emniyet sahipliği özelliği, emniyet performansı için bir ana göstergedir ve bir hava taşıyıcı kuruluşunun çalışanların günlük iş faaliyetlerinin emniyet hedeflerini desteklemesi için proaktif olarak nasıl anladığına dair bilgi sahibi olup olmadığını belirler.",
+          "source_ids": [
+            "S4"
+          ]
+        },
+        {
+          "text": "{6.} Emniyet girişimlerini günlük iş faaliyetlerinde desteklemek için rolünü açıklamaya veya göstermeye yetkili çalışanlar aslında emniyet çabalarına katılırlar.",
+          "source_ids": [
+            "S4"
+          ]
+        },
+        {
+          "text": "{7.} Etkili emniyet yönetimi için operasyonel liderlerin aktif kişisel katılımı zorunludur.",
+          "source_ids": [
+            "S5"
+          ]
+        }
+      ],
+      "general_answer": null,
+      "citations": [
+        {
+          "source_id": "S1",
+          "document_title": "Safety Management Systems for Aviation Service Providers",
+          "pdf_page": 11,
+          "printed_page": "2-5",
+          "chunk_id": "5daf834346ba78cda885de556f35917a5e86883f4c9fa90bc1bb811f87a12cb0",
+          "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf"
+        },
+        {
+          "source_id": "S3",
+          "document_title": "Safety Management Systems for Aviation Service Providers",
+          "pdf_page": 11,
+          "printed_page": "2-5",
+          "chunk_id": "a495a8b55ebdd3548e6310988e670dfe7bcf4e55b29d889e2bd22e84b92b8934",
+          "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf"
+        },
+        {
+          "source_id": "S4",
+          "document_title": "Safety Management Systems for Aviation Service Providers",
+          "pdf_page": 120,
+          "printed_page": "F-3",
+          "chunk_id": "b496da2ddb2afbcefaa6add96ea7d7844fd9aa731ec7ef83331ca928ce205bad",
+          "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf"
+        },
+        {
+          "source_id": "S5",
+          "document_title": "Safety Management Systems for Aviation Service Providers",
+          "pdf_page": 12,
+          "printed_page": "2-6",
+          "chunk_id": "1ead2e9a4de7de1cb6a5521508cc0c012d6d80c730dfe964fcbec7e66e94a78e",
+          "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf"
+        }
+      ],
+      "total_latency_ms": 43694.57604200579,
+      "generation_latency_ms": 22356.410041218624,
+      "translation_latency_ms": 18605.208999942988,
+      "translation_complete": true,
+      "english_answer": {
+        "answer": "A positive safety culture is demonstrated through the organization's values, traits, and behaviors, and is characterized by open communication and continuous improvement.",
+        "claims": [
+          "Open reporting is encouraged without fear of reprisal, and accountability is demanded from employees and management alike.",
+          "Just culture is a values-centered model of shared accountability that results in higher levels of confidence in safety outcomes.",
+          "Management's consistent attention, commitment, involvement, and visible leadership are essential in guiding an organization toward a positive safety culture.",
+          "Safety ownership attribute is a key indicator of safety performance, and it helps determine whether an aviation organization is proactively ensuring employees understand how their day-to-day work activities support safety objectives.",
+          "Employees who can explain or demonstrate their role in supporting safety initiatives in their daily work activities actually do participate in those safety efforts.",
+          "Active personal involvement of operational leaders is essential for effective safety management."
+        ]
+      },
+      "eval_count": 304,
+      "prompt_eval_count": 1570,
+      "json_valid": true,
+      "schema_valid": true
+    },
+    {
+      "question": "Gizli çalışan raporlama sistemi ne işe yarar?",
+      "english_query": "What is the purpose of a confidential reporting system?",
+      "question_type": "aviation",
+      "evidence_status": "sufficient",
+      "answer": "{1.} Konfedral bir raporlama sistemi'nin amacı, emniyet riski yönetimi politikası'nın bir parçası olarak, çalışanların emniyet riskleri, sorunlar ve endişelerini, cezalandırma korkusu olmadan rapor edebilmelerini sağlamak ve kuruluşun sistematik sorunları tanımlayarak ve çözümleyerek emniyet riskini azaltmaktır.",
+      "claims": [
+        {
+          "text": "{2.} Emniyet riski yönetimi politikası'nın bir parçası olarak, çalışanların emniyet riskleri, sorunlar ve endişelerini rapor edebilmelerini sağlayan bir kültürün oluşturulması veya adil bir kültürün oluşturulmasıdır.",
+          "source_ids": [
+            "S1",
+            "S3"
+          ]
+        },
+        {
+          "text": "{3.} Emniyet riski yönetimi politikası'nın bir parçası olarak, çalışanların emniyet riskleri hakkında endişelerini rapor edebilmelerini sağlayan bir sistemdir.",
+          "source_ids": [
+            "S1",
+            "S3"
+          ]
+        },
+        {
+          "text": "{4.} Kuruluşun sistematik sorunları tanımlayarak ve çözümleyerek emniyet riskini azaltmasını sağlayan bir sistemdir.",
+          "source_ids": [
+            "S1",
+            "S3"
+          ]
+        },
+        {
+          "text": "{5.} Soruşturmalar için ek bilgi toplamak için kuruluşun emniyet riski yönetimi politikası'nın bir parçası olarak, soruşturmalar için ek bilgi toplamak için bir sistemdir.",
+          "source_ids": [
+            "S2"
+          ]
+        },
+        {
+          "text": "{6.} Kuruluşun veri toplama sürecinin önemli boşluklarını doldurmak için bir sistemdir.",
+          "source_ids": [
+            "S4"
+          ]
+        }
+      ],
+      "general_answer": null,
+      "citations": [
+        {
+          "source_id": "S1",
+          "document_title": "Safety Management Systems for Aviation Service Providers",
+          "pdf_page": 65,
+          "printed_page": "3-51",
+          "chunk_id": "1a1065637fd1c3f35dbc367bda68b5265ed1eb83cb2cf79ce6cf61f04c821738",
+          "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf"
+        },
+        {
+          "source_id": "S3",
+          "document_title": "Safety Management Systems for Aviation Service Providers",
+          "pdf_page": 66,
+          "printed_page": "3-52",
+          "chunk_id": "bdba6931e45824be186e9464bae27e1e2e804aace8b249c2ed9cd504527776fd",
+          "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf"
+        },
+        {
+          "source_id": "S2",
+          "document_title": "Safety Management Systems for Aviation Service Providers",
+          "pdf_page": 65,
+          "printed_page": "3-51",
+          "chunk_id": "1dbe841c9f9c9112c4e9cee0b4a1a4cd3099bdb77d43a31677c521f8f903a7f5",
+          "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf"
+        },
+        {
+          "source_id": "S4",
+          "document_title": "Safety Management Systems for Aviation Service Providers",
+          "pdf_page": 64,
+          "printed_page": "3-50",
+          "chunk_id": "6e3bea1c4475d7bd51780ef78068e66045f8ea7591a7c5678bca2b21491e001a",
+          "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf"
+        }
+      ],
+      "total_latency_ms": 40298.50162495859,
+      "generation_latency_ms": 19842.13149989955,
+      "translation_latency_ms": 17856.438833056018,
+      "translation_complete": true,
+      "english_answer": {
+        "answer": "The purpose of a confidential reporting system is to allow employees to report hazards, issues, and concerns without fear of reprisal, and to provide a way for the organization to identify and address systemic problems.",
+        "claims": [
+          "To establish a nonretributive culture or a just culture where employees feel comfortable reporting hazards, issues, and concerns.",
+          "To provide a way for employees to report safety concerns without fear of reprisal.",
+          "To allow the organization to identify and address systemic problems.",
+          "To provide a way for the organization to obtain additional information needed for investigations.",
+          "To fill important gaps in the organization's data collection process."
+        ]
+      },
+      "eval_count": 247,
+      "prompt_eval_count": 1828,
+      "json_valid": true,
+      "schema_valid": true
+    },
+    {
+      "question": "Genel havacılıkta ölümlü kazaların başlıca nedenleri nelerdir?",
+      "english_query": "What are the main causes of fatal accidents in general aviation?",
+      "question_type": "aviation",
+      "evidence_status": "sufficient",
+      "answer": "{1.} Genel havacılıkta ölümcül kazaların en büyük dört nedeni, uçuş sırasında kontrol kaybı (LOC-I), kontrol edilen uçuşun araziye girmesi (CFIT), güç santralinin sistem bileşenlerinin başarısızlığı (SCF-PP) ve yakıt ile ilgili sorunlardır.",
+      "claims": [
+        {
+          "text": "{2.} LOC-I, ölümcül kazaların yaygın bir nedenidir.",
+          "source_ids": [
+            "S1",
+            "S3"
+          ]
+        },
+        {
+          "text": "{3.} CFIT, genellikle düşük tavan veya düşük görüş mesafesi olan bölgelere VFR uçuşu sürdürerek ortaya çıkar.",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "{4.} SCF-PP, pilot veya operatör tarafından kolayca tanımlanamayan çeşitli tehlike içerir.",
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        },
+        {
+          "text": "{5.} Yakıt ile ilgili sorunlar, yakıt yetersizliği veya yakıt tüketimi gibi, ölümcül kazalara katkıda bulunur.",
+          "source_ids": [
+            "S1"
+          ]
+        }
+      ],
+      "general_answer": null,
+      "citations": [
+        {
+          "source_id": "S1",
+          "document_title": "Risk Management Handbook",
+          "pdf_page": 22,
+          "printed_page": "3-4",
+          "chunk_id": "96fc7495f43d1f711bd43726b511035440aef53cd4ab7b77bd2315e8f788a48c",
+          "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a"
+        },
+        {
+          "source_id": "S3",
+          "document_title": "Risk Management Handbook",
+          "pdf_page": 21,
+          "printed_page": "3-3",
+          "chunk_id": "08bc2db39328149acea5df397da1655b2eb5872ceafcf3428dee0a1c8ec3c673",
+          "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a"
+        },
+        {
+          "source_id": "S2",
+          "document_title": "Risk Management Handbook",
+          "pdf_page": 22,
+          "printed_page": "3-4",
+          "chunk_id": "0b2a8e2b7336f2c600d9d65580c4493d15514d7148a6b3152e5fd8f53b5850a6",
+          "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a"
+        }
+      ],
+      "total_latency_ms": 33015.55912499316,
+      "generation_latency_ms": 17750.55562495254,
+      "translation_latency_ms": 12444.646541960537,
+      "translation_complete": true,
+      "english_answer": {
+        "answer": "The top four causes of general aviation fatal accidents include loss of control in-flight (LOC-I), controlled flight into terrain (CFIT), system component failure of the powerplant (SCF-PP), and fuel-related issues.",
+        "claims": [
+          "LOC-I is a common cause of fatal accidents.",
+          "CFIT often results from continued VFR flight into areas with a low ceiling or low visibility.",
+          "SCF-PP includes a variety of hazards, some of which the pilot or operator may not easily identify.",
+          "Fuel-related issues, such as fuel starvation or fuel exhaustion, contribute to fatal accidents."
+        ]
+      },
+      "eval_count": 218,
+      "prompt_eval_count": 1765,
+      "json_valid": true,
+      "schema_valid": true
+    },
+    {
+      "question": "Yorgunluk pilotun performansını nasıl etkiler?",
+      "english_query": "How does fatigue affect pilot performance?",
+      "question_type": "aviation",
+      "evidence_status": "sufficient",
+      "answer": "{1. Yorgunluk, kognitif becerileri ve karar verme yeteneğini azaltabilir ve aynı zamanda pilotları uçuş sırasında uyuyabilir.}",
+      "claims": [
+        {
+          "text": "{2. Yorgunluk, kognitif becerileri ve karar verme yeteneğini azaltabilir.}",
+          "source_ids": [
+            "S1",
+            "S3"
+          ]
+        },
+        {
+          "text": "{3. Yorgunluk, pilotları uçuş sırasında uyuyabilir.}",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "{4. Yorgunluk, hipoksi ve duygusal durum gibi faktörler tarafından da artabilir.}",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "{5. Kronik yorgunluk, birden fazla faktör içerebilir ve ek analiz ve tedavi gerektirebilir.}",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "{6. Yorgunluk, pilotları algıladıkları gerçekliği doğrulamak için ek adımlar atmaktan alıkoyabilir ve beklenti ve onay önyargılarına katkıda bulunabilir.}",
+          "source_ids": [
+            "S2"
+          ]
+        }
+      ],
+      "general_answer": null,
+      "citations": [
+        {
+          "source_id": "S1",
+          "document_title": "Risk Management Handbook",
+          "pdf_page": 23,
+          "printed_page": "3-5",
+          "chunk_id": "0208e9f925fa26e5da3ae04ce714cb8fbf4a37593c1f3545eb4ec80f257e21e4",
+          "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a"
+        },
+        {
+          "source_id": "S3",
+          "document_title": "Risk Management Handbook",
+          "pdf_page": 45,
+          "printed_page": "6-2",
+          "chunk_id": "61eefbae68de48baa02befda16d7644534759d0cc533dde2796b950e45d793f6",
+          "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a"
+        },
+        {
+          "source_id": "S2",
+          "document_title": "Risk Management Handbook",
+          "pdf_page": 46,
+          "printed_page": "6-3",
+          "chunk_id": "a52e816acfe1a91725ff09f2e198db5eb9905b963399207a6e69181777745cd5",
+          "source_url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a"
+        }
+      ],
+      "total_latency_ms": 31397.99183420837,
+      "generation_latency_ms": 16397.53304189071,
+      "translation_latency_ms": 12575.97545790486,
+      "translation_complete": true,
+      "english_answer": {
+        "answer": "Fatigue can degrade cognitive skills and decision-making ability, and may also cause pilots to fall asleep while flying.",
+        "claims": [
+          "Fatigue can degrade cognitive skills and decision-making ability.",
+          "Fatigue may cause pilots to fall asleep while flying.",
+          "Fatigue can be intensified by hypoxia as well as emotional state.",
+          "Chronic fatigue may involve multiple factors and requires additional analysis and remedy.",
+          "Fatigue tends to stop pilots from taking extra steps to verify perceived reality and contributes to expectation and confirmation bias susceptibility."
+        ]
+      },
+      "eval_count": 215,
+      "prompt_eval_count": 1315,
+      "json_valid": true,
+      "schema_valid": true
+    },
+    {
+      "question": "Emniyet güvencesi süreçleri sistemi nasıl izler?",
+      "english_query": "How does the safety assurance process system monitor?",
+      "question_type": "aviation",
+      "evidence_status": "sufficient",
+      "answer": "{1. Emniyet güvencesi süreci sistemi, tasarlanmış risk kontrol mekanizmalarının yer aldığı, günlük sistem operasyonlarının yaşam döngüsünü izler. İzleme için çeşitli veri kaynakları kullanılır, örneğin denetimler, soruşturmalarda ve çalışan raporlamaları.}",
+      "claims": [
+        {
+          "text": "{2. Emniyet güvencesi süreci, günlük sistem operasyonlarının yaşam döngüsünü izler.}",
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        },
+        {
+          "text": "{3. İzleme için kullanılan veri kaynakları arasında denetimler, soruşturmalarda ve çalışan raporlamaları yer alır.}",
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        }
+      ],
+      "general_answer": null,
+      "citations": [
+        {
+          "source_id": "S1",
+          "document_title": "Safety Management Systems for Aviation Service Providers",
+          "pdf_page": 9,
+          "printed_page": "2-3",
+          "chunk_id": "e3b3eaf96b5ba3a6e7d1d834f4cad5bdc6326ccd6d423325b8be2826a6c291af",
+          "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf"
+        },
+        {
+          "source_id": "S2",
+          "document_title": "Safety Management Systems for Aviation Service Providers",
+          "pdf_page": 10,
+          "printed_page": "2-4",
+          "chunk_id": "a1dbf737fab906173a219b42389d6178522643fce9dff9309cea062a6284d392",
+          "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf"
+        }
+      ],
+      "total_latency_ms": 25058.814000105485,
+      "generation_latency_ms": 13364.630416966975,
+      "translation_latency_ms": 8702.642540913075,
+      "translation_complete": true,
+      "english_answer": {
+        "answer": "The safety assurance process system monitors the day-to-day life cycle of system operations, with the designed risk controls in place, using a variety of data sources such as audits, investigations, and employee reporting.",
+        "claims": [
+          "The safety assurance process involves monitoring the day-to-day life cycle of system operations.",
+          "Data sources used for monitoring include audits, investigations, and employee reporting."
+        ]
+      },
+      "eval_count": 139,
+      "prompt_eval_count": 1794,
+      "json_valid": true,
+      "schema_valid": true
+    },
+    {
+      "question": "SMS kurması gereken kuruluşlar hangileridir?",
+      "english_query": "Which organizations are required to establish an SMS?",
+      "question_type": "aviation",
+      "evidence_status": "sufficient",
+      "answer": "{1. Havacılık kuruluşları, 14 CFR'ye göre çalışıyor ve SMS tasarımı, geliştirme ve uygulanması için bir SMS oluşturmak zorundadır.}",
+      "claims": [
+        {
+          "text": "{2. Part 5'e göre geçerli olan ve potansiyel hava taşıyıcı sertifikası sahipleri ve İzin Belgesi (LOA) sahipleri (part 91, § 91.147 ve 121 ve 135'ler) bir SMS oluşturmak zorundadır.}",
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        },
+        {
+          "text": "{3. Diğer havacılık kuruluşları, ancak 91, 125, 133, 137, 141, 142, 145 ve 147'ler gibi, bir SMS oluşturmak zorundadır.}",
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        }
+      ],
+      "general_answer": null,
+      "citations": [
+        {
+          "source_id": "S1",
+          "document_title": "Safety Management Systems for Aviation Service Providers",
+          "pdf_page": 5,
+          "printed_page": "1-1",
+          "chunk_id": "0af27786d88087ecd94ce4bc8b39bf30b5819e17e521a66151bd270247692519",
+          "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf"
+        },
+        {
+          "source_id": "S2",
+          "document_title": "Safety Management Systems for Aviation Service Providers",
+          "pdf_page": 5,
+          "printed_page": "1-1",
+          "chunk_id": "5847063d43a0d16196e99c6775f4a469929fbadc7bf9c2ebbc16752eb7d354e9",
+          "source_url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-92D_FAA_Web.pdf"
+        }
+      ],
+      "total_latency_ms": 29663.352124858648,
+      "generation_latency_ms": 15260.286916978657,
+      "translation_latency_ms": 11621.236084029078,
+      "translation_complete": true,
+      "english_answer": {
+        "answer": "Aviation organizations operating under 14 CFR who are designing, developing, and implementing an SMS are required to establish an SMS.",
+        "claims": [
+          "Existing and prospective Air Carrier Certificate holders and Letter of Authorization (LOA) holders to whom part 5 is applicable (part 91, § 91.147 and parts 121 and 135) are required to establish an SMS.",
+          "Other aviation organizations such as, but not limited to, parts 91, 125, 133, 137, 141, 142, 145, and 147 are required to establish an SMS."
+        ]
+      },
+      "eval_count": 185,
+      "prompt_eval_count": 1518,
+      "json_valid": true,
+      "schema_valid": true
+    }
+  ]
+}

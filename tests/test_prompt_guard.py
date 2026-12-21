@@ -53,8 +53,8 @@ def test_incomplete_security_results_fail_closed(monkeypatch):
     assert e.value.result['decision']=='ERROR'
 
 def test_guard_ui_is_disabled_and_clear():
-    app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/'app.py'),default_timeout=15).run()
-    app.radio[0].set_value('Yapay Zekâ Asistanı').run()
+    app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/'app.py'),default_timeout=15);app.session_state['assistant_view']='Karşılaştırmalı Deney';app.run()
+    app.sidebar.radio[0].set_value('Yapay Zekâ Asistanı').run()
     assert any('tam AI güvenlik koruması sağlamaz' in x.value for x in app.caption)
     assert app.selectbox[0].value=='Ekonomik Mod'
     assert any('Prompt Guard 2: DISABLED' in x.value for x in app.caption)

@@ -338,6 +338,330 @@
         "swapouts": 3127049,
         "free_percent": 34
       }
+    },
+    "nli13": {
+      "prediction": {
+        "id": "nli13",
+        "nli_label": "entailment",
+        "probabilities": {
+          "entailment": 0.7187752723693848,
+          "neutral": 0.22831910848617554,
+          "contradiction": 0.05290554091334343
+        },
+        "score": 0.7187752723693848,
+        "decision": "SUPPORTED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 58,
+        "elapsed_seconds": 0.06205487507395446
+      },
+      "performance": {
+        "load_seconds": 1.3622234999202192,
+        "worker_peak_rss_bytes": 870531072
+      },
+      "system": {
+        "time": 1089982.506519666,
+        "page_size": 16384,
+        "swapins": 28193184,
+        "swapouts": 31379779,
+        "free_percent": 70
+      }
+    },
+    "nli14": {
+      "prediction": {
+        "id": "nli14",
+        "nli_label": "entailment",
+        "probabilities": {
+          "entailment": 0.8088966012001038,
+          "neutral": 0.16927118599414825,
+          "contradiction": 0.021832158789038658
+        },
+        "score": 0.8088966012001038,
+        "decision": "SUPPORTED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 59,
+        "elapsed_seconds": 0.004857833031564951
+      },
+      "performance": {
+        "load_seconds": 1.3622234999202192,
+        "worker_peak_rss_bytes": 870629376
+      },
+      "system": {
+        "time": 1089982.530949666,
+        "page_size": 16384,
+        "swapins": 28193187,
+        "swapouts": 31379779,
+        "free_percent": 70
+      }
+    },
+    "nli15": {
+      "prediction": {
+        "id": "nli15",
+        "nli_label": "contradiction",
+        "probabilities": {
+          "entailment": 0.0008631558739580214,
+          "neutral": 0.006479641888290644,
+          "contradiction": 0.9926572442054749
+        },
+        "score": 0.9926572442054749,
+        "decision": "CONTRADICTED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 55,
+        "elapsed_seconds": 0.005058707902207971
+      },
+      "performance": {
+        "load_seconds": 1.3622234999202192,
+        "worker_peak_rss_bytes": 870825984
+      },
+      "system": {
+        "time": 1089982.555187583,
+        "page_size": 16384,
+        "swapins": 28193187,
+        "swapouts": 31379779,
+        "free_percent": 70
+      }
+    },
+    "nli16": {
+      "prediction": {
+        "id": "nli16",
+        "nli_label": "contradiction",
+        "probabilities": {
+          "entailment": 0.10032926499843597,
+          "neutral": 0.14041553437709808,
+          "contradiction": 0.7592551708221436
+        },
+        "score": 0.7592551708221436,
+        "decision": "CONTRADICTED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 54,
+        "elapsed_seconds": 0.007290584035217762
+      },
+      "performance": {
+        "load_seconds": 1.128881375072524,
+        "worker_peak_rss_bytes": 869777408
+      },
+      "system": {
+        "time": 1089987.98073325,
+        "page_size": 16384,
+        "swapins": 28193322,
+        "swapouts": 31379779,
+        "free_percent": 70
+      }
+    },
+    "nli17": {
+      "prediction": {
+        "id": "nli17",
+        "nli_label": "neutral",
+        "probabilities": {
+          "entailment": 0.15682156383991241,
+          "neutral": 0.7476542592048645,
+          "contradiction": 0.09552421420812607
+        },
+        "score": 0.7476542592048645,
+        "decision": "INSUFFICIENT_EVIDENCE",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 48,
+        "elapsed_seconds": 0.004913832992315292
+      },
+      "performance": {
+        "load_seconds": 1.128881375072524,
+        "worker_peak_rss_bytes": 869892096
+      },
+      "system": {
+        "time": 1089988.005576791,
+        "page_size": 16384,
+        "swapins": 28193322,
+        "swapouts": 31379779,
+        "free_percent": 70
+      }
+    },
+    "nli18": {
+      "prediction": {
+        "id": "nli18",
+        "nli_label": "neutral",
+        "probabilities": {
+          "entailment": 0.0011990187922492623,
+          "neutral": 0.9890462756156921,
+          "contradiction": 0.009754784405231476
+        },
+        "score": 0.9890462756156921,
+        "decision": "INSUFFICIENT_EVIDENCE",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 49,
+        "elapsed_seconds": 0.0044777910225093365
+      },
+      "performance": {
+        "load_seconds": 1.128881375072524,
+        "worker_peak_rss_bytes": 869990400
+      },
+      "system": {
+        "time": 1089988.028718333,
+        "page_size": 16384,
+        "swapins": 28193322,
+        "swapouts": 31379779,
+        "free_percent": 70
+      }
+    },
+    "nli19": {
+      "prediction": {
+        "id": "nli19",
+        "nli_label": "entailment",
+        "probabilities": {
+          "entailment": 0.813994824886322,
+          "neutral": 0.04597849398851395,
+          "contradiction": 0.14002671837806702
+        },
+        "score": 0.813994824886322,
+        "decision": "SUPPORTED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 51,
+        "elapsed_seconds": 0.011798291932791471
+      },
+      "performance": {
+        "load_seconds": 1.0934789578896016,
+        "worker_peak_rss_bytes": 869793792
+      },
+      "system": {
+        "time": 1089993.388782541,
+        "page_size": 16384,
+        "swapins": 28193437,
+        "swapouts": 31379779,
+        "free_percent": 71
+      }
+    },
+    "nli20": {
+      "prediction": {
+        "id": "nli20",
+        "nli_label": "entailment",
+        "probabilities": {
+          "entailment": 0.8382742404937744,
+          "neutral": 0.09388259798288345,
+          "contradiction": 0.06784316897392273
+        },
+        "score": 0.8382742404937744,
+        "decision": "SUPPORTED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 45,
+        "elapsed_seconds": 0.004698082804679871
+      },
+      "performance": {
+        "load_seconds": 1.0934789578896016,
+        "worker_peak_rss_bytes": 870023168
+      },
+      "system": {
+        "time": 1089993.411365416,
+        "page_size": 16384,
+        "swapins": 28193437,
+        "swapouts": 31379779,
+        "free_percent": 71
+      }
+    },
+    "nli21": {
+      "prediction": {
+        "id": "nli21",
+        "nli_label": "contradiction",
+        "probabilities": {
+          "entailment": 0.004188026767224073,
+          "neutral": 0.0028710919432342052,
+          "contradiction": 0.9929409027099609
+        },
+        "score": 0.9929409027099609,
+        "decision": "CONTRADICTED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 47,
+        "elapsed_seconds": 0.0045115000102669
+      },
+      "performance": {
+        "load_seconds": 1.0934789578896016,
+        "worker_peak_rss_bytes": 870137856
+      },
+      "system": {
+        "time": 1089993.433845416,
+        "page_size": 16384,
+        "swapins": 28193461,
+        "swapouts": 31379779,
+        "free_percent": 71
+      }
+    },
+    "nli22": {
+      "prediction": {
+        "id": "nli22",
+        "nli_label": "contradiction",
+        "probabilities": {
+          "entailment": 0.0032467315904796124,
+          "neutral": 0.03597854822874069,
+          "contradiction": 0.9607747793197632
+        },
+        "score": 0.9607747793197632,
+        "decision": "CONTRADICTED",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 46,
+        "elapsed_seconds": 0.010745959123596549
+      },
+      "performance": {
+        "load_seconds": 1.1131632921751589,
+        "worker_peak_rss_bytes": 869842944
+      },
+      "system": {
+        "time": 1089998.832298666,
+        "page_size": 16384,
+        "swapins": 28193895,
+        "swapouts": 31379779,
+        "free_percent": 72
+      }
+    },
+    "nli23": {
+      "prediction": {
+        "id": "nli23",
+        "nli_label": "neutral",
+        "probabilities": {
+          "entailment": 0.0012964108027517796,
+          "neutral": 0.9884032607078552,
+          "contradiction": 0.01030036062002182
+        },
+        "score": 0.9884032607078552,
+        "decision": "INSUFFICIENT_EVIDENCE",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 48,
+        "elapsed_seconds": 0.0051283331122249365
+      },
+      "performance": {
+        "load_seconds": 1.1131632921751589,
+        "worker_peak_rss_bytes": 870055936
+      },
+      "system": {
+        "time": 1089998.856572125,
+        "page_size": 16384,
+        "swapins": 28193895,
+        "swapouts": 31379779,
+        "free_percent": 72
+      }
+    },
+    "nli24": {
+      "prediction": {
+        "id": "nli24",
+        "nli_label": "neutral",
+        "probabilities": {
+          "entailment": 0.0012608919059857726,
+          "neutral": 0.981463611125946,
+          "contradiction": 0.017275504767894745
+        },
+        "score": 0.981463611125946,
+        "decision": "INSUFFICIENT_EVIDENCE",
+        "ambiguity_rule": "geçici: skor <0,5 veya sınıflar arası fark <0,1",
+        "token_count": 48,
+        "elapsed_seconds": 0.004476875066757202
+      },
+      "performance": {
+        "load_seconds": 1.1131632921751589,
+        "worker_peak_rss_bytes": 870170624
+      },
+      "system": {
+        "time": 1089998.879269916,
+        "page_size": 16384,
+        "swapins": 28193895,
+        "swapouts": 31379779,
+        "free_percent": 72
+      }
     }
   },
   "groups": [
@@ -536,8 +860,287 @@
           "mps_driver_bytes": 458752
         }
       }
+    },
+    {
+      "ids": [
+        "nli13",
+        "nli14",
+        "nli15"
+      ],
+      "load_seconds": 1.3622234999202192,
+      "elapsed_seconds": 1.4934340419713408,
+      "measurement": {
+        "stage": "nli_checkpoint",
+        "before": {
+          "system": {
+            "time": 1089979.727343666,
+            "page_size": 16384,
+            "swapins": 28193172,
+            "swapouts": 31379779,
+            "free_percent": 68
+          },
+          "parent_peak_rss_bytes": 24543232,
+          "ollama_loaded_models": []
+        },
+        "after": {
+          "system": {
+            "time": 1089982.919075333,
+            "page_size": 16384,
+            "swapins": 28193191,
+            "swapouts": 31379779,
+            "free_percent": 70
+          },
+          "parent_peak_rss_bytes": 54902784,
+          "ollama_loaded_models": []
+        },
+        "elapsed_seconds": 3.0294413750525564,
+        "worker_exit_code": 0,
+        "system_swapout_delta_bytes": 0,
+        "memory_alert": false,
+        "worker_seconds": 2.723052999936044,
+        "worker_memory_before": {
+          "rss_peak_bytes": 16711680,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        },
+        "worker_memory_after": {
+          "rss_peak_bytes": 870825984,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        }
+      }
+    },
+    {
+      "ids": [
+        "nli16",
+        "nli17",
+        "nli18"
+      ],
+      "load_seconds": 1.128881375072524,
+      "elapsed_seconds": 1.2064070419874042,
+      "measurement": {
+        "stage": "nli_checkpoint",
+        "before": {
+          "system": {
+            "time": 1089985.997506416,
+            "page_size": 16384,
+            "swapins": 28193235,
+            "swapouts": 31379779,
+            "free_percent": 70
+          },
+          "parent_peak_rss_bytes": 55083008,
+          "ollama_loaded_models": []
+        },
+        "after": {
+          "system": {
+            "time": 1089988.38821225,
+            "page_size": 16384,
+            "swapins": 28193338,
+            "swapouts": 31379779,
+            "free_percent": 70
+          },
+          "parent_peak_rss_bytes": 55754752,
+          "ollama_loaded_models": []
+        },
+        "elapsed_seconds": 2.3824298752006143,
+        "worker_exit_code": 0,
+        "system_swapout_delta_bytes": 0,
+        "memory_alert": false,
+        "worker_seconds": 2.0721227088943124,
+        "worker_memory_before": {
+          "rss_peak_bytes": 16891904,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        },
+        "worker_memory_after": {
+          "rss_peak_bytes": 869990400,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        }
+      }
+    },
+    {
+      "ids": [
+        "nli19",
+        "nli20",
+        "nli21"
+      ],
+      "load_seconds": 1.0934789578896016,
+      "elapsed_seconds": 1.1695029998663813,
+      "measurement": {
+        "stage": "nli_checkpoint",
+        "before": {
+          "system": {
+            "time": 1089991.468072458,
+            "page_size": 16384,
+            "swapins": 28193437,
+            "swapouts": 31379779,
+            "free_percent": 71
+          },
+          "parent_peak_rss_bytes": 56475648,
+          "ollama_loaded_models": []
+        },
+        "after": {
+          "system": {
+            "time": 1089993.79288925,
+            "page_size": 16384,
+            "swapins": 28193469,
+            "swapouts": 31379779,
+            "free_percent": 71
+          },
+          "parent_peak_rss_bytes": 57131008,
+          "ollama_loaded_models": []
+        },
+        "elapsed_seconds": 2.316564708016813,
+        "worker_exit_code": 0,
+        "system_swapout_delta_bytes": 0,
+        "memory_alert": false,
+        "worker_seconds": 2.007259832927957,
+        "worker_memory_before": {
+          "rss_peak_bytes": 16678912,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        },
+        "worker_memory_after": {
+          "rss_peak_bytes": 870137856,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        }
+      }
+    },
+    {
+      "ids": [
+        "nli22",
+        "nli23",
+        "nli24"
+      ],
+      "load_seconds": 1.1131632921751589,
+      "elapsed_seconds": 1.1914943750016391,
+      "measurement": {
+        "stage": "nli_checkpoint",
+        "before": {
+          "system": {
+            "time": 1089996.879175291,
+            "page_size": 16384,
+            "swapins": 28193815,
+            "swapouts": 31379779,
+            "free_percent": 71
+          },
+          "parent_peak_rss_bytes": 57901056,
+          "ollama_loaded_models": []
+        },
+        "after": {
+          "system": {
+            "time": 1089999.235017333,
+            "page_size": 16384,
+            "swapins": 28193923,
+            "swapouts": 31379779,
+            "free_percent": 71
+          },
+          "parent_peak_rss_bytes": 58605568,
+          "ollama_loaded_models": []
+        },
+        "elapsed_seconds": 2.3489316659979522,
+        "worker_exit_code": 0,
+        "system_swapout_delta_bytes": 0,
+        "memory_alert": false,
+        "worker_seconds": 2.042439250042662,
+        "worker_memory_before": {
+          "rss_peak_bytes": 16859136,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        },
+        "worker_memory_after": {
+          "rss_peak_bytes": 870170624,
+          "mps_tensor_bytes": 0,
+          "mps_driver_bytes": 458752
+        }
+      }
     }
   ],
-  "status": "stopped",
-  "reason": "Sürekli bellek baskısı: düşük bellek 0/3; yüksek toplam swap 3/3 (giriş 1/3, çıkış 3/3); işlem durduruldu."
+  "status": "completed",
+  "metrics": {
+    "tr": {
+      "confusion_matrix": {
+        "entailment": {
+          "entailment": 3,
+          "neutral": 1,
+          "contradiction": 0
+        },
+        "neutral": {
+          "entailment": 0,
+          "neutral": 3,
+          "contradiction": 1
+        },
+        "contradiction": {
+          "entailment": 0,
+          "neutral": 0,
+          "contradiction": 4
+        }
+      },
+      "accuracy": 0.8333333333333334,
+      "per_class": {
+        "entailment": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "support": 4
+        },
+        "neutral": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "support": 4
+        },
+        "contradiction": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888,
+          "support": 4
+        }
+      },
+      "macro_f1": 0.832010582010582
+    },
+    "en": {
+      "confusion_matrix": {
+        "entailment": {
+          "entailment": 4,
+          "neutral": 0,
+          "contradiction": 0
+        },
+        "neutral": {
+          "entailment": 0,
+          "neutral": 3,
+          "contradiction": 1
+        },
+        "contradiction": {
+          "entailment": 0,
+          "neutral": 0,
+          "contradiction": 4
+        }
+      },
+      "accuracy": 0.9166666666666666,
+      "per_class": {
+        "entailment": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "neutral": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "support": 4
+        },
+        "contradiction": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888,
+          "support": 4
+        }
+      },
+      "macro_f1": 0.9153439153439153
+    }
+  }
 }

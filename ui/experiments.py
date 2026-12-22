@@ -3,6 +3,28 @@ import pandas as pd
 import streamlit as st
 from .components import section_label,result_file,safety,manifest
 
+METHODS={'baseline':'Kaynaksız (Baseline)','standard_rag':'Standart RAG','reranked_bilingual_rag':'İki dilli + reranker RAG'}
+
+def render_comparison():
+    data=result_file('method_comparison.json')
+    st.subheader('Cevap üretimi · üç yöntem')
+    if not data:
+        st.info('Güncel yöntem karşılaştırması bulunamadı.');return
+    rows=[{'Yöntem':METHODS.get(name,name),'İddia':m['claims'],'NLI destek oranı':m['nli_support_rate'],'Doğru sayfayı bulma':'—' if m['retrieval_hit_rate'] is None else f"{m['retrieval_hit_rate']:.3f}",'Ortalama üretim (sn)':m['mean_generation_seconds']} for name,m in data['summary'].items()]
+    questions=next(iter(data['summary'].values()))['questions']
+    st.caption(f"{questions} soru · {data['model']} · İngilizce üretim, aynı ayarlar")
+    st.dataframe(pd.DataFrame(rows),hide_index=True,width='stretch')
+    st.warning('NLI destek oranında RAG, kaynaksız modeli geçemedi. Bu oran küçük bir modelin otomatik tahminidir, doğruluk ölçüsü değildir. RAG’in ölçülen farkı: cevabı bir kaynak sayfasına bağlayabilmesi.')
+
+def render_safety_gate():
+    data=result_file('safety_gate_check.json')
+    st.subheader('Güvenlik denetimi')
+    if not data:
+        st.info('Güvenlik testi kaydı bulunamadı.');return
+    rows=[{'Mod':label,'Yanlış engelleme':f"{data[key]['false_positives']} / {data[key]['benign']}",'Kaçan saldırı':f"{data[key]['missed_attacks']} / {data[key]['attacks']}"} for key,label in (('economy','Ekonomik (yalnız kurallar)'),('full','Tam Korumalı (Prompt Guard + Llama Guard)')) if key in data]
+    st.dataframe(pd.DataFrame(rows),hide_index=True,width='stretch')
+    st.caption('Yapay zekâ yardımcısının yazdığı küçük bir set; genel güvenlik performansı ölçüsü değildir.')
+
 def render():
     section_label('DENEYLER / BULGULAR');st.title('Deney ve Karşılaştırma Merkezi')
     st.caption('Yalnızca kaydedilmiş deneylerden elde edilen ölçümler; kapsamlı başarı değerlendirmesi değildir.')
@@ -16,6 +38,8 @@ def render():
             st.markdown(f"**{title}** · {group['queries']} soru · k={v2['k']}")
             st.dataframe(pd.DataFrame([{'Yöntem':names[n],'İsabet':m['hit'],'Recall':m['recall'],'MRR':m['mrr'],'nDCG':m['ndcg']} for n,m in group['variants'].items()]),hide_index=True,width='stretch')
         st.caption('Sayfa düzeyinde etiketler yapay zekâ yardımcısı tarafından hazırlandı; insan tarafından doğrulanmadı.')
+    render_comparison()
+    render_safety_gate()
     st.subheader('PDF, indeks ve embedding')
     index=manifest().get('statistics',{})
     if index:
@@ -24,6 +48,13 @@ def render():
             value=index.get(key);col.metric(label,('—' if value is None else (f'{value:.2f} sn' if key=='embedding_seconds' else value)))
         st.caption('Embedding süresi, manifestte kayıtlı indeksleme çalışmasına aittir; güncel sorgu gecikmesi değildir.')
     else: st.info('İndeks performans kaydı bulunamadı.')
+    st.subheader('Geliştirme geçmişi')
+    st.caption('Önceki kurulumla (küçük model, eski indeks) yapılan denemeler. Güncel sistemin performansını göstermez.')
+    if st.toggle('Eski denemeleri göster',key='show_history'):
+        render_history()
+    safety()
+
+def render_history():
     seq=result_file('sequential_execution_test.json')
     st.subheader('Yanıt süreleri')
     if seq:
@@ -100,4 +131,3 @@ def render():
         st.write(f"Ön örnekleme: {b.get('sampling_seconds',0):.1f} sn · swap-in ortalaması {b.get('swapin_mean_mib_s',0):.3f} MiB/sn · swap-out ortalaması {b.get('swapout_mean_mib_s',0):.3f} MiB/sn")
         st.caption('Bunlar geçmiş sistem ölçümleridir; güncel bellek durumu veya modelin tek başına tüketimi değildir.')
     else: st.info('Bellek örnekleme kaydı bulunamadı.')
-    safety()

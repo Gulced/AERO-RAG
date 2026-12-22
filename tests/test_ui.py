@@ -105,7 +105,11 @@ def test_compare_keeps_completed_result_and_no_auto_replay(monkeypatch):
 
 def test_experiments_and_missing(monkeypatch):
     app=app_on('Deney ve Karşılaştırma')
-    assert any('CPU / MPS' in x.value for x in app.subheader)
+    titles=[x.value for x in app.subheader]
+    assert 'Cevap üretimi · üç yöntem' in titles and 'Güvenlik denetimi' in titles
+    assert not any('CPU / MPS' in t for t in titles)
+    app.toggle(key='show_history').set_value(True).run()
+    assert not app.exception and any('CPU / MPS' in x.value for x in app.subheader)
     monkeypatch.setattr(experiments,'result_file',lambda _:None)
     app.run();assert not app.exception
     assert any('bulunamadı' in x.value for x in list(app.info)+list(app.warning))

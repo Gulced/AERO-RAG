@@ -92,9 +92,11 @@ Measured on an Apple M5 MacBook Air, 16 GB, with other applications open. **The 
 | Original index, cosine | 0.82 | 0.70 | 0.71 | 0.63 |
 | Original index, reranker | 0.82 | 0.70 | 0.73 | 0.67 |
 | Cleaned index, reranker | 0.82 | 0.70 | 0.71 | 0.66 |
-| **Cleaned index, bilingual search + reranker** | **1.00** | **0.92** | **0.96** | **0.90** |
+| Cleaned index, BM25 only | 0.82 | 0.70 | 0.73 | 0.67 |
+| Cleaned index, bilingual search + reranker | 1.00 | 0.92 | 0.96 | 0.90 |
+| **Current: bilingual search + BM25 + reranker** | **1.00** | **0.92** | **0.96** | **0.90** |
 
-The gain comes mainly from searching with the English query. Index cleaning alone (margin line numbers, table-of-contents and index pages) changed little. Reproduce with `python -m evaluation.evaluate_retrieval_v2`.
+The gain comes mainly from searching with the English query. Index cleaning alone (margin line numbers, table-of-contents and index pages) changed little. BM25 (`src/bm25.py`, keyword search over the English query) adds candidates before reranking. It did not change the 11 held-out results; on the 5 development questions it recovered one missing page (recall 0.57 to 0.67 in the same run), and it adds about 0.3 s of reranking time. The English query is written by the LLM and can differ between runs, so development scores are not exactly repeatable. The method comparison below was run before BM25 was added. Reproduce with `python -m evaluation.evaluate_retrieval_v2`.
 
 ### Method comparison
 
@@ -146,7 +148,7 @@ Economy mode should not be described as protection against prompt injection.
 | Path | Contents |
 |---|---|
 | `src/assistant.py` | Live pipeline |
-| `src/search.py`, `src/query.py` | Bilingual retrieval and reranking |
+| `src/search.py`, `src/query.py` | Bilingual vector search, BM25 and reranking |
 | `src/answer.py`, `src/translate.py` | Structured output and translation |
 | `src/safety.py`, `src/claim_check.py` | Safety gate and claim support check |
 | `src/sequential.py`, `src/rag.py` | Earlier experiment pipelines (Baseline / RAG / Reranked) |

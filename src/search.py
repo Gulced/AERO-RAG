@@ -1,5 +1,6 @@
-"""İki dilli aday toplama ve MiniLM yeniden sıralaması. Modeller bir kez yüklenir."""
+"""İki dilli vektör araması + BM25 aday toplama ve MiniLM yeniden sıralaması. Modeller bir kez yüklenir."""
 import time
+from .bm25 import BM25
 from .config import DB_DIR_V2, COLLECTION_V2
 from .vector_store import VectorStore
 
@@ -32,7 +33,7 @@ def diversify(ranked, limit, max_per_page=MAX_PER_PAGE):
 
 
 class HybridSearch:
-    def __init__(self, embedder=None, reranker=None, store=None):
+    def __init__(self, embedder=None, reranker=None, store=None, use_bm25=True):
         if store is None:
             if not (DB_DIR_V2 / 'index_manifest.json').exists():
                 raise RuntimeError('Temiz indeks yok. Önce "python -m src.ingest --clean" komutunu çalıştırın.')
@@ -46,6 +47,7 @@ class HybridSearch:
             reranker = BGEReranker(batch_size=8, device='cpu', local_files_only=True, memory_check=lambda: None)
         self.store, self.embedder, self.reranker = store, embedder, reranker
         self._ordered = None
+        self.bm25 = BM25(store.all_chunks()) if use_bm25 and hasattr(store, 'all_chunks') else None
 
     def _with_continuation(self, selected):
         """Listeler çoğu zaman parça sınırını aşar; en iyi parçanın devamını hemen arkasına ekler."""
@@ -68,6 +70,9 @@ class HybridSearch:
         start = time.perf_counter()
         queries = [question] + ([english_query] if english_query and english_query != question else [])
         candidates = merge_candidates(*(self.store.search(self.embedder.query(q), CANDIDATES_PER_QUERY) for q in queries))
+        if self.bm25:
+            # Belgeler İngilizce olduğundan kelime araması İngilizce sorguyla yapılır.
+            candidates = merge_candidates(candidates, self.bm25.search(english_query or question, CANDIDATES_PER_QUERY))
         retrieval_ms = (time.perf_counter() - start) * 1000
         start = time.perf_counter()
         ranked = self.reranker.rerank(english_query or question, candidates)

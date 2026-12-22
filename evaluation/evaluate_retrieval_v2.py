@@ -4,6 +4,7 @@ from pathlib import Path
 from src.config import ASSISTANT_MODEL, ROOT
 from src.llm import OllamaLLM
 from src.query import plan_query
+from src.bm25 import BM25
 from src.search import HybridSearch, merge_candidates, diversify
 from src.vector_store import VectorStore
 
@@ -29,6 +30,7 @@ def main():
     search = HybridSearch()
     v1 = VectorStore(create=False)
     llm = OllamaLLM(model=ASSISTANT_MODEL, keep_alive='2m')
+    keyword = BM25(search.store.all_chunks())
     rows = []
     for item in data['queries']:
         q = item['question']
@@ -36,12 +38,16 @@ def main():
         tr, en = search.embedder.query(q), search.embedder.query(english)
         old, new = v1.search(tr, 20), search.store.search(tr, 20)
         both = merge_candidates(new, search.store.search(en, 20))
+        words = keyword.search(english, 20)
+        with_bm25 = merge_candidates(both, words)
         variants = {
+            'v2_bm25_only': words,
             'v1_cosine': old,
             'v1_rerank': search.reranker.rerank(q, old),
             'v2_cosine': new,
             'v2_rerank': search.reranker.rerank(q, new),
             'v2_bilingual_rerank': diversify(search.reranker.rerank(english, both), K),
+            'v2_bilingual_bm25_rerank': diversify(search.reranker.rerank(english, with_bm25), K),
         }
         rows.append({**item, 'english_query': english, 'scores': {n: score(r, item['relevant']) for n, r in variants.items()}})
     llm.client.generate(model=ASSISTANT_MODEL, keep_alive=0)

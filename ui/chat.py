@@ -121,7 +121,7 @@ def render_details(item, index):
         if item.get('retrieval_candidates'):
             st.markdown('**Yeniden sıralama öncesi ilk adaylar**')
             st.dataframe([{'Belge': c['document_title'], 'PDF sayfası': c['pdf_page'],
-                           'Kosinüs': round(c.get('similarity') or 0, 3)} for c in item['retrieval_candidates']],
+                           'Kosinüs': f"{c['similarity']:.3f}" if isinstance(c.get('similarity'), float) else '— (BM25)'} for c in item['retrieval_candidates']],
                          hide_index=True)
         if item.get('security_results'):
             st.markdown('**Güvenlik kontrolleri**')

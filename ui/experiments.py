@@ -32,7 +32,7 @@ def render():
     v2=result_file('retrieval_eval_v2.json')
     if v2:
         st.subheader('Arama kalitesi · güncel yöntem')
-        names={'v1_cosine':'Eski indeks · yalnız kosinüs','v1_rerank':'Eski indeks · reranker','v2_cosine':'Temiz indeks · kosinüs','v2_rerank':'Temiz indeks · reranker','v2_bilingual_rerank':'Temiz indeks · iki dilli + reranker'}
+        names={'v1_cosine':'Eski indeks · yalnız kosinüs','v1_rerank':'Eski indeks · reranker','v2_cosine':'Temiz indeks · kosinüs','v2_rerank':'Temiz indeks · reranker','v2_bilingual_rerank':'Temiz indeks · iki dilli + reranker','v2_bm25_only':'Temiz indeks · yalnız BM25','v2_bilingual_bm25_rerank':'Güncel: iki dilli + BM25 + reranker'}
         for split,title in (('held_out','Ayrılmış sorular'),('development','Geliştirme soruları')):
             group=v2['summary'][split]
             st.markdown(f"**{title}** · {group['queries']} soru · k={v2['k']}")

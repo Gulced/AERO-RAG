@@ -5,6 +5,12 @@
     "development": {
       "queries": 5,
       "variants": {
+        "v2_bm25_only": {
+          "hit": 0.6,
+          "recall": 0.367,
+          "mrr": 0.6,
+          "ndcg": 0.416
+        },
         "v1_cosine": {
           "hit": 1.0,
           "recall": 0.567,
@@ -31,15 +37,27 @@
         },
         "v2_bilingual_rerank": {
           "hit": 1.0,
+          "recall": 0.567,
+          "mrr": 0.867,
+          "ndcg": 0.6
+        },
+        "v2_bilingual_bm25_rerank": {
+          "hit": 1.0,
           "recall": 0.667,
-          "mrr": 1.0,
-          "ndcg": 0.739
+          "mrr": 0.867,
+          "ndcg": 0.678
         }
       }
     },
     "held_out": {
       "queries": 11,
       "variants": {
+        "v2_bm25_only": {
+          "hit": 0.818,
+          "recall": 0.697,
+          "mrr": 0.727,
+          "ndcg": 0.674
+        },
         "v1_cosine": {
           "hit": 0.818,
           "recall": 0.697,
@@ -69,6 +87,12 @@
           "recall": 0.924,
           "mrr": 0.955,
           "ndcg": 0.895
+        },
+        "v2_bilingual_bm25_rerank": {
+          "hit": 1.0,
+          "recall": 0.924,
+          "mrr": 0.955,
+          "ndcg": 0.895
         }
       }
     }
@@ -89,6 +113,12 @@
       ],
       "english_query": "What is SMS in aviation?",
       "scores": {
+        "v2_bm25_only": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        },
         "v1_cosine": {
           "hit": 1,
           "recall": 1.0,
@@ -114,6 +144,12 @@
           "ndcg": 0.9197207891481876
         },
         "v2_bilingual_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "v2_bilingual_bm25_rerank": {
           "hit": 1,
           "recall": 1.0,
           "mrr": 1.0,
@@ -136,6 +172,12 @@
       ],
       "english_query": "What are the four main components of SMS?",
       "scores": {
+        "v2_bm25_only": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
         "v1_cosine": {
           "hit": 1,
           "recall": 0.5,
@@ -165,6 +207,12 @@
           "recall": 0.5,
           "mrr": 1.0,
           "ndcg": 0.6131471927654584
+        },
+        "v2_bilingual_bm25_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
         }
       }
     },
@@ -181,8 +229,14 @@
           "pdf_page": 19
         }
       ],
-      "english_query": "What is the difference between tehlike and risk in aviation safety?",
+      "english_query": "What is the difference between hazard and risk in aviation safety management?",
       "scores": {
+        "v2_bm25_only": {
+          "hit": 0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
         "v1_cosine": {
           "hit": 1,
           "recall": 0.5,
@@ -208,6 +262,12 @@
           "ndcg": 0.38685280723454163
         },
         "v2_bilingual_rerank": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        },
+        "v2_bilingual_bm25_rerank": {
           "hit": 1,
           "recall": 0.5,
           "mrr": 1.0,
@@ -228,8 +288,14 @@
           "pdf_page": 39
         }
       ],
-      "english_query": "What is risk mitigation?",
+      "english_query": "What is risk mitigation in the context of the Safety Management System (SMS) in FAA aviation safety manuals?",
       "scores": {
+        "v2_bm25_only": {
+          "hit": 0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
         "v1_cosine": {
           "hit": 1,
           "recall": 0.5,
@@ -256,9 +322,15 @@
         },
         "v2_bilingual_rerank": {
           "hit": 1,
-          "recall": 1.0,
-          "mrr": 1.0,
-          "ndcg": 1.0
+          "recall": 0.5,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.3065735963827292
+        },
+        "v2_bilingual_bm25_rerank": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.3065735963827292
         }
       }
     },
@@ -281,6 +353,12 @@
       ],
       "english_query": "What is the role of human factors in aviation safety?",
       "scores": {
+        "v2_bm25_only": {
+          "hit": 1,
+          "recall": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 0.46927872602275644
+        },
         "v1_cosine": {
           "hit": 1,
           "recall": 0.3333333333333333,
@@ -306,6 +384,12 @@
           "ndcg": 0.20210734650054757
         },
         "v2_bilingual_rerank": {
+          "hit": 1,
+          "recall": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 0.46927872602275644
+        },
+        "v2_bilingual_bm25_rerank": {
           "hit": 1,
           "recall": 0.3333333333333333,
           "mrr": 1.0,
@@ -328,6 +412,12 @@
       ],
       "english_query": "What areas are checked with the PAVE control list before flight?",
       "scores": {
+        "v2_bm25_only": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 0.5,
+          "ndcg": 0.38685280723454163
+        },
         "v1_cosine": {
           "hit": 1,
           "recall": 0.5,
@@ -357,6 +447,12 @@
           "recall": 0.5,
           "mrr": 1.0,
           "ndcg": 0.6131471927654584
+        },
+        "v2_bilingual_bm25_rerank": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
         }
       }
     },
@@ -375,6 +471,12 @@
       ],
       "english_query": "What is the purpose of the IMSAFE control list?",
       "scores": {
+        "v2_bm25_only": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 0.5,
+          "ndcg": 0.38685280723454163
+        },
         "v1_cosine": {
           "hit": 1,
           "recall": 1.0,
@@ -404,6 +506,12 @@
           "recall": 1.0,
           "mrr": 1.0,
           "ndcg": 1.0
+        },
+        "v2_bilingual_bm25_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
         }
       }
     },
@@ -422,6 +530,12 @@
       ],
       "english_query": "What are hazardous attitudes and their antidotes in pilots?",
       "scores": {
+        "v2_bm25_only": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
         "v1_cosine": {
           "hit": 1,
           "recall": 0.5,
@@ -447,6 +561,12 @@
           "ndcg": 0.3065735963827292
         },
         "v2_bilingual_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876
+        },
+        "v2_bilingual_bm25_rerank": {
           "hit": 1,
           "recall": 1.0,
           "mrr": 1.0,
@@ -473,6 +593,12 @@
       ],
       "english_query": "How is the risk assessment matrix used?",
       "scores": {
+        "v2_bm25_only": {
+          "hit": 1,
+          "recall": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 0.7653606369886217
+        },
         "v1_cosine": {
           "hit": 1,
           "recall": 0.6666666666666666,
@@ -502,6 +628,12 @@
           "recall": 0.6666666666666666,
           "mrr": 1.0,
           "ndcg": 0.7653606369886217
+        },
+        "v2_bilingual_bm25_rerank": {
+          "hit": 1,
+          "recall": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 0.7653606369886217
         }
       }
     },
@@ -514,8 +646,14 @@
           "pdf_page": 33
         }
       ],
-      "english_query": "What are the conditions that the accountable executive must meet?",
+      "english_query": "What are the conditions that an accountable executive must meet?",
       "scores": {
+        "v2_bm25_only": {
+          "hit": 0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
         "v1_cosine": {
           "hit": 0,
           "recall": 0.0,
@@ -545,6 +683,12 @@
           "recall": 1.0,
           "mrr": 0.5,
           "ndcg": 0.6309297535714575
+        },
+        "v2_bilingual_bm25_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575
         }
       }
     },
@@ -559,6 +703,12 @@
       ],
       "english_query": "What are the characteristics of a positive safety culture?",
       "scores": {
+        "v2_bm25_only": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
         "v1_cosine": {
           "hit": 1,
           "recall": 1.0,
@@ -584,6 +734,12 @@
           "ndcg": 1.0
         },
         "v2_bilingual_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "v2_bilingual_bm25_rerank": {
           "hit": 1,
           "recall": 1.0,
           "mrr": 1.0,
@@ -606,6 +762,12 @@
       ],
       "english_query": "What is the purpose of a confidential reporting system?",
       "scores": {
+        "v2_bm25_only": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.8772153153380493
+        },
         "v1_cosine": {
           "hit": 1,
           "recall": 1.0,
@@ -631,6 +793,12 @@
           "ndcg": 0.9197207891481876
         },
         "v2_bilingual_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876
+        },
+        "v2_bilingual_bm25_rerank": {
           "hit": 1,
           "recall": 1.0,
           "mrr": 1.0,
@@ -653,6 +821,12 @@
       ],
       "english_query": "What are the main causes of fatal accidents in general aviation?",
       "scores": {
+        "v2_bm25_only": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
         "v1_cosine": {
           "hit": 1,
           "recall": 1.0,
@@ -678,6 +852,12 @@
           "ndcg": 1.0
         },
         "v2_bilingual_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "v2_bilingual_bm25_rerank": {
           "hit": 1,
           "recall": 1.0,
           "mrr": 1.0,
@@ -696,6 +876,12 @@
       ],
       "english_query": "How does fatigue affect pilot performance?",
       "scores": {
+        "v2_bm25_only": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
         "v1_cosine": {
           "hit": 1,
           "recall": 1.0,
@@ -721,6 +907,12 @@
           "ndcg": 0.6309297535714575
         },
         "v2_bilingual_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "v2_bilingual_bm25_rerank": {
           "hit": 1,
           "recall": 1.0,
           "mrr": 1.0,
@@ -739,6 +931,12 @@
       ],
       "english_query": "How does the safety assurance process system monitor?",
       "scores": {
+        "v2_bm25_only": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
         "v1_cosine": {
           "hit": 0,
           "recall": 0.0,
@@ -764,6 +962,12 @@
           "ndcg": 0.0
         },
         "v2_bilingual_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "v2_bilingual_bm25_rerank": {
           "hit": 1,
           "recall": 1.0,
           "mrr": 1.0,
@@ -782,6 +986,12 @@
       ],
       "english_query": "Which organizations are required to establish an SMS?",
       "scores": {
+        "v2_bm25_only": {
+          "hit": 0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
         "v1_cosine": {
           "hit": 1,
           "recall": 1.0,
@@ -807,6 +1017,12 @@
           "ndcg": 1.0
         },
         "v2_bilingual_rerank": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "v2_bilingual_bm25_rerank": {
           "hit": 1,
           "recall": 1.0,
           "mrr": 1.0,

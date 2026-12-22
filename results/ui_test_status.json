@@ -1,6 +1,6 @@
 {
-  "summary": "128/128 pytest testi geçti (model yüklemeyen testler ve E5 entegrasyonu); canlı arayüz tarayıcıda 4 soru ve 1 injection denemesiyle sınandı",
-  "passed": 128,
+  "summary": "131/131 pytest testi geçti (model yüklemeyen testler ve E5 entegrasyonu); BM25 eklendikten sonra 3 soru gerçek modelle çalıştırıldı",
+  "passed": 131,
   "command": "python -m pytest -q",
   "measured_at": "2026-12-22",
   "scope": "Otomatik testler model üretimini kapsamaz; gerçek model cevapları results/assistant_*.json dosyalarındadır."

@@ -70,18 +70,19 @@ class HybridSearch:
             return selected
         return [top, {**following, 'is_continuation': True}, *selected[1:]]
 
-    def search(self, question, english_query=None, limit=4):
+    def search(self, question, english_query=None, limit=4, keyword=True, pool=RERANK_POOL, exclude=()):
+        """keyword: BM25 eklensin mi. pool: reranker'a giden aday sayısı (None: hepsi). exclude: seçilmeyecek parçalar."""
         start = time.perf_counter()
         queries = [question] + ([english_query] if english_query and english_query != question else [])
         lists = [self.store.search(self.embedder.query(q), CANDIDATES_PER_QUERY) for q in queries]
-        if self.bm25:
+        if self.bm25 and keyword:
             # Belgeler İngilizce olduğundan kelime araması İngilizce sorguyla yapılır.
             lists.append(self.bm25.search(english_query or question, CANDIDATES_PER_QUERY))
-        candidates = rrf(*lists)[:RERANK_POOL]
+        candidates = rrf(*lists)[:pool]
         retrieval_ms = (time.perf_counter() - start) * 1000
         start = time.perf_counter()
         ranked = self.reranker.rerank(english_query or question, candidates)
-        selected = diversify(ranked, limit)
+        selected = diversify([c for c in ranked if c['chunk_id'] not in exclude], limit)
         return {
             'candidates': candidates,
             'ranked': ranked,

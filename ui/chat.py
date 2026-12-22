@@ -1,5 +1,6 @@
 """Canlı asistan ekranı: kaynaklı Türkçe cevap, kanıt paneli ve aşama süreleri."""
 import streamlit as st
+from src.adaptive import LABELS as ROUTE_LABELS
 from src.config import ASSISTANT_MODEL, LLM_MODEL
 from .components import human_time
 from .examples import CATEGORIES
@@ -7,7 +8,7 @@ from .examples import CATEGORIES
 MODELS = {'Llama 3.1 8B · önerilen': ASSISTANT_MODEL, 'Llama 3.2 3B · hafif, daha zayıf Türkçe': LLM_MODEL}
 STAGES = {'security': 'Güvenlik kontrolü', 'planning': 'Soru İngilizce arama sorgusuna çevriliyor',
           'retrieval': 'FAA belgeleri aranıyor ve yeniden sıralanıyor', 'generation': 'Kaynaklardan cevap üretiliyor',
-          'translation': 'Cevap Türkçeye çevriliyor', 'general_answer': 'Belge dışı genel bilgi hazırlanıyor'}
+          'retry': 'Kaynak yetmedi, başka parçalarla yeniden aranıyor', 'translation': 'Cevap Türkçeye çevriliyor', 'general_answer': 'Belge dışı genel bilgi hazırlanıyor'}
 STATUS = {'sufficient': ('success', 'Kanıt durumu: yeterli (modelin kendi değerlendirmesi)'),
           'partial': ('warning', 'Kanıt durumu: kısmi — sorunun yalnız bir bölümü kaynaklarda bulundu'),
           'insufficient': ('warning', 'Kanıt durumu: yetersiz — belgelerden kaynaklı cevap verilemiyor')}
@@ -106,6 +107,9 @@ def render_details(item, index):
         c.metric('Çeviri', human_time(item.get('translation_latency_ms')))
         d.metric('Toplam', human_time(item.get('total_latency_ms')))
         st.caption(f"Model: {item.get('model')} · İngilizce arama sorgusu: {item.get('english_query', '—')}")
+        if item.get('route'):
+            st.caption('Adaptive RAG · ' + ROUTE_LABELS[item['route']]
+                       + (' · ilk aramada kaynak yetmediği için yeniden arandı' if item.get('retried') else ''))
         if item.get('english_answer'):
             st.markdown('**İngilizce taslak (çeviri öncesi)**')
             st.write(item['english_answer']['answer'])

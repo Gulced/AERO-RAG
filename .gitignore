@@ -32,6 +32,7 @@ secrets.*
 results/*
 !results/retrieval_eval_v2.json
 !results/fusion_comparison.json
+!results/adaptive_comparison.json
 !results/vector_search_comparison.json
 !results/assistant_development.json
 !results/assistant_held_out.json

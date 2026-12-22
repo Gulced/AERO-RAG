@@ -1,0 +1,141 @@
+{
+  "questions": 29,
+  "simple_route": 5,
+  "rows": [
+    {
+      "question": "Risk azaltma nedir?",
+      "simple": {
+        "pages": [
+          1,
+          7,
+          39,
+          18
+        ],
+        "ms": 516,
+        "score": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.3065735963827292
+        }
+      },
+      "hybrid": {
+        "pages": [
+          1,
+          7,
+          39,
+          18
+        ],
+        "ms": 739,
+        "score": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.3065735963827292
+        }
+      }
+    },
+    {
+      "question": "3P modeli nedir?",
+      "simple": {
+        "pages": [
+          57,
+          55,
+          56,
+          61
+        ],
+        "ms": 462,
+        "score": null
+      },
+      "hybrid": {
+        "pages": [
+          57,
+          55,
+          56,
+          61
+        ],
+        "ms": 690,
+        "score": null
+      }
+    },
+    {
+      "question": "Kişisel minimumlar nedir?",
+      "simple": {
+        "pages": [
+          13,
+          17,
+          17,
+          5
+        ],
+        "ms": 466,
+        "score": null
+      },
+      "hybrid": {
+        "pages": [
+          13,
+          17,
+          17,
+          5
+        ],
+        "ms": 686,
+        "score": null
+      }
+    },
+    {
+      "question": "Havacılıkta insan faktörleri ne demektir?",
+      "simple": {
+        "pages": [
+          74,
+          74,
+          12,
+          23
+        ],
+        "ms": 477,
+        "score": null
+      },
+      "hybrid": {
+        "pages": [
+          74,
+          74,
+          73,
+          10
+        ],
+        "ms": 688,
+        "score": null
+      }
+    },
+    {
+      "question": "Havacılık emniyetinde insan faktörlerinin rolü nedir?",
+      "simple": {
+        "pages": [
+          74,
+          12,
+          74,
+          119
+        ],
+        "ms": 445,
+        "score": {
+          "hit": 1,
+          "recall": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 0.46927872602275644
+        }
+      },
+      "hybrid": {
+        "pages": [
+          74,
+          12,
+          74,
+          73
+        ],
+        "ms": 684,
+        "score": {
+          "hit": 1,
+          "recall": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 0.46927872602275644
+        }
+      }
+    }
+  ]
+}

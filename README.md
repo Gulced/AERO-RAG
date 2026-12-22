@@ -100,6 +100,8 @@ The gain comes mainly from searching with the English query. Index cleaning alon
 
 **Fusion (`python -m evaluation.compare_fusion`).** The three candidate lists are combined with Reciprocal Rank Fusion and the best 30 go to the reranker. On the 11 held-out questions, 30 or 20 candidates scored the same as the full pool (recall 0.92) while reranking time fell from about 0.89 s to 0.68 s or 0.46 s; 10 candidates lost recall (0.83). 20 was not used: on one example question it dropped the page saying SMS is voluntary for some organisations, and the model reversed the answer. 30 was chosen after looking at the example questions, so it is not an independent result.
 
+**Adaptive RAG (`python -m evaluation.compare_adaptive`).** A rule in `src/adaptive.py` sends short definition questions (no abbreviation, no comparison) to semantic search plus reranker and everything else to Hybrid RAG (semantic + BM25, RRF, reranker). 5 of 29 questions took the short route; on the 2 labelled ones the scores were unchanged and search plus reranking was about 0.2 s faster. If the model reports insufficient evidence, the assistant searches once more without the chunks it already saw. In the two live trials that triggered this, the second search did not find enough evidence either.
+
 **FAISS (`python -m evaluation.compare_vector_search`).** On 444 chunks and 32 queries, FAISS exact search and ChromaDB returned the same top 20 every time (median 0.01 ms vs 0.27 ms, negligible next to a 20 to 45 s answer). FAISS also crashed with an OpenMP conflict when loaded in the same process as PyTorch on this Mac, so ChromaDB stays in the live assistant. Reproduce with `python -m evaluation.evaluate_retrieval_v2`.
 
 ### Method comparison

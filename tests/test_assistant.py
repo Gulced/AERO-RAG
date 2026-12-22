@@ -40,7 +40,7 @@ class FakeSearch:
         self.text = text
         self.calls = 0
 
-    def search(self, question, english_query=None, limit=4):
+    def search(self, question, english_query=None, limit=4, **options):
         self.calls += 1
         items = [chunk('a', self.text)]
         return {'candidates': items, 'selected': items, 'retrieval_ms': 1.0, 'reranking_ms': 1.0}
@@ -120,7 +120,7 @@ def test_current_events_are_refused_without_search_or_generation():
 
 
 def test_insufficient_evidence_has_no_citations_and_labels_general_answer():
-    llm = FakeLLM(plan(), draft('insufficient', ()), 'General.', {'translations': ['Genel bilgi.']})
+    llm = FakeLLM(plan(), draft('insufficient', ()), draft('insufficient', ()), 'General.', {'translations': ['Genel bilgi.']})
     result = Assistant(llm=llm, search=FakeSearch()).ask('Soru?')
     assert result['citations'] == [] and result['claims'] == []
     assert result['general_answer'] == 'Genel bilgi.'

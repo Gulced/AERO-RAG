@@ -1,37 +1,73 @@
-# AERO-RAG — Aviation Safety Assistant (local RAG)
+# AERO-RAG
 
-A university AI project: ask questions in **Turkish** about aviation safety and get an answer grounded in two official FAA documents, with PDF page references. Everything runs locally; no paid API is used.
+**A local LLM assistant that searches aviation safety documents and answers in Turkish, with page references.**
 
-> Academic prototype. Not for operational or flight-safety decisions.
+![Python](https://img.shields.io/badge/Python-3.13-blue) ![Llama](https://img.shields.io/badge/Llama-3.1%208B-7a5cff) ![Ollama](https://img.shields.io/badge/Ollama-local-black) ![ChromaDB](https://img.shields.io/badge/ChromaDB-vector%20store-orange) ![RAG](https://img.shields.io/badge/RAG-hybrid%20%2B%20adaptive-0F7C8C) ![Cost](https://img.shields.io/badge/paid%20APIs-none-brightgreen)
 
-## What it does
+> Academic prototype for a university AI course. Not for operational or flight-safety decisions.
 
-- Answers from **FAA AC 120-92D** (Safety Management Systems) and **FAA-H-8083-2A** (Risk Management Handbook).
-- Shows which retrieved passages the model cited, their physical PDF pages, and retrieval/reranker scores.
-- Says so when the documents do not cover a question. An optional general-knowledge paragraph is shown separately and labelled as unsourced.
-- Declines questions about current events instead of inventing an answer.
-- Optional checks: model-based input/output safety, and an NLI "does the cited passage support this claim?" button.
+**Kısaca (Türkçe):** AERO-RAG, iki resmî FAA belgesinde arama yapıp havacılık emniyeti sorularını Türkçe cevaplayan ve cevabın hangi PDF sayfasından geldiğini gösteren bir yapay zekâ asistanıdır. Her şey bilgisayarda çalışır, ücretli servis kullanılmaz.
 
-## Pipeline
+![An answer with page references](docs/screenshots/answer-risk-score.png)
 
+## Why
+
+A language model on its own answers from memory. It cannot show where a statement came from, and it can sound certain while being wrong. AERO-RAG first looks the question up in FAA publications and then asks the model to answer from those passages, so the reader can open the page and check.
+
+It is meant for students and pilot candidates studying a concept, safety teams looking for an SMS requirement in a long document, and instructors who want to show where an answer comes from. These are the intended uses; it has not been tested with real users.
+
+## How it works
+
+```mermaid
+flowchart TD
+    Q[Turkish question] --> S1[Safety check]
+    S1 --> R{Adaptive RAG: what kind of question?}
+    R -- out of scope --> D[Decline]
+    R -- short definition --> E[E5 semantic search in ChromaDB]
+    R -- everything else --> H[Hybrid: E5 + ChromaDB and BM25]
+    H --> F[Reciprocal Rank Fusion]
+    E --> C[MiniLM cross-encoder reranker]
+    F --> C
+    C --> L[Llama 3.1 8B: English draft as structured JSON]
+    L --> V[Schema and source-id validation]
+    V --> T[Translation to Turkish with page references]
 ```
-Turkish question
-  → safety scan
-  → LLM writes an English search query and classifies the question type
-  → E5 search with both queries in ChromaDB → MiniLM CrossEncoder rerank → top passages (+ continuation of the best one)
-  → LLM produces a grounded English draft as JSON (evidence_status, answer, claims, source_ids)
-  → validation (JSON / schema / source ids) → translation to Turkish → UI
-```
+
+- **Hybrid RAG.** Semantic search finds the same meaning in different words; BM25 catches abbreviations and exact terms. RRF merges the two rankings.
+- **Adaptive RAG.** Simple rules choose the path. If the model reports insufficient evidence, the assistant searches once more.
+- **Structured output.** The model fills `evidence_status`, `answer`, `claims` and `source_ids`; Pydantic validates them.
+- **Layered safety.** LlamaFirewall rules in every mode; Prompt Guard 2 and Llama Guard 3 in full-protection mode.
+
+No model was fine-tuned. All models are used as published.
 
 Answering in English first and translating afterwards was chosen because direct Turkish generation with the same 8B model dropped or distorted facts in side-by-side trials (for example, it omitted one of the four PAVE categories). A faster direct-Turkish mode remains available in the UI.
+
+## Screenshots
+
+| A sourced answer | Knowledge base |
+|---|---|
+| ![Sourced answer](docs/screenshots/answer-safety-assurance.png) | ![Two FAA documents](docs/screenshots/knowledge-base.png) |
+
+![Safety checks](docs/screenshots/safety-checks.png)
+
+## Documents
+
+- **FAA AC 120-92D**, Safety Management Systems for Aviation Service Providers
+- **FAA-H-8083-2A**, Risk Management Handbook
+
+228 PDF pages, 216 indexed, 444 chunks. The PDFs are not stored in this repository; a script downloads them and verifies their SHA-256.
+
+## Technology
 
 | Component | Model / tool |
 |---|---|
 | Answer model | Llama 3.1 8B Instruct Q4_K_M via Ollama (Llama 3.2 3B as a lighter option) |
+| PDF extraction | PyMuPDF |
 | Embeddings | `intfloat/multilingual-e5-small` |
 | Vector store | ChromaDB, cosine |
+| Keyword search and fusion | BM25 and Reciprocal Rank Fusion (in `src/`) |
 | Reranker | `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` |
-| Safety | LlamaFirewall rules; Prompt Guard 2 86M and Llama Guard 3 1B in full-protection mode |
+| Safety | LlamaFirewall rules; Prompt Guard 2 86M and Llama Guard 3 1B |
 | Claim support check | `MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli` (on demand) |
 | UI | Streamlit |
 
@@ -154,10 +190,15 @@ Economy mode should not be described as protection against prompt injection.
 | Path | Contents |
 |---|---|
 | `src/assistant.py` | Live pipeline |
-| `src/search.py`, `src/query.py` | Bilingual vector search, BM25, RRF and reranking |
+| `src/search.py`, `src/query.py` | Bilingual search and reranking |
+| `src/bm25.py`, `src/fusion.py`, `src/adaptive.py` | BM25, RRF and question routing |
 | `src/answer.py`, `src/translate.py` | Structured output and translation |
 | `src/safety.py`, `src/claim_check.py` | Safety gate and claim support check |
 | `src/sequential.py`, `src/rag.py` | Earlier experiment pipelines (Baseline / RAG / Reranked) |
 | `ui/` | Streamlit pages |
 | `evaluation/`, `results/` | Experiment scripts and recorded outputs |
 | `docs/` | Design notes and the experiment log |
+
+## Contributing, security and licence
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). No licence has been selected yet. The FAA documents belong to their publisher.

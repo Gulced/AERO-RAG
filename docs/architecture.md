@@ -2,7 +2,7 @@
 
 ## Canlı asistan (güncel)
 
-`src/assistant.py`: güvenlik kapısı → `query.py` (İngilizce sorgu ve soru türü) → `search.py` (v2 indeksinde iki dilli vektör araması + İngilizce sorguyla BM25 adayları, MiniLM rerank, en iyi parçanın devamı) → `answer.py` (İngilizce yapılandırılmış taslak ve doğrulama) → `translate.py` → arayüz. E5 ve reranker CPU'da bir kez yüklenir; LLM Ollama'da 15 dakika tutulur. Güncel olay ve konu dışı sorularda arama yapılmaz. `claim_check.py` isteğe bağlı NLI kontrolüdür.
+`src/assistant.py`: güvenlik kapısı → `query.py` (İngilizce sorgu ve soru türü) → `search.py` (v2 indeksinde iki dilli vektör araması + İngilizce sorguyla BM25 adayları, RRF ile birleştirilen en iyi 30 aday, MiniLM rerank, en iyi parçanın devamı) → `answer.py` (İngilizce yapılandırılmış taslak ve doğrulama) → `translate.py` → arayüz. E5 ve reranker CPU'da bir kez yüklenir; LLM Ollama'da 15 dakika tutulur. Güncel olay ve konu dışı sorularda arama yapılmaz. `claim_check.py` isteğe bağlı NLI kontrolüdür.
 
 Aşağıdaki bölümler, Deney görünümünde korunan önceki boru hatlarını anlatır.
 

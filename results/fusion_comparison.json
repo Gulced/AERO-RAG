@@ -1,0 +1,1042 @@
+{
+  "k": 4,
+  "label_status": "ai_labeled_not_human_verified",
+  "summary": {
+    "development": {
+      "queries": 5,
+      "variants": {
+        "merge_no_reranker": {
+          "hit": 0.8,
+          "recall": 0.567,
+          "mrr": 0.8,
+          "ndcg": 0.616,
+          "rerank_ms": 0,
+          "candidates": 43.2
+        },
+        "rrf_no_reranker": {
+          "hit": 1.0,
+          "recall": 0.567,
+          "mrr": 0.617,
+          "ndcg": 0.461,
+          "rerank_ms": 0,
+          "candidates": 43.2
+        },
+        "merge_all_reranker": {
+          "hit": 1.0,
+          "recall": 0.667,
+          "mrr": 0.867,
+          "ndcg": 0.678,
+          "rerank_ms": 1009,
+          "candidates": 43.2
+        },
+        "rrf_top30_reranker": {
+          "hit": 1.0,
+          "recall": 0.667,
+          "mrr": 0.867,
+          "ndcg": 0.678,
+          "rerank_ms": 678,
+          "candidates": 30.0
+        },
+        "rrf_top20_reranker": {
+          "hit": 1.0,
+          "recall": 0.667,
+          "mrr": 0.867,
+          "ndcg": 0.678,
+          "rerank_ms": 456,
+          "candidates": 20.0
+        },
+        "rrf_top10_reranker": {
+          "hit": 1.0,
+          "recall": 0.567,
+          "mrr": 0.867,
+          "ndcg": 0.6,
+          "rerank_ms": 230,
+          "candidates": 10.0
+        }
+      }
+    },
+    "held_out": {
+      "queries": 11,
+      "variants": {
+        "merge_no_reranker": {
+          "hit": 0.818,
+          "recall": 0.742,
+          "mrr": 0.727,
+          "ndcg": 0.676,
+          "rerank_ms": 0,
+          "candidates": 38.8
+        },
+        "rrf_no_reranker": {
+          "hit": 0.909,
+          "recall": 0.788,
+          "mrr": 0.841,
+          "ndcg": 0.747,
+          "rerank_ms": 0,
+          "candidates": 38.8
+        },
+        "merge_all_reranker": {
+          "hit": 1.0,
+          "recall": 0.924,
+          "mrr": 0.955,
+          "ndcg": 0.895,
+          "rerank_ms": 885,
+          "candidates": 38.8
+        },
+        "rrf_top30_reranker": {
+          "hit": 1.0,
+          "recall": 0.924,
+          "mrr": 0.955,
+          "ndcg": 0.895,
+          "rerank_ms": 680,
+          "candidates": 30.0
+        },
+        "rrf_top20_reranker": {
+          "hit": 1.0,
+          "recall": 0.924,
+          "mrr": 0.955,
+          "ndcg": 0.895,
+          "rerank_ms": 461,
+          "candidates": 20.0
+        },
+        "rrf_top10_reranker": {
+          "hit": 0.909,
+          "recall": 0.833,
+          "mrr": 0.909,
+          "ndcg": 0.838,
+          "rerank_ms": 228,
+          "candidates": 10.0
+        }
+      }
+    }
+  },
+  "queries": [
+    {
+      "split": "development",
+      "question": "SMS nedir?",
+      "scores": {
+        "merge_no_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_no_reranker": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        },
+        "merge_all_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_top30_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_top20_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_top10_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      "rerank_ms": {
+        "merge_no_reranker": 0.0,
+        "rrf_no_reranker": 0.0,
+        "merge_all_reranker": 859.262082958594,
+        "rrf_top30_reranker": 662.6837500371039,
+        "rrf_top20_reranker": 443.24262510053813,
+        "rrf_top10_reranker": 220.41229205206037
+      },
+      "pool": {
+        "merge_no_reranker": 37,
+        "rrf_no_reranker": 37,
+        "merge_all_reranker": 37,
+        "rrf_top30_reranker": 30,
+        "rrf_top20_reranker": 20,
+        "rrf_top10_reranker": 10
+      }
+    },
+    {
+      "split": "development",
+      "question": "SMS'in dört temel bileşeni nelerdir?",
+      "scores": {
+        "merge_no_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_no_reranker": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 0.5,
+          "ndcg": 0.38685280723454163
+        },
+        "merge_all_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_top30_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_top20_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_top10_reranker": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        }
+      },
+      "rerank_ms": {
+        "merge_no_reranker": 0.0,
+        "rrf_no_reranker": 0.0,
+        "merge_all_reranker": 887.8000830300152,
+        "rrf_top30_reranker": 671.9669590238482,
+        "rrf_top20_reranker": 456.490958109498,
+        "rrf_top10_reranker": 228.03929215297103
+      },
+      "pool": {
+        "merge_no_reranker": 39,
+        "rrf_no_reranker": 39,
+        "merge_all_reranker": 39,
+        "rrf_top30_reranker": 30,
+        "rrf_top20_reranker": 20,
+        "rrf_top10_reranker": 10
+      }
+    },
+    {
+      "split": "development",
+      "question": "Tehlike ve risk arasındaki fark nedir?",
+      "scores": {
+        "merge_no_reranker": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        },
+        "rrf_no_reranker": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 0.25,
+          "ndcg": 0.2640681225725909
+        },
+        "merge_all_reranker": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        },
+        "rrf_top30_reranker": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        },
+        "rrf_top20_reranker": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        },
+        "rrf_top10_reranker": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        }
+      },
+      "rerank_ms": {
+        "merge_no_reranker": 0.0,
+        "rrf_no_reranker": 0.0,
+        "merge_all_reranker": 1120.9384999237955,
+        "rrf_top30_reranker": 673.0014998465776,
+        "rrf_top20_reranker": 451.10425003804266,
+        "rrf_top10_reranker": 237.1320000384003
+      },
+      "pool": {
+        "merge_no_reranker": 48,
+        "rrf_no_reranker": 48,
+        "merge_all_reranker": 48,
+        "rrf_top30_reranker": 30,
+        "rrf_top20_reranker": 20,
+        "rrf_top10_reranker": 10
+      }
+    },
+    {
+      "split": "development",
+      "question": "Risk azaltma nedir?",
+      "scores": {
+        "merge_no_reranker": {
+          "hit": 0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        "rrf_no_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.5706417189553201
+        },
+        "merge_all_reranker": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.3065735963827292
+        },
+        "rrf_top30_reranker": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.3065735963827292
+        },
+        "rrf_top20_reranker": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.3065735963827292
+        },
+        "rrf_top10_reranker": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.3065735963827292
+        }
+      },
+      "rerank_ms": {
+        "merge_no_reranker": 0.0,
+        "rrf_no_reranker": 0.0,
+        "merge_all_reranker": 1287.5709591899067,
+        "rrf_top30_reranker": 709.1092499904335,
+        "rrf_top20_reranker": 475.33700009807944,
+        "rrf_top10_reranker": 239.75766589865088
+      },
+      "pool": {
+        "merge_no_reranker": 53,
+        "rrf_no_reranker": 53,
+        "merge_all_reranker": 53,
+        "rrf_top30_reranker": 30,
+        "rrf_top20_reranker": 20,
+        "rrf_top10_reranker": 10
+      }
+    },
+    {
+      "split": "development",
+      "question": "Havacılık emniyetinde insan faktörlerinin rolü nedir?",
+      "scores": {
+        "merge_no_reranker": {
+          "hit": 1,
+          "recall": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 0.46927872602275644
+        },
+        "rrf_no_reranker": {
+          "hit": 1,
+          "recall": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 0.46927872602275644
+        },
+        "merge_all_reranker": {
+          "hit": 1,
+          "recall": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 0.46927872602275644
+        },
+        "rrf_top30_reranker": {
+          "hit": 1,
+          "recall": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 0.46927872602275644
+        },
+        "rrf_top20_reranker": {
+          "hit": 1,
+          "recall": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 0.46927872602275644
+        },
+        "rrf_top10_reranker": {
+          "hit": 1,
+          "recall": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 0.46927872602275644
+        }
+      },
+      "rerank_ms": {
+        "merge_no_reranker": 0.0,
+        "rrf_no_reranker": 0.0,
+        "merge_all_reranker": 890.5437500216067,
+        "rrf_top30_reranker": 675.0462909694761,
+        "rrf_top20_reranker": 452.834083000198,
+        "rrf_top10_reranker": 222.68708306364715
+      },
+      "pool": {
+        "merge_no_reranker": 39,
+        "rrf_no_reranker": 39,
+        "merge_all_reranker": 39,
+        "rrf_top30_reranker": 30,
+        "rrf_top20_reranker": 20,
+        "rrf_top10_reranker": 10
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "Uçuş öncesinde PAVE kontrol listesiyle hangi alanlar incelenir?",
+      "scores": {
+        "merge_no_reranker": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        },
+        "rrf_no_reranker": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        },
+        "merge_all_reranker": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        },
+        "rrf_top30_reranker": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        },
+        "rrf_top20_reranker": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        },
+        "rrf_top10_reranker": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        }
+      },
+      "rerank_ms": {
+        "merge_no_reranker": 0.0,
+        "rrf_no_reranker": 0.0,
+        "merge_all_reranker": 769.581584027037,
+        "rrf_top30_reranker": 671.4165420271456,
+        "rrf_top20_reranker": 450.9739170316607,
+        "rrf_top10_reranker": 218.0244168266654
+      },
+      "pool": {
+        "merge_no_reranker": 33,
+        "rrf_no_reranker": 33,
+        "merge_all_reranker": 33,
+        "rrf_top30_reranker": 30,
+        "rrf_top20_reranker": 20,
+        "rrf_top10_reranker": 10
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "IMSAFE kontrol listesi ne için kullanılır?",
+      "scores": {
+        "merge_no_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876
+        },
+        "rrf_no_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876
+        },
+        "merge_all_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_top30_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_top20_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_top10_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      "rerank_ms": {
+        "merge_no_reranker": 0.0,
+        "rrf_no_reranker": 0.0,
+        "merge_all_reranker": 938.1492079701275,
+        "rrf_top30_reranker": 681.6270831041038,
+        "rrf_top20_reranker": 446.43791718408465,
+        "rrf_top10_reranker": 225.4752500448376
+      },
+      "pool": {
+        "merge_no_reranker": 41,
+        "rrf_no_reranker": 41,
+        "merge_all_reranker": 41,
+        "rrf_top30_reranker": 30,
+        "rrf_top20_reranker": 20,
+        "rrf_top10_reranker": 10
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "Pilotlardaki tehlikeli tutumlar ve bunların panzehirleri nelerdir?",
+      "scores": {
+        "merge_no_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_no_reranker": {
+          "hit": 1,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584
+        },
+        "merge_all_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876
+        },
+        "rrf_top30_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876
+        },
+        "rrf_top20_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876
+        },
+        "rrf_top10_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876
+        }
+      },
+      "rerank_ms": {
+        "merge_no_reranker": 0.0,
+        "rrf_no_reranker": 0.0,
+        "merge_all_reranker": 934.9676668643951,
+        "rrf_top30_reranker": 682.9894168768078,
+        "rrf_top20_reranker": 451.0292918421328,
+        "rrf_top10_reranker": 229.22983299940825
+      },
+      "pool": {
+        "merge_no_reranker": 40,
+        "rrf_no_reranker": 40,
+        "merge_all_reranker": 40,
+        "rrf_top30_reranker": 30,
+        "rrf_top20_reranker": 20,
+        "rrf_top10_reranker": 10
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "Risk değerlendirme matrisi nasıl kullanılır?",
+      "scores": {
+        "merge_no_reranker": {
+          "hit": 1,
+          "recall": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 0.7653606369886217
+        },
+        "rrf_no_reranker": {
+          "hit": 1,
+          "recall": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 0.7653606369886217
+        },
+        "merge_all_reranker": {
+          "hit": 1,
+          "recall": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 0.7653606369886217
+        },
+        "rrf_top30_reranker": {
+          "hit": 1,
+          "recall": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 0.7653606369886217
+        },
+        "rrf_top20_reranker": {
+          "hit": 1,
+          "recall": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 0.7653606369886217
+        },
+        "rrf_top10_reranker": {
+          "hit": 1,
+          "recall": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 0.7653606369886217
+        }
+      },
+      "rerank_ms": {
+        "merge_no_reranker": 0.0,
+        "rrf_no_reranker": 0.0,
+        "merge_all_reranker": 717.7252499386668,
+        "rrf_top30_reranker": 669.7162501513958,
+        "rrf_top20_reranker": 447.9179170448333,
+        "rrf_top10_reranker": 229.54608290456235
+      },
+      "pool": {
+        "merge_no_reranker": 32,
+        "rrf_no_reranker": 32,
+        "merge_all_reranker": 32,
+        "rrf_top30_reranker": 30,
+        "rrf_top20_reranker": 20,
+        "rrf_top10_reranker": 10
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "Sorumlu yönetici hangi şartları sağlamalıdır?",
+      "scores": {
+        "merge_no_reranker": {
+          "hit": 0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        "rrf_no_reranker": {
+          "hit": 0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        "merge_all_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575
+        },
+        "rrf_top30_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575
+        },
+        "rrf_top20_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575
+        },
+        "rrf_top10_reranker": {
+          "hit": 0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        }
+      },
+      "rerank_ms": {
+        "merge_no_reranker": 0.0,
+        "rrf_no_reranker": 0.0,
+        "merge_all_reranker": 995.62883307226,
+        "rrf_top30_reranker": 679.2886250186712,
+        "rrf_top20_reranker": 452.56116590462625,
+        "rrf_top10_reranker": 226.89429088495672
+      },
+      "pool": {
+        "merge_no_reranker": 43,
+        "rrf_no_reranker": 43,
+        "merge_all_reranker": 43,
+        "rrf_top30_reranker": 30,
+        "rrf_top20_reranker": 20,
+        "rrf_top10_reranker": 10
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "Olumlu bir emniyet kültürü hangi özellikleri taşır?",
+      "scores": {
+        "merge_no_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_no_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "merge_all_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_top30_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_top20_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_top10_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      "rerank_ms": {
+        "merge_no_reranker": 0.0,
+        "rrf_no_reranker": 0.0,
+        "merge_all_reranker": 887.1277079451829,
+        "rrf_top30_reranker": 671.8395829666406,
+        "rrf_top20_reranker": 450.8400000631809,
+        "rrf_top10_reranker": 217.47054206207395
+      },
+      "pool": {
+        "merge_no_reranker": 39,
+        "rrf_no_reranker": 39,
+        "merge_all_reranker": 39,
+        "rrf_top30_reranker": 30,
+        "rrf_top20_reranker": 20,
+        "rrf_top10_reranker": 10
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "Gizli çalışan raporlama sistemi ne işe yarar?",
+      "scores": {
+        "merge_no_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.8772153153380493
+        },
+        "rrf_no_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.8772153153380493
+        },
+        "merge_all_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876
+        },
+        "rrf_top30_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876
+        },
+        "rrf_top20_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876
+        },
+        "rrf_top10_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876
+        }
+      },
+      "rerank_ms": {
+        "merge_no_reranker": 0.0,
+        "rrf_no_reranker": 0.0,
+        "merge_all_reranker": 787.9290420096368,
+        "rrf_top30_reranker": 674.4949158746749,
+        "rrf_top20_reranker": 449.7008330654353,
+        "rrf_top10_reranker": 224.26049993373454
+      },
+      "pool": {
+        "merge_no_reranker": 35,
+        "rrf_no_reranker": 35,
+        "merge_all_reranker": 35,
+        "rrf_top30_reranker": 30,
+        "rrf_top20_reranker": 20,
+        "rrf_top10_reranker": 10
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "Genel havacılıkta ölümlü kazaların başlıca nedenleri nelerdir?",
+      "scores": {
+        "merge_no_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_no_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "merge_all_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_top30_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_top20_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_top10_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      "rerank_ms": {
+        "merge_no_reranker": 0.0,
+        "rrf_no_reranker": 0.0,
+        "merge_all_reranker": 819.8751248419285,
+        "rrf_top30_reranker": 667.9831249639392,
+        "rrf_top20_reranker": 442.8559171501547,
+        "rrf_top10_reranker": 224.30216590873897
+      },
+      "pool": {
+        "merge_no_reranker": 36,
+        "rrf_no_reranker": 36,
+        "merge_all_reranker": 36,
+        "rrf_top30_reranker": 30,
+        "rrf_top20_reranker": 20,
+        "rrf_top10_reranker": 10
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "Yorgunluk pilotun performansını nasıl etkiler?",
+      "scores": {
+        "merge_no_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575
+        },
+        "rrf_no_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "merge_all_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_top30_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_top20_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_top10_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      "rerank_ms": {
+        "merge_no_reranker": 0.0,
+        "rrf_no_reranker": 0.0,
+        "merge_all_reranker": 868.6834590043873,
+        "rrf_top30_reranker": 655.5384590756148,
+        "rrf_top20_reranker": 436.3724999129772,
+        "rrf_top10_reranker": 222.61437494307756
+      },
+      "pool": {
+        "merge_no_reranker": 39,
+        "rrf_no_reranker": 39,
+        "merge_all_reranker": 39,
+        "rrf_top30_reranker": 30,
+        "rrf_top20_reranker": 20,
+        "rrf_top10_reranker": 10
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "Emniyet güvencesi süreçleri sistemi nasıl izler?",
+      "scores": {
+        "merge_no_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575
+        },
+        "rrf_no_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "merge_all_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_top30_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_top20_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_top10_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      "rerank_ms": {
+        "merge_no_reranker": 0.0,
+        "rrf_no_reranker": 0.0,
+        "merge_all_reranker": 1034.1170830652118,
+        "rrf_top30_reranker": 686.8567080236971,
+        "rrf_top20_reranker": 491.30387511104345,
+        "rrf_top10_reranker": 241.501749958843
+      },
+      "pool": {
+        "merge_no_reranker": 46,
+        "rrf_no_reranker": 46,
+        "merge_all_reranker": 46,
+        "rrf_top30_reranker": 30,
+        "rrf_top20_reranker": 20,
+        "rrf_top10_reranker": 10
+      }
+    },
+    {
+      "split": "held_out",
+      "question": "SMS kurması gereken kuruluşlar hangileridir?",
+      "scores": {
+        "merge_no_reranker": {
+          "hit": 0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        "rrf_no_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 0.25,
+          "ndcg": 0.43067655807339306
+        },
+        "merge_all_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_top30_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_top20_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf_top10_reranker": {
+          "hit": 1,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      "rerank_ms": {
+        "merge_no_reranker": 0.0,
+        "rrf_no_reranker": 0.0,
+        "merge_all_reranker": 979.2135001625866,
+        "rrf_top30_reranker": 735.746042104438,
+        "rrf_top20_reranker": 547.1496670506895,
+        "rrf_top10_reranker": 248.32129199057817
+      },
+      "pool": {
+        "merge_no_reranker": 43,
+        "rrf_no_reranker": 43,
+        "merge_all_reranker": 43,
+        "rrf_top30_reranker": 30,
+        "rrf_top20_reranker": 20,
+        "rrf_top10_reranker": 10
+      }
+    }
+  ]
+}

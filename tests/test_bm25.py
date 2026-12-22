@@ -50,3 +50,14 @@ def ids(use_bm25):
 def test_bm25_adds_keyword_matches_to_the_candidate_pool():
     assert ids(False) == ['b']
     assert ids(True) == ['b', 'a']
+
+
+def test_only_the_best_fused_candidates_reach_the_reranker():
+    many = [chunk(str(i), 'pilot', i) for i in range(40)]
+
+    class Wide(Store):
+        def search(self, vector, k):
+            return [{**c, 'similarity': 0.5} for c in many]
+
+    search = HybridSearch(embedder=Embedder(), reranker=Reranker(), store=Wide(), use_bm25=False)
+    assert len(search.search('soru', 'question')['candidates']) == 30

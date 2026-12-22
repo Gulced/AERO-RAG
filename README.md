@@ -94,9 +94,13 @@ Measured on an Apple M5 MacBook Air, 16 GB, with other applications open. **The 
 | Cleaned index, reranker | 0.82 | 0.70 | 0.71 | 0.66 |
 | Cleaned index, BM25 only | 0.82 | 0.70 | 0.73 | 0.67 |
 | Cleaned index, bilingual search + reranker | 1.00 | 0.92 | 0.96 | 0.90 |
-| **Current: bilingual search + BM25 + reranker** | **1.00** | **0.92** | **0.96** | **0.90** |
+| **Current: bilingual search + BM25 + RRF + reranker** | **1.00** | **0.92** | **0.96** | **0.90** |
 
-The gain comes mainly from searching with the English query. Index cleaning alone (margin line numbers, table-of-contents and index pages) changed little. BM25 (`src/bm25.py`, keyword search over the English query) adds candidates before reranking. It did not change the 11 held-out results; on the 5 development questions it recovered one missing page (recall 0.57 to 0.67 in the same run), and it adds about 0.3 s of reranking time. The English query is written by the LLM and can differ between runs, so development scores are not exactly repeatable. The method comparison below was run before BM25 was added. Reproduce with `python -m evaluation.evaluate_retrieval_v2`.
+The gain comes mainly from searching with the English query. Index cleaning alone (margin line numbers, table-of-contents and index pages) changed little. BM25 (`src/bm25.py`, keyword search over the English query) adds candidates before reranking. It did not change the 11 held-out results; on the 5 development questions it recovered one missing page (recall 0.57 to 0.67 in the same run), and it adds about 0.3 s of reranking time. The English query is written by the LLM and can differ between runs, so development scores are not exactly repeatable. The method comparison below was run before BM25 and RRF were added.
+
+**Fusion (`python -m evaluation.compare_fusion`).** The three candidate lists are combined with Reciprocal Rank Fusion and the best 30 go to the reranker. On the 11 held-out questions, 30 or 20 candidates scored the same as the full pool (recall 0.92) while reranking time fell from about 0.89 s to 0.68 s or 0.46 s; 10 candidates lost recall (0.83). 20 was not used: on one example question it dropped the page saying SMS is voluntary for some organisations, and the model reversed the answer. 30 was chosen after looking at the example questions, so it is not an independent result.
+
+**FAISS (`python -m evaluation.compare_vector_search`).** On 444 chunks and 32 queries, FAISS exact search and ChromaDB returned the same top 20 every time (median 0.01 ms vs 0.27 ms, negligible next to a 20 to 45 s answer). FAISS also crashed with an OpenMP conflict when loaded in the same process as PyTorch on this Mac, so ChromaDB stays in the live assistant. Reproduce with `python -m evaluation.evaluate_retrieval_v2`.
 
 ### Method comparison
 
@@ -148,7 +152,7 @@ Economy mode should not be described as protection against prompt injection.
 | Path | Contents |
 |---|---|
 | `src/assistant.py` | Live pipeline |
-| `src/search.py`, `src/query.py` | Bilingual vector search, BM25 and reranking |
+| `src/search.py`, `src/query.py` | Bilingual vector search, BM25, RRF and reranking |
 | `src/answer.py`, `src/translate.py` | Structured output and translation |
 | `src/safety.py`, `src/claim_check.py` | Safety gate and claim support check |
 | `src/sequential.py`, `src/rag.py` | Earlier experiment pipelines (Baseline / RAG / Reranked) |

@@ -1,10 +1,14 @@
-"""İki dilli vektör araması + BM25 aday toplama ve MiniLM yeniden sıralaması. Modeller bir kez yüklenir."""
+"""İki dilli vektör araması + BM25, RRF ile birleştirme ve MiniLM yeniden sıralaması. Modeller bir kez yüklenir."""
 import time
 from .bm25 import BM25
 from .config import DB_DIR_V2, COLLECTION_V2
+from .fusion import rrf
 from .vector_store import VectorStore
 
 CANDIDATES_PER_QUERY = 20
+# 20 aday etiketli sette yeterliydi, ancak bir örnek soruda "gönüllü SMS" sayfasını eledi ve cevap tersine döndü.
+# 30 adayda o sayfa korunuyor (results/fusion_comparison.json).
+RERANK_POOL = 30
 # Aynı sayfanın örtüşen parçaları bağlamın tamamını kaplamasın.
 MAX_PER_PAGE = 2
 
@@ -69,10 +73,11 @@ class HybridSearch:
     def search(self, question, english_query=None, limit=4):
         start = time.perf_counter()
         queries = [question] + ([english_query] if english_query and english_query != question else [])
-        candidates = merge_candidates(*(self.store.search(self.embedder.query(q), CANDIDATES_PER_QUERY) for q in queries))
+        lists = [self.store.search(self.embedder.query(q), CANDIDATES_PER_QUERY) for q in queries]
         if self.bm25:
             # Belgeler İngilizce olduğundan kelime araması İngilizce sorguyla yapılır.
-            candidates = merge_candidates(candidates, self.bm25.search(english_query or question, CANDIDATES_PER_QUERY))
+            lists.append(self.bm25.search(english_query or question, CANDIDATES_PER_QUERY))
+        candidates = rrf(*lists)[:RERANK_POOL]
         retrieval_ms = (time.perf_counter() - start) * 1000
         start = time.perf_counter()
         ranked = self.reranker.rerank(english_query or question, candidates)

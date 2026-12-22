@@ -84,12 +84,12 @@ def render_result(item):
                 st.caption(f"İlk sıralama: {c['original_rank']} → Yeniden sıralama: {c['reranked_rank']}")
             if c.get('source_url'): st.link_button('Belgenin resmî kaynağı',c['source_url'])
 
-VIEWS=['Canlı Asistan','Karşılaştırmalı Deney']
+LAB_VIEW='Karşılaştırmalı Deney'
 
 def render():
     section_label('YEREL MODEL / KAYNAKLI ARAŞTIRMA');st.title('Yapay Zekâ Asistanı');st.caption('Sorunuzu yazın; yanıt ve kaynak parçalarını birlikte inceleyin.')
-    view=st.segmented_control('Görünüm',VIEWS,default=VIEWS[0],key='assistant_view',label_visibility='collapsed')
-    if view!=VIEWS[1]:
+    # Eski deney ekranı arayüzde gösterilmez; yalnız testler oturum durumuyla açar.
+    if st.session_state.get('assistant_view')!=LAB_VIEW:
         from .chat import render_chat
         render_chat();safety();return
     render_lab()

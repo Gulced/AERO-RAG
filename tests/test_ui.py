@@ -14,7 +14,7 @@ def app_on(page):
 
 def lab_app():
     app=AppTest.from_file(APP,default_timeout=15)
-    app.session_state['assistant_view']=assistant.VIEWS[1]
+    app.session_state['assistant_view']=assistant.LAB_VIEW
     app.run();app.sidebar.radio[0].set_value('Yapay Zekâ Asistanı').run()
     assert not app.exception
     return app
@@ -34,6 +34,11 @@ def test_live_assistant_shows_answer_sources_and_general_label(monkeypatch):
     assert 'Kaynaklı cevap' in text and 'S1 s.7' in text and 'belge kaynağı yok' in text
     assert any('atıf yapılan sayfalar: s.7' in e.label for e in app.expander)
     assert 'PDF s.7 · atıf yapıldı' in text
+
+def test_experiment_view_is_not_offered():
+    app=app_on('Yapay Zekâ Asistanı')
+    assert not app.exception
+    assert not any(b.label=='Soruyu çalıştır' for b in app.button) and not app.get('button_group')
 
 def test_example_button_asks_that_question(monkeypatch):
     import ui.chat as chat

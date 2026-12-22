@@ -8,6 +8,8 @@
 
 **Kısaca (Türkçe):** AERO-RAG, iki resmî FAA belgesinde arama yapıp havacılık emniyeti sorularını Türkçe cevaplayan ve cevabın hangi PDF sayfasından geldiğini gösteren bir yapay zekâ asistanıdır. Her şey bilgisayarda çalışır, ücretli servis kullanılmaz.
 
+**[Sunum (Türkçe, PDF)](docs/AERO-RAG-sunum.pdf)** · the course presentation: how it works, what was measured and what is missing.
+
 ![An answer with page references](docs/screenshots/answer-risk-score.png)
 
 ## Why

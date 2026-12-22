@@ -32,6 +32,10 @@ CATEGORIES = {
         'Tehlikeler nasıl belirlenir?',
         'Acil durum müdahale planı neden gereklidir?',
     ],
+    'AeroSafeAI bağlantısı': [
+        'Uçuş riski sayısal olarak nasıl puanlanır?',
+        'Havada başka uçaklarla çarpışma riski nasıl azaltılır?',
+    ],
     'Sınır testleri': [
         'Safety ve Security arasındaki fark nedir?',
         'Geçen hafta meydana gelen uçak kazasının nedeni neydi?',
